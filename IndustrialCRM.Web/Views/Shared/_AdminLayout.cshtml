@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | IndustrialCRM</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="visually-hidden-focusable admin-skip" href="#main-content">رفتن به محتوا</a>
+    <div class="admin-shell">
+        <aside class="offcanvas-lg offcanvas-start admin-sidebar" tabindex="-1" id="admin-sidebar" aria-labelledby="admin-brand">
+            <div class="admin-brand">
+                <a asp-controller="Home" asp-action="Index" id="admin-brand">IndustrialCRM</a>
+                <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#admin-sidebar" aria-label="بستن منو"></button>
+            </div>
+            @if (IsSectionDefined("AdminNavigation"))
+            {
+                <nav class="admin-nav" aria-label="منوی پنل مدیریت">
+                    @await RenderSectionAsync("AdminNavigation")
+                </nav>
+            }
+        </aside>
+        <div class="admin-workspace">
+            <header class="admin-topbar">
+                <button type="button" class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#admin-sidebar" aria-controls="admin-sidebar">منو</button>
+                <span>پنل مدیریت</span>
+            </header>
+            <main id="main-content" tabindex="-1">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
