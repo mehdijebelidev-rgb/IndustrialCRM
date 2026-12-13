@@ -1,1 +1,7 @@
-<Solution />
+<Solution>
+  <Project Path="IndustrialCRM.Application/IndustrialCRM.Application.csproj" />
+  <Project Path="IndustrialCRM.ApplicationContract/IndustrialCRM.ApplicationContract.csproj" />
+  <Project Path="IndustrialCRM.Domain/IndustrialCRM.Domain.csproj" />
+  <Project Path="IndustrialCRM.Infrastructure/IndustrialCRM.Infrastructure.csproj" />
+  <Project Path="IndustrialCRM.Web/IndustrialCRM.Web.csproj" />
+</Solution>
