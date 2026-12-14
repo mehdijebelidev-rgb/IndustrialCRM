@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "داشبورد";
+}
+
+<h1 class="crm-page-title">داشبورد مدیریت</h1>
+<p class="crm-page-description">بخش موردنظر را انتخاب کنید.</p>
+
+<div class="crm-dashboard-links">
+    <a class="crm-dashboard-link" asp-controller="Admin" asp-action="Customers">
+        <partial name="_CrmIcon" model="@("building")" />
+        <span>مشتریان</span>
+    </a>
+    <a class="crm-dashboard-link" asp-controller="Admin" asp-action="Users">
+        <partial name="_CrmIcon" model="@("users")" />
+        <span>کاربران</span>
+    </a>
+</div>

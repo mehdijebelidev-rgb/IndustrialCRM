@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "کاربران";
+}
+
+<h1 class="crm-page-title">کاربران</h1>
+
+<section class="crm-panel" aria-labelledby="current-account-title">
+    <h2 class="h5 mb-3" id="current-account-title">حساب فعلی</h2>
+    <dl class="crm-account-details">
+        <dt>نام کاربری</dt>
+        <dd><bdi>@User.Identity?.Name</bdi></dd>
+        <dt>نقش</dt>
+        <dd>مدیر</dd>
+    </dl>
+</section>

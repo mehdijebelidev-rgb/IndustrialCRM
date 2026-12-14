@@ -1,0 +1,38 @@
+@model string
+<svg class="crm-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    @switch (Model)
+    {
+        case "dashboard":
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            break;
+        case "building":
+            <path d="M3 21h18M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M10 21v-4h4v4M9 7h1m4 0h1m-6 4h1m4 0h1m-6 3h1m4 0h1" />
+            break;
+        case "users":
+            <circle cx="10" cy="8" r="3" />
+            <path d="M2.5 20v-1a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v1M17 5a3 3 0 0 1 0 6m5 9v-1a4 4 0 0 0-3-3.9" />
+            break;
+        case "home":
+            <path d="m3 10 9-7 9 7M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 21v-7h4v7" />
+            break;
+        case "shield":
+            <path d="M12 22c5-2 8-5.5 8-11V6c-3.5-.5-5.8-1.6-8-3.5C9.8 4.4 7.5 5.5 4 6v5c0 5.5 3 9 8 11Z" />
+            break;
+        case "login":
+            <path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M4 12h10m-4-4 4 4-4 4" />
+            break;
+        case "logout":
+            <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m1-8h10m-4-4 4 4-4 4" />
+            break;
+        case "menu":
+            <path d="M4 6h16M4 12h16M4 18h16" />
+            break;
+        case "close":
+            <path d="m6 6 12 12M18 6 6 18" />
+            break;
+    }
+</svg>
