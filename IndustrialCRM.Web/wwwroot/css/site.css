@@ -79,6 +79,8 @@
     --crm-border: #d7e0e9;
     --crm-text: #142037;
     --crm-muted: #526178;
+    --sanayi-bg: #111111;
+    --sanayi-gold: #facc15;
     --font-vazirmatn: 'Vazirmatn', Tahoma, sans-serif;
 }
 
@@ -92,166 +94,362 @@ body {
     line-height: 1.65;
 }
 
-/* اعمال فونت وزیرمتن روی کل هدر و تمام عناصر داخل آن */
-.bfz-header,
-.bfz-header *:not(.bi) {
+/* اعمال فونت وزیرمتن روی کل هدر و سایدبار */
+.sanayi-header,
+.sanayi-header *:not(.bi),
+.sanayi-sidebar,
+.sanayi-sidebar *:not(.bi) {
     font-family: var(--font-vazirmatn) !important;
 }
 
 /* =========================================
-   استایل‌های هدر جدید (BFZ Header)
+   استایل‌های هدر سنایی صنعت
    ========================================= */
-.bfz-header {
-    background-color: #152036;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.4rem 0;
+.sanayi-header {
+    background-color: var(--sanayi-bg);
+    border-bottom: 3px solid var(--sanayi-gold);
+    padding: 0.65rem 0;
 }
 
-/* متن زیر لوگو */
-.bfz-logo-text {
-    font-size: 0.75rem;
+/* باکس لوگوی مربع سمت راست */
+.sanayi-logo-box {
+    width: 48px;
+    height: 48px;
+    background-color: #1e1e1e;
+    border: 1px solid #2e2e2e;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+    .sanayi-logo-box img {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+    }
+
+/* عنوان و زیرعنوان برند */
+.sanayi-brand-title {
+    color: var(--sanayi-gold);
+    font-size: 1.2rem;
     font-weight: 800;
-    letter-spacing: 3px;
-    color: #ffffff;
-    direction: ltr;
+    line-height: 1.25;
 }
 
-/* آیتم‌های منو */
-.bfz-header .navbar-nav .nav-link {
-    color: #ffffff !important;
-    font-size: 0.9rem;
-    font-weight: 600;
-    padding: 0.5rem 0.65rem;
+.sanayi-brand-subtitle {
+    color: #a3a3a3;
+    font-size: 0.78rem;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+/* لینک‌های منو */
+.sanayi-header .navbar-nav .nav-link {
+    color: #e5e5e5 !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.5rem 0.6rem;
     white-space: nowrap;
     transition: color 0.2s ease;
 }
 
-    .bfz-header .navbar-nav .nav-link:hover,
-    .bfz-header .navbar-nav .nav-link:focus {
-        color: #e6c166 !important;
+    .sanayi-header .navbar-nav .nav-link:hover,
+    .sanayi-header .navbar-nav .nav-link:focus {
+        color: var(--sanayi-gold) !important;
     }
 
-/* تنظیم فلش کنار منوهای کشویی */
-.bfz-header .dropdown-toggle::after {
-    vertical-align: middle;
-    margin-right: 0.35rem;
-    font-size: 0.75rem;
-    opacity: 0.85;
-}
-
-/* خط عمودی جداکننده بین منو و جستجو */
-.bfz-divider {
-    width: 1px;
-    height: 36px;
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-/* باکس جستجوی محصولات */
-.bfz-search-box {
-    display: flex;
-    align-items: center;
-    background-color: #20293a;
-    border: 1px solid #7d7354;
-    border-radius: 6px;
-    padding: 0.35rem 0.75rem;
-    width: 195px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-    .bfz-search-box:focus-within {
-        border-color: #f0c96b;
-        box-shadow: 0 0 0 2px rgba(240, 201, 107, 0.2);
+/* قرار گرفتن منوها در مرکز و ایجاد فاصله مناسب با دکمه‌ها در دسکتاپ */
+@media (min-width: 992px) {
+    .sanayi-header .navbar-collapse {
+        display: flex !important;
+        align-items: center;
     }
 
-.bfz-search-btn {
-    background: none;
-    border: none;
-    padding: 0;
-    margin-left: 0.5rem;
-    color: #f0c96b;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-}
-
-.bfz-search-input {
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    font-size: 0.82rem;
-    width: 100%;
-    outline: none;
-}
-
-    .bfz-search-input::placeholder {
-        color: #d0d5dd;
+    .sanayi-header .navbar-nav {
+        margin-inline: auto !important;
+        gap: 2.25rem !important;
     }
+}
 
-/* دکمه ورود */
-.bfz-login-btn {
-    background-color: #2a4780;
+/* دکمه انتخاب زبان */
+.sanayi-lang-btn {
+    background-color: #181818;
+    border: 1px solid #2f2f2f;
+    border-radius: 8px;
     color: #ffffff !important;
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.45rem 1.25rem;
-    border-radius: 6px;
-    border: none;
-    transition: background-color 0.2s ease;
+    padding: 0.52rem 0.7rem;
+    transition: border-color 0.2s ease;
 }
 
-    .bfz-login-btn:hover {
-        background-color: #36599e;
-    }
-
-/* دکمه تغییر زبان */
-.bfz-lang-btn {
-    background: transparent;
-    border: none;
-    color: #ffffff !important;
-    padding: 0.25rem 0.4rem;
-}
-
-    .bfz-lang-btn:focus {
+    .sanayi-lang-btn:hover,
+    .sanayi-lang-btn:focus {
+        border-color: #525252;
         box-shadow: none;
     }
 
+/* اندازه پرچم زبان جاری در هدر */
+.bfz-lang-flag {
+    width: 26px;
+    height: 18px;
+    object-fit: cover;
+    display: block;
+}
+
+/* اندازه پرچم در آیتم‌های منوی کشویی */
+.bfz-lang-flag-sm {
+    width: 22px;
+    height: 15px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* دکمه تیره (ورود / پروفایل) */
+.sanayi-btn-outline {
+    background-color: #161616;
+    border: 1px solid #333333;
+    color: #ffffff !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.55rem 1.35rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+    .sanayi-btn-outline:hover {
+        background-color: #242424;
+        border-color: #525252;
+    }
+
+/* دکمه طلایی (ثبت‌نام / خروج) */
+.sanayi-btn-gold {
+    background-color: var(--sanayi-gold);
+    border: 1px solid var(--sanayi-gold);
+    color: #111111 !important;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.55rem 1.35rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+    .sanayi-btn-gold:hover {
+        background-color: #eab308;
+        border-color: #eab308;
+        color: #000000 !important;
+    }
+
 /* تنظیمات ریسپانسیو هدر در حالت موبایل و تبلت */
-@media (max-width: 1199.98px) {
-    .bfz-actions-group {
+@media (max-width: 991.98px) {
+    .sanayi-actions-group {
         margin-top: 1rem;
         padding-top: 1rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 1px solid #262626;
+    }
+}
+
+/* =========================================
+   چیدمان سایدبار سنایی صنعت و پنل
+   ========================================= */
+.crm-sidebar.sanayi-sidebar,
+.offcanvas-lg.crm-sidebar.sanayi-sidebar {
+    --bs-offcanvas-bg: #111111;
+    --bs-offcanvas-color: #ffffff;
+    width: 280px;
+    min-height: 100vh;
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    border-left: 1px solid #242424;
+}
+
+    .crm-sidebar.sanayi-sidebar .offcanvas-body {
+        background-color: #111111 !important;
+        overflow-y: auto;
+        padding: 1rem;
     }
 
-    .bfz-search-box {
-        flex-grow: 1;
-    }
-    /* دکمه تغییر زبان */
-    .bfz-lang-btn {
-        background: transparent;
-        border: none;
-        color: #ffffff !important;
-        padding: 0.3rem 0.5rem;
+.sanayi-sidebar,
+.sanayi-sidebar *:not(.bi) {
+    font-family: var(--font-vazirmatn) !important;
+}
+
+.sanayi-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.25rem;
+    background-color: #111111 !important;
+    border-bottom: 1px solid #222222;
+}
+
+.sanayi-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.sanayi-sidebar-logo-box {
+    width: 42px;
+    height: 42px;
+    background-color: #1c1c1c;
+    border: 1px solid #2e2e2e;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+    .sanayi-sidebar-logo-box img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
     }
 
-        .bfz-lang-btn:focus {
-            box-shadow: none;
+.sanayi-sidebar-title {
+    color: #facc15 !important;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.sanayi-sidebar-subtitle {
+    color: #9ca3af !important;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.crm-nav-section {
+    margin-bottom: 1.15rem;
+}
+
+.sanayi-nav-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #9ca3af !important;
+    margin-bottom: 0.45rem;
+    padding-inline: 0.65rem;
+}
+
+.crm-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.crm-nav-link.sanayi-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.68rem 0.9rem;
+    border-radius: 10px;
+    color: #e5e7eb !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    background-color: transparent;
+    border: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .crm-nav-link.sanayi-nav-link:hover {
+        background-color: #1d1d1d !important;
+        color: #facc15 !important;
+    }
+
+    .crm-nav-link.sanayi-nav-link.active,
+    .crm-nav-link.sanayi-nav-link[aria-current="page"] {
+        background-color: #facc15 !important;
+        color: #111111 !important;
+        font-weight: 700;
+    }
+
+        .crm-nav-link.sanayi-nav-link.active .crm-icon,
+        .crm-nav-link.sanayi-nav-link[aria-current="page"] .crm-icon {
+            color: #111111 !important;
         }
 
-    /* اندازه پرچم زبان جاری در هدر */
-    .bfz-lang-flag {
-        width: 30px;
-        height: 20px;
-        object-fit: cover;
-        display: block;
+.sanayi-sidebar-footer {
+    border-top: 1px solid #222222;
+    padding-top: 1rem;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.crm-account {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-inline: 0.35rem;
+}
+
+.sanayi-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #facc15;
+    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.crm-account-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+    color: #ffffff;
+}
+
+    .crm-account-text span {
+        color: #9ca3af;
+        font-size: 0.75rem;
     }
 
-    /* اندازه پرچم در آیتم‌های منوی کشویی */
-    .bfz-lang-flag-sm {
-        width: 22px;
-        height: 15px;
-        object-fit: cover;
+.crm-icon-button {
+    background: transparent;
+    border: 0;
+    color: #e5e7eb;
+    padding: 0.25rem;
+}
+
+.crm-layout-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.crm-main-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.crm-mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background-color: #111111;
+    color: #facc15;
+    border-bottom: 2px solid #facc15;
+}
+
+@media (min-width: 992px) {
+    .crm-sidebar.sanayi-sidebar,
+    .offcanvas-lg.crm-sidebar.sanayi-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
         flex-shrink: 0;
     }
 }
@@ -366,4 +564,207 @@ body {
             width: 2.5rem;
             height: 2.5rem;
         }
+}
+/* =========================================
+   صفحه کاتالوگ محصولات (Products/Index)
+   ========================================= */
+.products-index-page,
+.products-index-page *:not(.bi) {
+    font-family: var(--font-vazirmatn) !important;
+}
+
+/* کشیده شدن هیروی مشکی تا لبه‌های main */
+.crm-main-wrapper main:has(.products-index-page),
+body.bfz-public-body main:has(.products-index-page) {
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.products-hero-section {
+    background-color: #0b0b0b;
+    color: #ffffff;
+    border-bottom: 1px solid #1f1f1f;
+}
+
+.products-hero-title {
+    color: #ffffff;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 0.65rem;
+}
+
+.products-hero-subtitle {
+    color: #b3b3b3;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 1.75rem;
+}
+
+/* باکس جستجوی افقی با دکمه زرد در سمت راست */
+.products-search-form {
+    max-width: 720px;
+}
+
+.products-search-bar {
+    display: flex;
+    align-items: stretch;
+    background-color: #ffffff;
+    border: 2px solid #facc15;
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 54px;
+}
+
+.products-search-submit {
+    background-color: #facc15;
+    color: #111111;
+    border: none;
+    padding: 0 1.75rem;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+    .products-search-submit:hover {
+        background-color: #eab308;
+    }
+
+.products-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: none;
+    background-color: #ffffff;
+    color: #111111;
+    padding: 0.75rem 1.1rem;
+    font-size: 0.95rem;
+    text-align: right;
+    outline: none;
+}
+
+    .products-search-input::placeholder {
+        color: #737373;
+        font-size: 0.88rem;
+    }
+
+/* جستجوهای پرتکرار */
+.products-popular-searches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.products-popular-label {
+    color: #9ca3af;
+}
+
+.products-popular-link {
+    color: #facc15;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+
+    .products-popular-link:hover {
+        color: #fde047;
+    }
+
+/* بخش دسته‌بندی‌ها */
+.products-catalog-section {
+    background-color: #f5f5f5;
+}
+
+.products-section-title {
+    color: #111111;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.products-all-categories-link {
+    color: #111111;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+    .products-all-categories-link:hover {
+        color: #000000;
+    }
+
+/* کارت دسته‌بندی */
+.product-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.35rem 1.5rem;
+    text-decoration: none;
+    height: 100%;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .product-category-card:hover {
+        transform: translateY(-2px);
+        border-color: #facc15;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+.product-category-icon-box {
+    width: 40px;
+    height: 40px;
+    background-color: #111111;
+    color: #facc15;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 1.1rem;
+}
+
+.product-category-title {
+    color: #111111;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0 0 0.35rem;
+}
+
+.product-category-count {
+    color: #6b7280;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ۳ کارت اطلاع‌رسانی پایین صفحه */
+.products-info-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    text-align: right;
+    height: 100%;
+}
+
+.products-info-title {
+    color: #111111;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0 0 0.5rem;
+}
+
+.products-info-text {
+    color: #4b5563;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0;
 }
