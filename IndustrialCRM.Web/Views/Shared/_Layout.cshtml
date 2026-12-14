@@ -5,24 +5,110 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - IndustrialCRM</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="crm-shell">
-    <partial name="_Sidebar" />
+<body>
+    <!-- هدر اصلی سایت -->
+    <header class="bfz-header sticky-top">
+        <nav class="navbar navbar-expand-xl navbar-dark">
+            <div class="container-fluid px-3 px-lg-5">
 
-    <div class="crm-workspace">
-        <header class="crm-topbar">
-            <button type="button" class="crm-icon-button d-lg-none" data-bs-toggle="offcanvas"
-                    data-bs-target="#crm-sidebar" aria-controls="crm-sidebar" aria-label="باز کردن منو">
-                <partial name="_CrmIcon" model="@("menu")" />
-            </button>
-            <span class="crm-topbar-title">@ViewData["Title"]</span>
-        </header>
+                <!-- ۱. لوگو (سمت راست) -->
+                <a class="navbar-brand d-flex flex-column align-items-center me-0 ms-4" asp-controller="Home" asp-action="Index">
+                    <!-- آدرس تصویر لوگوی خود را اینجا قرار دهید -->
+                    <img src="~/images/logo.png" alt="B.F.Z" height="45" class="mb-1" onerror="this.style.display='none'" />
+                    <span class="bfz-logo-text">B . F . Z</span>
+                </a>
 
-        <main class="crm-content">
-            @RenderBody()
-        </main>
-    </div>
+                <!-- دکمه منو برای موبایل و تبلت -->
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#bfzMainNav" aria-controls="bfzMainNav" aria-expanded="false" aria-label="تغییر وضعیت منو">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- ۲. منوها و بخش جستجو/ورود -->
+                <div class="collapse navbar-collapse" id="bfzMainNav">
+                    <!-- لینک‌های وسط -->
+                    <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-1 gap-xxl-2">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">محصولات</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#">محصول ۱</a></li>
+                                <li><a class="dropdown-item" href="#">محصول ۲</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">خدمات</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#">خدمت ۱</a></li>
+                                <li><a class="dropdown-item" href="#">خدمت ۲</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">انواع گریدها</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#">گرید A</a></li>
+                                <li><a class="dropdown-item" href="#">گرید B</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">گالری</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#">تصاویر</a></li>
+                                <li><a class="dropdown-item" href="#">ویدیوها</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#">تجهیزات ما</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">اخبار و بلاگ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">درباره ما</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">تماس با ما</a></li>
+                    </ul>
+
+                    <!-- ۳. بخش سمت چپ (جستجو، ورود، زبان) -->
+                    <div class="d-flex flex-wrap align-items-center gap-3 bfz-actions-group">
+                        <!-- خط جداکننده عمودی -->
+                        <div class="bfz-divider d-none d-xl-block"></div>
+
+                        <!-- باکس جستجوی محصولات -->
+                        <form class="bfz-search-box" asp-controller="Products" asp-action="Search" method="get">
+                            <button type="submit" class="bfz-search-btn" aria-label="جستجو">
+                                <i class="bi bi-search"></i>
+                            </button>
+                            <input type="search" name="q" class="bfz-search-input" placeholder="جستجوی محصولات" />
+                        </form>
+
+                        <!-- دکمه ورود -->
+                        <a asp-controller="Login" asp-action="index" class="btn bfz-login-btn">ورود</a>
+
+                        <!-- انتخابگر زبان -->
+                        <div class="dropdown">
+                            <button class="btn bfz-lang-btn dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="https://flagcdn.com/w40/ir.png" alt="فارسی" class="bfz-lang-flag rounded-1" />
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                                        <img src="https://flagcdn.com/w40/ir.png" alt="FA" class="bfz-lang-flag-sm rounded-1" /> فارسی
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                                        <img src="https://flagcdn.com/w40/gb.png" alt="EN" class="bfz-lang-flag-sm rounded-1" /> English
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- محتوای اصلی صفحات -->
+    <main class="container-fluid py-4 px-3 px-lg-5">
+        @RenderBody()
+    </main>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

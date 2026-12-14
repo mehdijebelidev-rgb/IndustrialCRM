@@ -1,263 +1,268 @@
+﻿/* =========================================
+   فونت محلی Vazirmatn (.ttf از مسیر /fonts/vazirmatn)
+   ========================================= */
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/vazirmatn/Vazirmatn-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/vazirmatn/Vazirmatn-ExtraLight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/vazirmatn/Vazirmatn-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/vazirmatn/Vazirmatn-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/vazirmatn/Vazirmatn-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/vazirmatn/Vazirmatn-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/vazirmatn/Vazirmatn-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/vazirmatn/Vazirmatn-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/vazirmatn/Vazirmatn-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
-    --crm-sidebar: #101b2c;
-    --crm-sidebar-line: #2a384b;
-    --crm-muted-inverted: #aebccd;
-    --crm-selected: #10474e;
-    --crm-mint: #73e5da;
     --crm-accent: #087a70;
     --crm-canvas: #f2f6fa;
     --crm-border: #d7e0e9;
     --crm-text: #142037;
     --crm-muted: #526178;
-    --crm-header-height: 5.25rem;
-    --crm-sidebar-width: 19.75rem;
+    --font-vazirmatn: 'Vazirmatn', Tahoma, sans-serif;
 }
 
-body.crm-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+body {
     min-height: 100vh;
     min-height: 100dvh;
     margin: 0;
     background: var(--crm-canvas);
     color: var(--crm-text);
-    font-family: Tahoma, "Segoe UI", sans-serif;
+    font-family: var(--font-vazirmatn);
     line-height: 1.65;
 }
 
-.crm-workspace {
-    min-width: 0;
+/* اعمال فونت وزیرمتن روی کل هدر و تمام عناصر داخل آن */
+.bfz-header,
+.bfz-header *:not(.bi) {
+    font-family: var(--font-vazirmatn) !important;
 }
 
-.crm-topbar {
+/* =========================================
+   استایل‌های هدر جدید (BFZ Header)
+   ========================================= */
+.bfz-header {
+    background-color: #152036;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.4rem 0;
+}
+
+/* متن زیر لوگو */
+.bfz-logo-text {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #ffffff;
+    direction: ltr;
+}
+
+/* آیتم‌های منو */
+.bfz-header .navbar-nav .nav-link {
+    color: #ffffff !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.5rem 0.65rem;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+    .bfz-header .navbar-nav .nav-link:hover,
+    .bfz-header .navbar-nav .nav-link:focus {
+        color: #e6c166 !important;
+    }
+
+/* تنظیم فلش کنار منوهای کشویی */
+.bfz-header .dropdown-toggle::after {
+    vertical-align: middle;
+    margin-right: 0.35rem;
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+
+/* خط عمودی جداکننده بین منو و جستجو */
+.bfz-divider {
+    width: 1px;
+    height: 36px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* باکس جستجوی محصولات */
+.bfz-search-box {
     display: flex;
     align-items: center;
-    gap: .75rem;
-    min-height: var(--crm-header-height);
-    padding: .5rem clamp(1.125rem, 3.2vw, 2.5rem);
-    border-bottom: 1px solid var(--crm-border);
-    background: #fff;
+    background-color: #20293a;
+    border: 1px solid #7d7354;
+    border-radius: 6px;
+    padding: 0.35rem 0.75rem;
+    width: 195px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.crm-topbar-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-}
+    .bfz-search-box:focus-within {
+        border-color: #f0c96b;
+        box-shadow: 0 0 0 2px rgba(240, 201, 107, 0.2);
+    }
 
-.crm-content {
-    padding: clamp(1.75rem, 4vw, 2.875rem) clamp(1.125rem, 3.2vw, 2.5rem);
-}
-
-.crm-sidebar.offcanvas-lg {
-    --bs-offcanvas-width: min(86vw, 17.5rem);
-    --bs-offcanvas-border-color: var(--crm-sidebar-line);
-    background: var(--crm-sidebar) !important;
-    color: #f1f5fa;
-}
-
-.crm-sidebar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    min-height: var(--crm-header-height);
-    padding: .75rem 1.25rem;
-    border-bottom: 1px solid var(--crm-sidebar-line);
-}
-
-.crm-brand {
-    display: flex;
-    align-items: center;
-    gap: .7rem;
-    color: inherit;
-    text-decoration: none;
-    font-family: "Segoe UI", sans-serif;
-    font-size: 1.45rem;
-    font-weight: 750;
-}
-
-.crm-brand:hover {
-    color: #fff;
-}
-
-.crm-brand-mark,
-.crm-avatar {
-    display: grid;
-    flex: none;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    border-radius: .65rem;
-}
-
-.crm-brand-mark {
-    background: #0c9e90;
-    color: #fff;
-}
-
-.crm-brand-mark .crm-icon {
-    width: 1.3rem;
-    height: 1.3rem;
-    fill: currentColor;
-    stroke: none;
-}
-
-.crm-sidebar .offcanvas-body {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    gap: 1.5rem;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 1.75rem .85rem;
-}
-
-.crm-nav-section + .crm-nav-section {
-    margin-top: 2rem;
-}
-
-.crm-nav-label {
-    margin: 0 0 .7rem;
-    padding-inline: .9rem;
-    color: var(--crm-muted-inverted);
-    font-size: .95rem;
-    font-weight: 700;
-}
-
-.crm-nav-list {
-    display: grid;
-    gap: .15rem;
-    margin: 0;
+.bfz-search-btn {
+    background: none;
+    border: none;
     padding: 0;
-    list-style: none;
-}
-
-.crm-nav-link {
+    margin-left: 0.5rem;
+    color: #f0c96b;
+    font-size: 1.1rem;
     display: flex;
     align-items: center;
-    gap: 1.2rem;
-    width: 100%;
-    min-height: 3.55rem;
-    padding: .45rem .8rem;
-    border: 0;
-    border-inline-start: .2rem solid transparent;
-    border-radius: .55rem;
-    background: transparent;
-    color: #e6eef7;
-    font: inherit;
-    font-size: 1.05rem;
-    text-align: start;
-    text-decoration: none;
+    cursor: pointer;
 }
 
+.bfz-search-input {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 0.82rem;
+    width: 100%;
+    outline: none;
+}
+
+    .bfz-search-input::placeholder {
+        color: #d0d5dd;
+    }
+
+/* دکمه ورود */
+.bfz-login-btn {
+    background-color: #2a4780;
+    color: #ffffff !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.45rem 1.25rem;
+    border-radius: 6px;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+
+    .bfz-login-btn:hover {
+        background-color: #36599e;
+    }
+
+/* دکمه تغییر زبان */
+.bfz-lang-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff !important;
+    padding: 0.25rem 0.4rem;
+}
+
+    .bfz-lang-btn:focus {
+        box-shadow: none;
+    }
+
+/* تنظیمات ریسپانسیو هدر در حالت موبایل و تبلت */
+@media (max-width: 1199.98px) {
+    .bfz-actions-group {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .bfz-search-box {
+        flex-grow: 1;
+    }
+    /* دکمه تغییر زبان */
+    .bfz-lang-btn {
+        background: transparent;
+        border: none;
+        color: #ffffff !important;
+        padding: 0.3rem 0.5rem;
+    }
+
+        .bfz-lang-btn:focus {
+            box-shadow: none;
+        }
+
+    /* اندازه پرچم زبان جاری در هدر */
+    .bfz-lang-flag {
+        width: 30px;
+        height: 20px;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* اندازه پرچم در آیتم‌های منوی کشویی */
+    .bfz-lang-flag-sm {
+        width: 22px;
+        height: 15px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+}
+
+/* =========================================
+   استایل‌های محتوای داخلی صفحات
+   ========================================= */
 .crm-icon {
     flex: none;
     width: 1.45rem;
     height: 1.45rem;
-}
-
-.crm-nav-link .crm-icon {
-    color: #b8c8db;
-}
-
-.crm-nav-link:hover {
-    background: #1d2b3f;
-    color: #fff;
-}
-
-.crm-sign-in {
-    background: #193744;
-    color: #e4fffc;
-}
-
-.crm-sign-in .crm-icon {
-    color: var(--crm-mint);
-}
-
-.crm-nav-link[aria-current="page"] {
-    border-inline-start-color: var(--crm-mint);
-    background: var(--crm-selected);
-    color: #f0fffd;
-    font-weight: 700;
-}
-
-.crm-nav-link[aria-current="page"] .crm-icon {
-    color: var(--crm-mint);
-}
-
-.crm-sidebar-footer {
-    margin-top: auto;
-    padding-top: .9rem;
-    border-top: 1px solid var(--crm-sidebar-line);
-}
-
-.crm-account {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    min-width: 0;
-    margin: .15rem .65rem .5rem;
-}
-
-.crm-avatar {
-    background: #9ce8e1;
-    color: #0f4850;
-    font: 750 1.1rem "Segoe UI", sans-serif;
-}
-
-.crm-account-text {
-    display: grid;
-    min-width: 0;
-    line-height: 1.35;
-}
-
-.crm-account-text bdi {
-    overflow: hidden;
-    font-weight: 700;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.crm-account-text span {
-    color: var(--crm-muted-inverted);
-    font-size: .75rem;
-}
-
-.crm-icon-button {
-    display: grid;
-    flex: none;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    border: 1px solid var(--crm-border);
-    border-radius: .6rem;
-    background: #fff;
-    color: var(--crm-text);
-}
-
-.crm-icon-button:hover {
-    background: var(--crm-canvas);
-}
-
-.crm-sidebar-close {
-    border-color: var(--crm-sidebar-line);
-    background: transparent;
-    color: #f1f5fa;
-}
-
-.crm-sidebar-close:hover {
-    background: #26364b;
-}
-
-.crm-icon-button:focus-visible,
-.crm-dashboard-link:focus-visible {
-    outline: 2px solid var(--crm-accent);
-    outline-offset: 3px;
-}
-
-.crm-sidebar :is(a, button):focus-visible {
-    outline: 2px solid var(--crm-mint);
-    outline-offset: 2px;
 }
 
 .crm-page-title {
@@ -299,17 +304,22 @@ body.crm-shell {
     text-decoration: none;
 }
 
-.crm-dashboard-link:hover {
-    border-color: var(--crm-accent);
-    background: #f7fffe;
-    color: var(--crm-text);
-}
+    .crm-dashboard-link:hover {
+        border-color: var(--crm-accent);
+        background: #f7fffe;
+        color: var(--crm-text);
+    }
 
-.crm-dashboard-link .crm-icon {
-    width: 3.75rem;
-    height: 3.75rem;
-    color: var(--crm-accent);
-}
+    .crm-dashboard-link:focus-visible {
+        outline: 2px solid var(--crm-accent);
+        outline-offset: 3px;
+    }
+
+    .crm-dashboard-link .crm-icon {
+        width: 3.75rem;
+        height: 3.75rem;
+        color: var(--crm-accent);
+    }
 
 .crm-panel {
     max-width: 40rem;
@@ -324,11 +334,11 @@ body.crm-shell {
     color: var(--crm-muted);
 }
 
-.crm-empty-state p,
-.crm-account-details,
-.crm-account-details dd {
-    margin: 0;
-}
+    .crm-empty-state p,
+    .crm-account-details,
+    .crm-account-details dd {
+        margin: 0;
+    }
 
 .crm-account-details {
     display: grid;
@@ -339,31 +349,6 @@ body.crm-shell {
 .crm-login {
     max-width: 26rem;
     margin-inline: auto;
-}
-
-@media (min-width: 992px) {
-    body.crm-shell {
-        grid-template-columns: var(--crm-sidebar-width) minmax(0, 1fr);
-    }
-
-    .crm-sidebar.offcanvas-lg {
-        position: sticky;
-        inset-block-start: 0;
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-        height: 100dvh;
-    }
-}
-
-@media (max-width: 991.98px) {
-    .crm-sidebar-header {
-        padding-inline: .85rem;
-    }
-
-    .crm-brand {
-        font-size: 1.15rem;
-    }
 }
 
 @media (max-width: 575.98px) {
@@ -377,8 +362,8 @@ body.crm-shell {
         font-size: 1.2rem;
     }
 
-    .crm-dashboard-link .crm-icon {
-        width: 2.5rem;
-        height: 2.5rem;
-    }
+        .crm-dashboard-link .crm-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+        }
 }
