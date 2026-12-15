@@ -15,7 +15,6 @@
         (Controller: "Admin", Action: "Customers", Label: "مشتریان", Icon: "building")
     };
 
-    // زیرگزینه‌های مربوط به کاربران
     var userSubLinks = new[]
     {
         (Controller: "Admin", Action: "Users", Label: "لیست کاربران", Icon: "people"),
@@ -23,7 +22,6 @@
         (Controller: "Admin", Action: "RolesAndDiscounts", Label: "نقش‌ها و تخفیف‌ها", Icon: "shield-lock")
     };
 
-    // زیرگزینه‌های مربوط به کالا
     var productSubLinks = new[]
     {
         (Controller: "Admin", Action: "Products", Label: "لیست کالاها", Icon: "box-seam"),
@@ -37,19 +35,16 @@
         (Controller: "Home", Action: "Privacy", Label: "حریم خصوصی", Icon: "shield")
     };
 
-    var hasActiveUserSubLink = userSubLinks.Any(sub =>
-        string.Equals(currentController, sub.Controller, StringComparison.OrdinalIgnoreCase)
-        && string.Equals(currentAction, sub.Action, StringComparison.OrdinalIgnoreCase));
+    bool IsCurrent(string controller, string action) =>
+        string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase);
 
-    var hasActiveProductSubLink = productSubLinks.Any(sub =>
-        string.Equals(currentController, sub.Controller, StringComparison.OrdinalIgnoreCase)
-        && string.Equals(currentAction, sub.Action, StringComparison.OrdinalIgnoreCase));
-
-    var isOrdersActive = string.Equals(currentController, "Admin", StringComparison.OrdinalIgnoreCase)
-        && string.Equals(currentAction, "OrdersAndInvoices", StringComparison.OrdinalIgnoreCase);
+    var hasActiveUserSubLink = userSubLinks.Any(sub => IsCurrent(sub.Controller, sub.Action));
+    var hasActiveProductSubLink = productSubLinks.Any(sub => IsCurrent(sub.Controller, sub.Action));
+    var isOrdersActive = IsCurrent("Admin", "OrdersAndInvoices");
 }
 
-<aside class="crm-sidebar sanayi-sidebar offcanvas-lg offcanvas-end" id="crm-sidebar" tabindex="-1" aria-labelledby="crm-sidebar-title">
+<aside class="crm-sidebar sanayi-sidebar offcanvas-lg offcanvas-start" id="crm-sidebar" tabindex="-1" aria-labelledby="crm-sidebar-title">
     <div class="crm-sidebar-header sanayi-sidebar-header">
         <a class="crm-brand sanayi-sidebar-brand" asp-controller="Home" asp-action="Index">
             <span class="sanayi-sidebar-logo-box" aria-hidden="true">
@@ -60,9 +55,12 @@
                 <span class="sanayi-sidebar-subtitle">سنایی صنعت</span>
             </span>
         </a>
-        <button type="button" class="crm-icon-button crm-sidebar-close d-lg-none"
-                data-bs-dismiss="offcanvas" data-bs-target="#crm-sidebar" aria-label="بستن منو">
-            <partial name="_CrmIcon" model="@("close")" />
+        <button type="button"
+                class="crm-icon-button crm-sidebar-close d-lg-none"
+                data-bs-dismiss="offcanvas"
+                data-bs-target="#crm-sidebar"
+                aria-label="بستن منو">
+            <i class="bi bi-x-lg fs-5"></i>
         </button>
     </div>
 
@@ -73,20 +71,19 @@
                 {
                     @foreach (var link in topLinks)
                     {
-                        var isCurrent = string.Equals(currentController, link.Controller, StringComparison.OrdinalIgnoreCase)
-                        && string.Equals(currentAction, link.Action, StringComparison.OrdinalIgnoreCase);
+                        var active = IsCurrent(link.Controller, link.Action);
                         <li>
-                            <a class="crm-nav-link sanayi-nav-link @(isCurrent ? "active" : "")"
+                            <a class="crm-nav-link sanayi-nav-link @(active ? "active" : "")"
                                asp-controller="@link.Controller"
                                asp-action="@link.Action"
-                               aria-current="@(isCurrent ? "page" : null)">
+                               aria-current="@(active ? "page" : null)">
                                 <partial name="_CrmIcon" model="link.Icon" />
                                 <span>@link.Label</span>
                             </a>
                         </li>
                     }
 
-                    <!-- گزینه کاربران با زیرمنوی بازشونده -->
+                    <!-- کاربران -->
                     <li class="sanayi-nav-group">
                         <button type="button"
                                 class="crm-nav-link sanayi-nav-link w-100 sanayi-collapse-toggle @(hasActiveUserSubLink ? "has-active" : "")"
@@ -105,13 +102,12 @@
                             <ul class="crm-nav-list sanayi-submenu">
                                 @foreach (var sub in userSubLinks)
                                 {
-                                    var isSubCurrent = string.Equals(currentController, sub.Controller, StringComparison.OrdinalIgnoreCase)
-                                    && string.Equals(currentAction, sub.Action, StringComparison.OrdinalIgnoreCase);
+                                    var subActive = IsCurrent(sub.Controller, sub.Action);
                                     <li>
-                                        <a class="crm-nav-link sanayi-nav-link sanayi-sublink @(isSubCurrent ? "active" : "")"
+                                        <a class="crm-nav-link sanayi-nav-link sanayi-sublink @(subActive ? "active" : "")"
                                            asp-controller="@sub.Controller"
                                            asp-action="@sub.Action"
-                                           aria-current="@(isSubCurrent ? "page" : null)">
+                                           aria-current="@(subActive ? "page" : null)">
                                             <i class="bi bi-@sub.Icon sanayi-menu-bi"></i>
                                             <span>@sub.Label</span>
                                         </a>
@@ -121,7 +117,7 @@
                         </div>
                     </li>
 
-                    <!-- گزینه اصلی کالاها با زیرمنوی بازشونده -->
+                    <!-- کالاها -->
                     <li class="sanayi-nav-group">
                         <button type="button"
                                 class="crm-nav-link sanayi-nav-link w-100 sanayi-collapse-toggle @(hasActiveProductSubLink ? "has-active" : "")"
@@ -140,13 +136,12 @@
                             <ul class="crm-nav-list sanayi-submenu">
                                 @foreach (var sub in productSubLinks)
                                 {
-                                    var isSubCurrent = string.Equals(currentController, sub.Controller, StringComparison.OrdinalIgnoreCase)
-                                    && string.Equals(currentAction, sub.Action, StringComparison.OrdinalIgnoreCase);
+                                    var subActive = IsCurrent(sub.Controller, sub.Action);
                                     <li>
-                                        <a class="crm-nav-link sanayi-nav-link sanayi-sublink @(isSubCurrent ? "active" : "")"
+                                        <a class="crm-nav-link sanayi-nav-link sanayi-sublink @(subActive ? "active" : "")"
                                            asp-controller="@sub.Controller"
                                            asp-action="@sub.Action"
-                                           aria-current="@(isSubCurrent ? "page" : null)">
+                                           aria-current="@(subActive ? "page" : null)">
                                             <i class="bi bi-@sub.Icon sanayi-menu-bi"></i>
                                             <span>@sub.Label</span>
                                         </a>
@@ -156,7 +151,7 @@
                         </div>
                     </li>
 
-                    <!-- گزینه مجزای سفارشات و فاکتورها -->
+                    <!-- سفارشات و فاکتورها -->
                     <li>
                         <a class="crm-nav-link sanayi-nav-link @(isOrdersActive ? "active" : "")"
                            asp-controller="Admin"
@@ -170,13 +165,12 @@
 
                 @foreach (var link in publicLinks)
                 {
-                    var isCurrent = string.Equals(currentController, link.Controller, StringComparison.OrdinalIgnoreCase)
-                    && string.Equals(currentAction, link.Action, StringComparison.OrdinalIgnoreCase);
+                    var active = IsCurrent(link.Controller, link.Action);
                     <li>
-                        <a class="crm-nav-link sanayi-nav-link @(isCurrent ? "active" : "")"
+                        <a class="crm-nav-link sanayi-nav-link @(active ? "active" : "")"
                            asp-controller="@link.Controller"
                            asp-action="@link.Action"
-                           aria-current="@(isCurrent ? "page" : null)">
+                           aria-current="@(active ? "page" : null)">
                             <partial name="_CrmIcon" model="link.Icon" />
                             <span>@link.Label</span>
                         </a>

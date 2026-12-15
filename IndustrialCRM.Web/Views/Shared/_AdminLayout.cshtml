@@ -1,13 +1,4 @@
-﻿@using Microsoft.Extensions.Hosting
-@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostingEnvironment
-@{
-    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
-    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
-    var isAuthenticated = User.Identity?.IsAuthenticated == true;
-    var isAdministrator = User.IsInRole(AppRoles.Administrator);
-    var username = User.Identity?.Name;
-}
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8" />
@@ -23,11 +14,15 @@
 
         <div class="crm-main-wrapper">
             <div class="crm-mobile-topbar d-lg-none">
-                <span class="fw-bold">پنل مدیریت - سنایی صنعت</span>
-                <button class="btn btn-dark btn-sm" type="button"
-                        data-bs-toggle="offcanvas" data-bs-target="#crm-sidebar" aria-controls="crm-sidebar">
-                    <i class="bi bi-list fs-5"></i>
+                <button class="sanayi-toggler"
+                        type="button"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#crm-sidebar"
+                        aria-controls="crm-sidebar"
+                        aria-label="باز کردن منو">
+                    <i class="bi bi-list fs-4 text-warning"></i>
                 </button>
+                <span class="fw-bold">پنل مدیریت - سنایی صنعت</span>
             </div>
 
             <main class="container-fluid py-4 px-3 px-lg-5">
