@@ -9,23 +9,26 @@
     var username = User.Identity?.Name;
     var canSignIn = !isAdministrator && HostingEnvironment.IsDevelopment();
 
-    var managementLinks = new[]
+    var topLinks = new[]
     {
         (Controller: "Admin", Action: "Index", Label: "داشبورد", Icon: "dashboard"),
-        (Controller: "Admin", Action: "Customers", Label: "مشتریان", Icon: "building"),
-        (Controller: "Admin", Action: "Users", Label: "کاربران", Icon: "users")
+        (Controller: "Admin", Action: "Customers", Label: "مشتریان", Icon: "building")
     };
 
-    var storeAndSystemLinks = new[]
+    // زیرگزینه‌های مربوط به کاربران
+    var userSubLinks = new[]
     {
-        (Controller: "Admin", Action: "Products", Label: "کالاها", Icon: "box"),
+        (Controller: "Admin", Action: "Users", Label: "لیست کاربران", Icon: "people"),
+        (Controller: "Admin", Action: "UpgradeRequests", Label: "درخواست ارتقا", Icon: "person-check"),
+        (Controller: "Admin", Action: "RolesAndDiscounts", Label: "نقش‌ها و تخفیف‌ها", Icon: "shield-lock")
+    };
+
+    // زیرگزینه‌های مربوط به کالا
+    var productSubLinks = new[]
+    {
+        (Controller: "Admin", Action: "Products", Label: "لیست کالاها", Icon: "box-seam"),
         (Controller: "Admin", Action: "Categories", Label: "دسته‌بندی‌ها", Icon: "grid"),
-        (Controller: "Admin", Action: "BulkPricing", Label: "بارگذاری قیمت و موجودی", Icon: "upload"),
-        (Controller: "Admin", Action: "UpgradeRequests", Label: "کاربران و درخواست ارتقا", Icon: "user-check"),
-        (Controller: "Admin", Action: "RolesAndDiscounts", Label: "نقش‌ها و تخفیف‌ها", Icon: "percent"),
-        (Controller: "Admin", Action: "ContactSettings", Label: "تنظیمات تماس", Icon: "telephone"),
-        (Controller: "Admin", Action: "AuditLogs", Label: "تاریخچه تغییرات", Icon: "clock-history"),
-        (Controller: "Admin", Action: "Support", Label: "پشتیبان", Icon: "headset")
+        (Controller: "Admin", Action: "BulkPricing", Label: "بارگذاری قیمت و موجودی", Icon: "upload")
     };
 
     var publicLinks = new[]
@@ -34,17 +37,16 @@
         (Controller: "Home", Action: "Privacy", Label: "حریم خصوصی", Icon: "shield")
     };
 
-    var sections = isAdministrator
-        ? new[]
-          {
-              (Label: "مدیریت", Links: managementLinks),
-              (Label: "عملیات و فروشگاه", Links: storeAndSystemLinks),
-              (Label: "عمومی", Links: publicLinks)
-          }
-        : new[]
-          {
-              (Label: "عمومی", Links: publicLinks)
-          };
+    var hasActiveUserSubLink = userSubLinks.Any(sub =>
+        string.Equals(currentController, sub.Controller, StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, sub.Action, StringComparison.OrdinalIgnoreCase));
+
+    var hasActiveProductSubLink = productSubLinks.Any(sub =>
+        string.Equals(currentController, sub.Controller, StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, sub.Action, StringComparison.OrdinalIgnoreCase));
+
+    var isOrdersActive = string.Equals(currentController, "Admin", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, "OrdersAndInvoices", StringComparison.OrdinalIgnoreCase);
 }
 
 <aside class="crm-sidebar sanayi-sidebar offcanvas-lg offcanvas-end" id="crm-sidebar" tabindex="-1" aria-labelledby="crm-sidebar-title">
@@ -66,28 +68,121 @@
 
     <div class="offcanvas-body d-flex flex-column justify-content-between">
         <nav class="crm-nav" aria-label="منوی اصلی">
-            @foreach (var group in sections)
-            {
-                <div class="crm-nav-section">
-                    <p class="crm-nav-label sanayi-nav-label">@group.Label</p>
-                    <ul class="crm-nav-list">
-                        @foreach (var link in group.Links)
-                        {
-                            var isCurrent = string.Equals(currentController, link.Controller, StringComparison.OrdinalIgnoreCase)
-                            && string.Equals(currentAction, link.Action, StringComparison.OrdinalIgnoreCase);
-                            <li>
-                                <a class="crm-nav-link sanayi-nav-link @(isCurrent ? "active" : "")"
-                                   asp-controller="@link.Controller"
-                                   asp-action="@link.Action"
-                                   aria-current="@(isCurrent ? "page" : null)">
-                                    <partial name="_CrmIcon" model="link.Icon" />
-                                    <span>@link.Label</span>
-                                </a>
-                            </li>
-                        }
-                    </ul>
-                </div>
-            }
+            <ul class="crm-nav-list">
+                @if (isAdministrator)
+                {
+                    @foreach (var link in topLinks)
+                    {
+                        var isCurrent = string.Equals(currentController, link.Controller, StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(currentAction, link.Action, StringComparison.OrdinalIgnoreCase);
+                        <li>
+                            <a class="crm-nav-link sanayi-nav-link @(isCurrent ? "active" : "")"
+                               asp-controller="@link.Controller"
+                               asp-action="@link.Action"
+                               aria-current="@(isCurrent ? "page" : null)">
+                                <partial name="_CrmIcon" model="link.Icon" />
+                                <span>@link.Label</span>
+                            </a>
+                        </li>
+                    }
+
+                    <!-- گزینه کاربران با زیرمنوی بازشونده -->
+                    <li class="sanayi-nav-group">
+                        <button type="button"
+                                class="crm-nav-link sanayi-nav-link w-100 sanayi-collapse-toggle @(hasActiveUserSubLink ? "has-active" : "")"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#usersSubmenu"
+                                aria-expanded="@(hasActiveUserSubLink ? "true" : "false")"
+                                aria-controls="usersSubmenu">
+                            <span class="d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-people sanayi-menu-bi"></i>
+                                <span>کاربران</span>
+                            </span>
+                            <i class="bi bi-chevron-down sanayi-chevron"></i>
+                        </button>
+
+                        <div class="collapse @(hasActiveUserSubLink ? "show" : "")" id="usersSubmenu">
+                            <ul class="crm-nav-list sanayi-submenu">
+                                @foreach (var sub in userSubLinks)
+                                {
+                                    var isSubCurrent = string.Equals(currentController, sub.Controller, StringComparison.OrdinalIgnoreCase)
+                                    && string.Equals(currentAction, sub.Action, StringComparison.OrdinalIgnoreCase);
+                                    <li>
+                                        <a class="crm-nav-link sanayi-nav-link sanayi-sublink @(isSubCurrent ? "active" : "")"
+                                           asp-controller="@sub.Controller"
+                                           asp-action="@sub.Action"
+                                           aria-current="@(isSubCurrent ? "page" : null)">
+                                            <i class="bi bi-@sub.Icon sanayi-menu-bi"></i>
+                                            <span>@sub.Label</span>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- گزینه اصلی کالاها با زیرمنوی بازشونده -->
+                    <li class="sanayi-nav-group">
+                        <button type="button"
+                                class="crm-nav-link sanayi-nav-link w-100 sanayi-collapse-toggle @(hasActiveProductSubLink ? "has-active" : "")"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#productsSubmenu"
+                                aria-expanded="@(hasActiveProductSubLink ? "true" : "false")"
+                                aria-controls="productsSubmenu">
+                            <span class="d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-box-seam sanayi-menu-bi"></i>
+                                <span>کالاها</span>
+                            </span>
+                            <i class="bi bi-chevron-down sanayi-chevron"></i>
+                        </button>
+
+                        <div class="collapse @(hasActiveProductSubLink ? "show" : "")" id="productsSubmenu">
+                            <ul class="crm-nav-list sanayi-submenu">
+                                @foreach (var sub in productSubLinks)
+                                {
+                                    var isSubCurrent = string.Equals(currentController, sub.Controller, StringComparison.OrdinalIgnoreCase)
+                                    && string.Equals(currentAction, sub.Action, StringComparison.OrdinalIgnoreCase);
+                                    <li>
+                                        <a class="crm-nav-link sanayi-nav-link sanayi-sublink @(isSubCurrent ? "active" : "")"
+                                           asp-controller="@sub.Controller"
+                                           asp-action="@sub.Action"
+                                           aria-current="@(isSubCurrent ? "page" : null)">
+                                            <i class="bi bi-@sub.Icon sanayi-menu-bi"></i>
+                                            <span>@sub.Label</span>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- گزینه مجزای سفارشات و فاکتورها -->
+                    <li>
+                        <a class="crm-nav-link sanayi-nav-link @(isOrdersActive ? "active" : "")"
+                           asp-controller="Admin"
+                           asp-action="OrdersAndInvoices"
+                           aria-current="@(isOrdersActive ? "page" : null)">
+                            <i class="bi bi-receipt sanayi-menu-bi"></i>
+                            <span>سفارشات و فاکتورها</span>
+                        </a>
+                    </li>
+                }
+
+                @foreach (var link in publicLinks)
+                {
+                    var isCurrent = string.Equals(currentController, link.Controller, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(currentAction, link.Action, StringComparison.OrdinalIgnoreCase);
+                    <li>
+                        <a class="crm-nav-link sanayi-nav-link @(isCurrent ? "active" : "")"
+                           asp-controller="@link.Controller"
+                           asp-action="@link.Action"
+                           aria-current="@(isCurrent ? "page" : null)">
+                            <partial name="_CrmIcon" model="link.Icon" />
+                            <span>@link.Label</span>
+                        </a>
+                    </li>
+                }
+            </ul>
         </nav>
 
         @if (isAuthenticated || canSignIn)
