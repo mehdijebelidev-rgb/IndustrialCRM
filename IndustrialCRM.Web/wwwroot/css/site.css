@@ -1053,3 +1053,312 @@ body.bfz-public-body main:has(.products-index-page) {
         border-color: #111111;
         color: #ffffff;
     }
+
+/* =========================================
+   صفحه خانه، Hero بلور شده و ارتباط با ما (Home/Index)
+   ========================================= */
+.sanayi-home-page,
+.sanayi-home-page *:not(.bi) {
+    font-family: var(--font-vazirmatn) !important;
+}
+
+.crm-main-wrapper main:has(.sanayi-home-page),
+body.bfz-public-body main:has(.sanayi-home-page) {
+    padding: 0 !important;
+}
+
+.sanayi-hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: clamp(500px, 78vh, 720px);
+    background-color: #0b0b0b;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 3px solid #facc15;
+}
+
+.min-vh-75 {
+    min-height: clamp(500px, 78vh, 720px);
+}
+
+/* گیف تمام‌عرض با افکت بلور */
+.sanayi-hero-gif {
+    position: absolute;
+    inset: -16px;
+    width: calc(100% + 32px);
+    height: calc(100% + 32px);
+    object-fit: cover;
+    object-position: center;
+    filter: blur(7px) brightness(0.65);
+    transform: scale(1.03);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* لایه تیره یکنواخت برای خوانایی محتوای وسط‌چین */
+.sanayi-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient( circle at center, rgba(11, 11, 11, 0.72) 0%, rgba(11, 11, 11, 0.88) 100% );
+}
+
+.sanayi-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(250, 204, 21, 0.14);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    color: #facc15;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.sanayi-hero-title {
+    color: #ffffff;
+    font-size: clamp(1.9rem, 4vw, 3.15rem);
+    font-weight: 900;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.text-sanayi-gold {
+    color: #facc15;
+}
+
+.sanayi-hero-desc {
+    color: #e4e4e7;
+    font-size: clamp(0.98rem, 1.4vw, 1.15rem);
+    font-weight: 400;
+    line-height: 1.85;
+    max-width: 680px;
+}
+
+    .sanayi-hero-desc strong {
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+.sanayi-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+}
+
+.sanayi-hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background-color: #facc15;
+    color: #111111 !important;
+    border: 2px solid #facc15;
+    border-radius: 10px;
+    padding: 0.8rem 1.65rem;
+    font-size: 0.98rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+    .sanayi-hero-btn-primary:hover {
+        background-color: #eab308;
+        border-color: #eab308;
+        transform: translateY(-2px);
+    }
+
+.sanayi-hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background-color: rgba(17, 17, 17, 0.78);
+    color: #ffffff !important;
+    border: 2px solid #52525b;
+    border-radius: 10px;
+    padding: 0.8rem 1.65rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
+}
+
+    .sanayi-hero-btn-secondary:hover {
+        border-color: #facc15;
+        color: #facc15 !important;
+        transform: translateY(-2px);
+    }
+
+/* بخش‌های زیر Hero */
+.sanayi-home-section {
+    background-color: #ffffff;
+}
+
+.sanayi-home-section-alt {
+    background-color: #f5f5f5;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sanayi-home-section-title {
+    color: #111111;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-weight: 800;
+}
+
+.sanayi-home-section-subtitle {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.sanayi-feature-card {
+    background-color: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 1.85rem 1.5rem;
+    height: 100%;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+    .sanayi-feature-card:hover {
+        transform: translateY(-3px);
+        border-color: #facc15;
+    }
+
+.sanayi-feature-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background-color: #111111;
+    color: #facc15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    margin-bottom: 1.1rem;
+}
+
+.sanayi-feature-title {
+    color: #111111;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.sanayi-feature-desc {
+    color: #4b5563;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* بخش ارتباط با ما */
+.sanayi-contact-section {
+    background-color: #ffffff;
+}
+
+.sanayi-contact-info-box {
+    background-color: #111111;
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 2rem;
+    border-bottom: 4px solid #facc15;
+}
+
+.sanayi-contact-title {
+    color: #ffffff;
+    font-size: 1.55rem;
+    font-weight: 800;
+    margin-bottom: 0.65rem;
+}
+
+.sanayi-contact-lead {
+    color: #a3a3a3;
+    font-size: 0.92rem;
+    line-height: 1.75;
+}
+
+.sanayi-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+    .sanayi-contact-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+    }
+
+.sanayi-contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: #1f1f1f;
+    border: 1px solid #2e2e2e;
+    color: #facc15;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.05rem;
+}
+
+.sanayi-contact-list li strong {
+    display: block;
+    color: #facc15;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.sanayi-contact-list li span {
+    color: #e5e5e5;
+    font-size: 0.9rem;
+}
+
+.sanayi-contact-form-box {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+.sanayi-contact-form-title {
+    color: #111111;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+}
+
+.sanayi-contact-form-subtitle {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.sanayi-input {
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 0.68rem 0.95rem;
+    font-size: 0.92rem;
+    background-color: #ffffff;
+}
+
+    .sanayi-input:focus {
+        border-color: #111111;
+        box-shadow: 0 0 0 0.2rem rgba(250, 204, 21, 0.35);
+    }
+
+@media (max-width: 767.98px) {
+    .sanayi-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+}

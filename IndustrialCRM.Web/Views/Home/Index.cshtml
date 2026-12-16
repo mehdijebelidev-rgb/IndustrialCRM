@@ -1,5 +1,236 @@
 ﻿@{
     ViewData["Title"] = "خانه";
+
+    var highlights = new[]
+    {
+        (Icon: "bi-patch-check-fill", Title: "ضمانت اصالت و کیفیت", Desc: "تأمین مستقیم قطعات اصلی و معتبر حفاری، معدنی و راه‌سازی از برندهای شناخته‌شده."),
+        (Icon: "bi-lightning-charge-fill", Title: "استعلام و ارسال سریع", Desc: "پاسخ‌گویی فوری از طریق واتساپ و ارسال سریع سفارش‌ها به سراسر کشور."),
+        (Icon: "bi-person-badge-fill", Title: "شرایط ویژه مشتریان ثابت", Desc: "مشاهده قیمت روز، موجودی لحظه‌ای و تخفیف‌های اختصاصی پس از تأیید حساب.")
+    };
+
+    var featuredCategories = new[]
+    {
+        (Title: "سرمته و مته حفاری", Count: "۱۲۰ کالا", Icon: "bi-wrench-adjustable", Slug: "drill-bits"),
+        (Title: "میله و لوله حفاری", Count: "۶۴ کالا", Icon: "bi-tools", Slug: "drill-rods"),
+        (Title: "قطعات کمپرسور", Count: "۸۸ کالا", Icon: "bi-gear-wide-connected", Slug: "compressor-parts"),
+        (Title: "قطعات لودر و بیل", Count: "۱۵۰ کالا", Icon: "bi-truck-front-fill", Slug: "loader-excavator-parts")
+    };
 }
 
-<h1 class="crm-page-title">به <bdi>IndustrialCRM</bdi> خوش آمدید</h1>
+<div class="sanayi-home-page">
+    <!-- ۱. بخش Hero تمام‌عرض با گیف بلور شده و محتوای وسط‌چین -->
+    <section class="sanayi-hero-banner" aria-label="معرفی سنایی صنعت">
+        <img src="~/images/hero-banner.gif"
+             alt="تجهیزات و قطعات صنعتی سنایی صنعت"
+             class="sanayi-hero-gif" />
+
+        <div class="sanayi-hero-overlay"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row justify-content-center align-items-center min-vh-75 py-5">
+                <div class="col-12 col-lg-9 text-center d-flex flex-column align-items-center">
+                    <span class="sanayi-hero-badge">
+                        <i class="bi bi-gear-fill"></i>
+                        تأمین تخصصی قطعات حفاری، راه‌سازی و معدنی
+                    </span>
+
+                    <h1 class="sanayi-hero-title mt-3">
+                        تأمین سریع و مطمئن <span class="text-sanayi-gold">قطعات صنعتی</span> و معدنی
+                    </h1>
+
+                    <p class="sanayi-hero-desc mt-3 mx-auto">
+                        در <strong>سنایی صنعت</strong> مجموعه کاملی از سرمته و مته حفاری، قطعات کمپرسور، لودر و بیل مکانیکی را با استعلام فوری قیمت و شرایط ویژه برای مشتریان ثابت و پروژه‌های صنعتی در اختیار دارید.
+                    </p>
+
+                    <div class="sanayi-hero-actions justify-content-center mt-4">
+                        <a asp-controller="Products" asp-action="Categories" class="sanayi-hero-btn-primary">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>مشاهده دسته‌بندی کالاها</span>
+                        </a>
+
+                        <a asp-controller="Products" asp-action="Index" class="sanayi-hero-btn-secondary">
+                            <i class="bi bi-box-seam"></i>
+                            <span>فهرست محصولات و استعلام</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ۲. بخش چرا سنایی صنعت (ویژگی‌ها و مزایا) -->
+    <section class="sanayi-home-section py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="sanayi-home-section-title">چرا سنایی صنعت؟</h2>
+                <p class="sanayi-home-section-subtitle">همراه مطمئن پروژه‌های معدنی، عمرانی و کارگاه‌های صنعتی</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                @foreach (var item in highlights)
+                {
+                    <div class="col">
+                        <div class="sanayi-feature-card text-center">
+                            <div class="sanayi-feature-icon mx-auto">
+                                <i class="bi @item.Icon"></i>
+                            </div>
+                            <h3 class="sanayi-feature-title">@item.Title</h3>
+                            <p class="sanayi-feature-desc">@item.Desc</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ۳. بخش دسته‌بندی‌های پرکاربرد -->
+    <section class="sanayi-home-section sanayi-home-section-alt py-5">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                <div>
+                    <h2 class="sanayi-home-section-title mb-1">دسته‌بندی‌های پرکاربرد</h2>
+                    <p class="sanayi-home-section-subtitle mb-0">دسترسی سریع به پرتقاضاترین گروه‌های قطعات</p>
+                </div>
+                <a asp-controller="Products" asp-action="Categories" class="products-all-categories-link">
+                    مشاهده همه دسته‌بندی‌ها ←
+                </a>
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                @foreach (var cat in featuredCategories)
+                {
+                    <div class="col">
+                        <a asp-controller="Products"
+                           asp-action="Index"
+                           asp-route-slug="@cat.Slug"
+                           class="product-category-card">
+                            <div class="product-category-icon-box" aria-hidden="true">
+                                <i class="bi @cat.Icon"></i>
+                            </div>
+                            <h3 class="product-category-title">@cat.Title</h3>
+                            <span class="product-category-count">@cat.Count</span>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ۴. بخش ارتباط با ما و درخواست مشاوره / استعلام -->
+    <section id="contact-us" class="sanayi-contact-section py-5">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <!-- ستون اطلاعات تماس -->
+                <div class="col-12 col-lg-5">
+                    <div class="sanayi-contact-info-box h-100">
+                        <span class="sanayi-hero-badge mb-3">
+                            <i class="bi bi-headset"></i>
+                            پشتیبانی و واحد فروش
+                        </span>
+                        <h2 class="sanayi-contact-title">ارتباط با سنایی صنعت</h2>
+                        <p class="sanayi-contact-lead">
+                            برای دریافت مشاوره فنی، استعلام قیمت عمده یا ثبت سفارش قطعات خاص با کارشناسان فروش ما در ارتباط باشید.
+                        </p>
+
+                        <ul class="sanayi-contact-list list-unstyled mt-4 mb-4">
+                            <li>
+                                <span class="sanayi-contact-icon"><i class="bi bi-telephone-fill"></i></span>
+                                <div>
+                                    <strong>تلفن واحد فروش</strong>
+                                    <span dir="ltr">۰۲۱ - ۲۲۳۳۴۴۵۵</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="sanayi-contact-icon"><i class="bi bi-whatsapp"></i></span>
+                                <div>
+                                    <strong>استعلام سریع واتساپ</strong>
+                                    <span dir="ltr">۰۹۱۲ ۳۴۵ ۶۷۸۹</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="sanayi-contact-icon"><i class="bi bi-clock-fill"></i></span>
+                                <div>
+                                    <strong>ساعات پاسخ‌گویی</strong>
+                                    <span>شنبه تا چهارشنبه ۸:۳۰ تا ۱۷:۳۰ — پنج‌شنبه‌ها تا ۱۳:۳۰</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="sanayi-contact-icon"><i class="bi bi-geo-alt-fill"></i></span>
+                                <div>
+                                    <strong>نشانی دفتر مرکزی و انبار</strong>
+                                    <span>تهران، خیابان قزوین / جاده مخصوص، مجتمع صنعتی سنایی صنعت</span>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <a href="https://wa.me/989123456789"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="sanayi-hero-btn-primary w-100">
+                            <i class="bi bi-whatsapp"></i>
+                            <span>گفت‌وگوی مستقیم در واتساپ</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ستون فرم ارسال پیام / درخواست استعلام -->
+                <div class="col-12 col-lg-7">
+                    <div class="sanayi-contact-form-box h-100">
+                        <h3 class="sanayi-contact-form-title">ارسال پیام یا درخواست استعلام</h3>
+                        <p class="sanayi-contact-form-subtitle">
+                            مشخصات قطعه یا درخواست خود را بنویسید تا کارشناسان ما در کوتاه‌ترین زمان با شما تماس بگیرند.
+                        </p>
+
+                        <form id="homeContactForm" class="row g-3 mt-1">
+                            <div class="col-12 col-md-6">
+                                <label for="contactName" class="form-label fw-semibold">نام و نام خانوادگی</label>
+                                <input type="text" class="form-control sanayi-input" id="contactName" placeholder="مثلاً: علی رضایی" required />
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="contactPhone" class="form-label fw-semibold">شماره تماس</label>
+                                <input type="tel" class="form-control sanayi-input" id="contactPhone" placeholder="0912..." required />
+                            </div>
+
+                            <div class="col-12">
+                                <label for="contactSubject" class="form-label fw-semibold">موضوع درخواست</label>
+                                <input type="text" class="form-control sanayi-input" id="contactSubject" placeholder="استعلام قیمت سرمته، قطعات کمپرسور، درخواست همکاری و..." />
+                            </div>
+
+                            <div class="col-12">
+                                <label for="contactMessage" class="form-label fw-semibold">شرح درخواست یا کد قطعات</label>
+                                <textarea class="form-control sanayi-input" id="contactMessage" rows="4" placeholder="نام کالا، کد فنی یا مدل دستگاه را بنویسید..." required></textarea>
+                            </div>
+
+                            <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
+                                <button type="submit" class="sanayi-hero-btn-primary">
+                                    <i class="bi bi-send-fill"></i>
+                                    <span>ثبت و ارسال درخواست</span>
+                                </button>
+                                <span id="contactFormFeedback" class="text-success fw-semibold small d-none">
+                                    پیام شما با موفقیت ثبت شد. کارشناسان ما به‌زودی تماس می‌گیرند.
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("homeContactForm");
+            const feedback = document.getElementById("contactFormFeedback");
+            if (form && feedback) {
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    feedback.classList.remove("d-none");
+                    form.reset();
+                });
+            }
+        });
+    </script>
+}
