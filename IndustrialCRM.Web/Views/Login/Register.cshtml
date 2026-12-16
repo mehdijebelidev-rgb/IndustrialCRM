@@ -1,0 +1,436 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "ثبت‌نام مشتری";
+    var initialAddressesCount = Model.Addresses?.Count ?? 0;
+}
+
+<div class="sanayi-auth-page py-3 py-lg-4 px-3">
+    <div class="sanayi-register-card mx-auto">
+        <!-- هدر کارت ثبت‌نام -->
+        <div class="sanayi-auth-header d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 text-center text-sm-end">
+            <div class="d-flex flex-column flex-sm-row align-items-center gap-3">
+                <div class="sanayi-auth-icon-badge flex-shrink-0">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <div>
+                    <h1 class="sanayi-auth-title">ایجاد حساب کاربری مشتری</h1>
+                    <p class="sanayi-auth-subtitle mb-0">
+                        ثبت‌نام مشتریان حقیقی و حقوقی در سامانه سنایی صنعت
+                    </p>
+                </div>
+            </div>
+            <a asp-controller="Login" asp-action="Index" class="btn btn-sm btn-outline-light px-3 py-2 flex-shrink-0">
+                <i class="bi bi-box-arrow-in-right ms-1"></i>
+                ورود به حساب
+            </a>
+        </div>
+
+        <form asp-controller="Login" asp-action="Register" method="post" id="registerForm" class="sanayi-auth-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+            <!-- ردیف اصلی در دسکتاپ: اطلاعات هویتی (راست) + اطلاعات ورود (چپ) -->
+            <div class="row g-3 g-lg-4">
+                <!-- ستون راست: نوع مشتری و اطلاعات هویتی -->
+                <div class="col-12 col-lg-6">
+                    <div class="sanayi-form-section h-100 mb-0">
+                        <div class="sanayi-form-section-title">
+                            <i class="bi bi-person-vcard-fill"></i>
+                            <span>اطلاعات هویتی و نوع حساب</span>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label asp-for="CustomerType" class="form-label fw-bold small mb-1">
+                                    <i class="bi bi-briefcase text-warning ms-1"></i>
+                                    نوع مشتری
+                                </label>
+                                <select asp-for="CustomerType"
+                                        asp-items="Html.GetEnumSelectList<CustomerAccountType>()"
+                                        class="form-select sanayi-input"
+                                        id="customerTypeSelect">
+                                </select>
+                                <span asp-validation-for="CustomerType" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label asp-for="FirstName" class="form-label fw-semibold small mb-1">
+                                    <i class="bi bi-person ms-1 text-muted"></i>
+                                    نام
+                                </label>
+                                <input asp-for="FirstName" class="form-control sanayi-input" autocomplete="given-name" placeholder="مثلاً: علی" />
+                                <span asp-validation-for="FirstName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label asp-for="LastName" class="form-label fw-semibold small mb-1">
+                                    <i class="bi bi-person ms-1 text-muted"></i>
+                                    نام خانوادگی
+                                </label>
+                                <input asp-for="LastName" class="form-control sanayi-input" autocomplete="family-name" placeholder="مثلاً: رضایی" />
+                                <span asp-validation-for="LastName" class="text-danger small"></span>
+                            </div>
+
+                            <!-- فیلد مشتری حقیقی -->
+                            <div class="col-12" id="individualFieldsBox">
+                                <label asp-for="NationalCode" class="form-label fw-semibold small mb-1">
+                                    <i class="bi bi-card-heading ms-1 text-muted"></i>
+                                    کد ملی <span class="text-muted fw-normal smaller">(اختیاری)</span>
+                                </label>
+                                <input asp-for="NationalCode" class="form-control sanayi-input" dir="ltr" maxlength="10" placeholder="0012345678" />
+                                <span asp-validation-for="NationalCode" class="text-danger small"></span>
+                            </div>
+
+                            <!-- فیلدهای مشتری حقوقی -->
+                            <div class="col-12 d-none" id="legalFieldsBox">
+                                <div class="sanayi-legal-subbox">
+                                    <div class="small fw-bold text-dark mb-2">
+                                        <i class="bi bi-building-fill-check text-warning ms-1"></i>
+                                        مشخصات ثبتی شرکت / سازمان
+                                    </div>
+                                    <div class="row g-2">
+                                        <div class="col-12">
+                                            <label asp-for="CompanyName" class="form-label fw-semibold small mb-1">
+                                                <i class="bi bi-building ms-1 text-muted"></i>
+                                                نام شرکت / سازمان <span class="text-danger">*</span>
+                                            </label>
+                                            <input asp-for="CompanyName" class="form-control form-control-sm sanayi-input" placeholder="شرکت فنی و مهندسی..." />
+                                            <span asp-validation-for="CompanyName" class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="col-12 col-sm-6">
+                                            <label asp-for="CompanyNationalId" class="form-label fw-semibold small mb-1">
+                                                <i class="bi bi-hash ms-1 text-muted"></i>
+                                                شناسه ملی / کد ثبت <span class="text-danger">*</span>
+                                            </label>
+                                            <input asp-for="CompanyNationalId" class="form-control form-control-sm sanayi-input" dir="ltr" placeholder="14001234567" />
+                                            <span asp-validation-for="CompanyNationalId" class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="col-12 col-sm-6">
+                                            <label asp-for="EconomicCode" class="form-label fw-semibold small mb-1">
+                                                <i class="bi bi-receipt-cutoff ms-1 text-muted"></i>
+                                                کد اقتصادی <span class="text-muted fw-normal smaller">(اختیاری)</span>
+                                            </label>
+                                            <input asp-for="EconomicCode" class="form-control form-control-sm sanayi-input" dir="ltr" placeholder="411123456789" />
+                                            <span asp-validation-for="EconomicCode" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ستون چپ: اطلاعات ورود به سامانه -->
+                <div class="col-12 col-lg-6">
+                    <div class="sanayi-form-section h-100 mb-0 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="sanayi-form-section-title">
+                                <i class="bi bi-shield-lock-fill"></i>
+                                <span>اطلاعات ورود به سامانه</span>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label asp-for="Username" class="form-label fw-semibold small mb-1">
+                                        <i class="bi bi-at ms-1 text-muted"></i>
+                                        نام کاربری (انگلیسی)
+                                    </label>
+                                    <input asp-for="Username" class="form-control sanayi-input" autocomplete="username" dir="ltr" placeholder="ali.rezaei" />
+                                    <span asp-validation-for="Username" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <label asp-for="Password" class="form-label fw-semibold small mb-1">
+                                        <i class="bi bi-key-fill ms-1 text-muted"></i>
+                                        رمز عبور
+                                    </label>
+                                    <input asp-for="Password" class="form-control sanayi-input" autocomplete="new-password" dir="ltr" />
+                                    <span asp-validation-for="Password" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <label asp-for="ConfirmPassword" class="form-label fw-semibold small mb-1">
+                                        <i class="bi bi-check2-circle ms-1 text-muted"></i>
+                                        تکرار رمز عبور
+                                    </label>
+                                    <input asp-for="ConfirmPassword" class="form-control sanayi-input" autocomplete="new-password" dir="ltr" />
+                                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sanayi-auth-hint mt-3">
+                            <i class="bi bi-info-circle-fill text-warning"></i>
+                            <span>حساب شما پس از ثبت‌نام با نقش مشتری ایجاد می‌شود و در صورت نیاز می‌توانید آدرس‌های تحویل را از بخش آکاردئونی زیر اضافه کنید.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بخش آکاردئونی اختیاری: آدرس‌های تحویل -->
+            <div class="accordion sanayi-address-accordion mt-3 mt-lg-4" id="registerAddressAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="addressAccordionHeading">
+                        <button class="accordion-button @(initialAddressesCount > 0 ? "" : "collapsed")"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#addressAccordionCollapse"
+                                aria-expanded="@(initialAddressesCount > 0 ? "true" : "false")"
+                                aria-controls="addressAccordionCollapse">
+                            <span class="d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-geo-alt-fill text-warning fs-5"></i>
+                                <span class="fw-bold">آدرس‌های تحویل کالا</span>
+                                <span class="sanayi-optional-pill">اختیاری</span>
+                                <span class="sanayi-address-counter" id="addressCountBadge">@initialAddressesCount آدرس</span>
+                            </span>
+                        </button>
+                    </h2>
+
+                    <div id="addressAccordionCollapse"
+                         class="accordion-collapse collapse @(initialAddressesCount > 0 ? "show" : "")"
+                         aria-labelledby="addressAccordionHeading">
+                        <div class="accordion-body">
+                            <div class="row g-3 align-items-start">
+                                <!-- فرم افزودن آدرس جدید -->
+                                <div class="col-12 col-lg-7">
+                                    <div class="sanayi-address-builder p-3">
+                                        <div class="small fw-bold text-dark mb-2">
+                                            <i class="bi bi-plus-square-dotted text-warning ms-1"></i>
+                                            افزودن آدرس جدید
+                                        </div>
+                                        <div class="row g-2">
+                                            <div class="col-12 col-sm-4">
+                                                <label class="form-label smaller fw-semibold mb-1">
+                                                    <i class="bi bi-tag ms-1"></i>عنوان آدرس
+                                                </label>
+                                                <input type="text" id="addrTitle" class="form-control form-control-sm sanayi-input" placeholder="دفتر / کارگاه" />
+                                            </div>
+                                            <div class="col-6 col-sm-4">
+                                                <label class="form-label smaller fw-semibold mb-1">
+                                                    <i class="bi bi-map ms-1"></i>استان
+                                                </label>
+                                                <input type="text" id="addrProvince" class="form-control form-control-sm sanayi-input" placeholder="تهران" />
+                                            </div>
+                                            <div class="col-6 col-sm-4">
+                                                <label class="form-label smaller fw-semibold mb-1">
+                                                    <i class="bi bi-pin-map ms-1"></i>شهر
+                                                </label>
+                                                <input type="text" id="addrCity" class="form-control form-control-sm sanayi-input" placeholder="تهران" />
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label smaller fw-semibold mb-1">
+                                                    <i class="bi bi-signpost-split ms-1"></i>نشانی کامل پستی
+                                                </label>
+                                                <input type="text" id="addrLine" class="form-control form-control-sm sanayi-input" placeholder="خیابان، کوچه، پلاک، واحد..." />
+                                            </div>
+                                            <div class="col-12 col-sm-4">
+                                                <label class="form-label smaller fw-semibold mb-1">
+                                                    <i class="bi bi-mailbox ms-1"></i>کد پستی
+                                                </label>
+                                                <input type="text" id="addrPostal" class="form-control form-control-sm sanayi-input" dir="ltr" maxlength="10" placeholder="1234567890" />
+                                            </div>
+                                            <div class="col-6 col-sm-4">
+                                                <label class="form-label smaller fw-semibold mb-1">
+                                                    <i class="bi bi-person-check ms-1"></i>تحویل‌گیرنده
+                                                </label>
+                                                <input type="text" id="addrReceiver" class="form-control form-control-sm sanayi-input" placeholder="اختیاری" />
+                                            </div>
+                                            <div class="col-6 col-sm-4">
+                                                <label class="form-label smaller fw-semibold mb-1">
+                                                    <i class="bi bi-telephone ms-1"></i>تلفن تماس
+                                                </label>
+                                                <input type="tel" id="addrPhone" class="form-control form-control-sm sanayi-input" dir="ltr" placeholder="0912..." />
+                                            </div>
+                                            <div class="col-12 d-flex justify-content-between align-items-center pt-1">
+                                                <span id="addrErrorMsg" class="text-danger smaller d-none">لطفاً نشانی کامل را وارد کنید.</span>
+                                                <button type="button" id="addAddressBtn" class="sanayi-btn-add-address ms-auto">
+                                                    <i class="bi bi-plus-circle-fill"></i>
+                                                    <span>افزودن به لیست</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- لیست آدرس‌های فعلی -->
+                                <div class="col-12 col-lg-5">
+                                    <div class="small fw-bold text-dark mb-2">
+                                        <i class="bi bi-list-ul text-warning ms-1"></i>
+                                        لیست آدرس‌های فعلی
+                                    </div>
+                                    <div id="addedAddressesWrapper">
+                                        <div id="emptyAddressNotice" class="sanayi-empty-address-box text-center">
+                                            <i class="bi bi-geo text-muted fs-5 d-block mb-1"></i>
+                                            <span>هنوز آدرسی ثبت نشده است.</span>
+                                        </div>
+                                        <div id="addressesListContainer" class="d-flex flex-column gap-2"></div>
+                                        <div id="addressesHiddenInputs"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- دکمه ثبت نهایی و لینک ورود در یک ردیف جمع‌وجور در دسکتاپ -->
+            <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 mt-4 pt-2 border-top">
+                <button type="submit" class="sanayi-btn-gold px-5 py-2 fs-6 d-inline-flex align-items-center justify-content-center gap-2 w-100 w-sm-auto">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>تکمیل ثبت‌نام و ساخت حساب</span>
+                </button>
+
+                <p class="mb-0 text-center small text-muted">
+                    قبلاً ثبت‌نام کرده‌اید؟
+                    <a asp-controller="Login" asp-action="Index" class="fw-bold text-dark text-decoration-underline">وارد حساب شوید</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const typeSelect = document.getElementById("customerTypeSelect");
+            const individualBox = document.getElementById("individualFieldsBox");
+            const legalBox = document.getElementById("legalFieldsBox");
+
+            function toggleCustomerTypeFields() {
+                const isLegal = typeSelect.value === "2";
+                legalBox.classList.toggle("d-none", !isLegal);
+                individualBox.classList.toggle("d-none", isLegal);
+            }
+
+            typeSelect.addEventListener("change", toggleCustomerTypeFields);
+            toggleCustomerTypeFields();
+
+            const addresses = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Addresses ?? []));
+            const addBtn = document.getElementById("addAddressBtn");
+            const errorMsg = document.getElementById("addrErrorMsg");
+            const emptyNotice = document.getElementById("emptyAddressNotice");
+            const listContainer = document.getElementById("addressesListContainer");
+            const hiddenContainer = document.getElementById("addressesHiddenInputs");
+            const countBadge = document.getElementById("addressCountBadge");
+
+            function escapeHtml(str) {
+                return (str || "").replace(/[&<>"']/g, function (m) {
+                    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m];
+                });
+            }
+
+            function renderAddresses() {
+                listContainer.innerHTML = "";
+                hiddenContainer.innerHTML = "";
+                countBadge.textContent = `${addresses.length} آدرس`;
+
+                if (addresses.length === 0) {
+                    emptyNotice.classList.remove("d-none");
+                    return;
+                }
+
+                emptyNotice.classList.add("d-none");
+
+                addresses.forEach(function (addr, index) {
+                    const card = document.createElement("div");
+                    card.className = "sanayi-address-item-card";
+                    const titleText = addr.Title ? addr.Title : `آدرس ${index + 1}`;
+                    const locationParts = [addr.Province, addr.City].filter(Boolean).join("، ");
+
+                    card.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <div class="fw-bold text-dark small">
+                                    <i class="bi bi-geo-alt-fill text-warning ms-1"></i>
+                                    ${escapeHtml(titleText)}
+                                    ${index === 0 ? '<span class="badge bg-dark text-warning me-1">پیش‌فرض</span>' : ''}
+                                </div>
+                                <div class="text-muted smaller mt-1">
+                                    ${locationParts ? escapeHtml(locationParts) + " - " : ""}${escapeHtml(addr.AddressLine)}
+                                </div>
+                                <div class="text-muted smaller mt-1">
+                                    ${addr.PostalCode ? `<span class="ms-2">کد پستی: ${escapeHtml(addr.PostalCode)}</span>` : ""}
+                                    ${addr.ReceiverPhone ? `<span><i class="bi bi-telephone ms-1"></i>${escapeHtml(addr.ReceiverPhone)}</span>` : ""}
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" data-remove-index="${index}" title="حذف آدرس">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    listContainer.appendChild(card);
+
+                    const fields = {
+                        Title: addr.Title || "",
+                        Province: addr.Province || "",
+                        City: addr.City || "",
+                        AddressLine: addr.AddressLine || "",
+                        PostalCode: addr.PostalCode || "",
+                        ReceiverName: addr.ReceiverName || "",
+                        ReceiverPhone: addr.ReceiverPhone || "",
+                        IsDefault: index === 0 ? "true" : "false"
+                    };
+
+                    Object.keys(fields).forEach(function (key) {
+                        const input = document.createElement("input");
+                        input.type = "hidden";
+                        input.name = `Addresses[${index}].${key}`;
+                        input.value = fields[key];
+                        hiddenContainer.appendChild(input);
+                    });
+                });
+
+                listContainer.querySelectorAll("[data-remove-index]").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        const idx = parseInt(btn.getAttribute("data-remove-index"), 10);
+                        addresses.splice(idx, 1);
+                        renderAddresses();
+                    });
+                });
+            }
+
+            addBtn.addEventListener("click", function () {
+                const titleInput = document.getElementById("addrTitle");
+                const provinceInput = document.getElementById("addrProvince");
+                const cityInput = document.getElementById("addrCity");
+                const lineInput = document.getElementById("addrLine");
+                const postalInput = document.getElementById("addrPostal");
+                const receiverInput = document.getElementById("addrReceiver");
+                const phoneInput = document.getElementById("addrPhone");
+
+                if (!lineInput.value.trim()) {
+                    errorMsg.classList.remove("d-none");
+                    lineInput.focus();
+                    return;
+                }
+
+                errorMsg.classList.add("d-none");
+
+                addresses.push({
+                    Title: titleInput.value.trim(),
+                    Province: provinceInput.value.trim(),
+                    City: cityInput.value.trim(),
+                    AddressLine: lineInput.value.trim(),
+                    PostalCode: postalInput.value.trim(),
+                    ReceiverName: receiverInput.value.trim(),
+                    ReceiverPhone: phoneInput.value.trim(),
+                    IsDefault: addresses.length === 0
+                });
+
+                titleInput.value = "";
+                provinceInput.value = "";
+                cityInput.value = "";
+                lineInput.value = "";
+                postalInput.value = "";
+                receiverInput.value = "";
+                phoneInput.value = "";
+
+                renderAddresses();
+            });
+
+            renderAddresses();
+        });
+    </script>
+}

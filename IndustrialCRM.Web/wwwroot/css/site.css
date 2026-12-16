@@ -1769,3 +1769,200 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 .product-action-buttons span {
     text-align: center;
 }
+/* =========================================
+   صفحه ثبت‌نام عریض با آکاردئون آدرس (Register)
+   ========================================= */
+.sanayi-auth-page,
+.sanayi-auth-page *:not(.bi) {
+    font-family: var(--font-vazirmatn) !important;
+}
+
+.sanayi-register-card {
+    max-width: 1080px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #facc15;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(17, 17, 17, 0.06);
+    overflow: hidden;
+}
+
+.sanayi-auth-header {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 1.25rem 1.75rem;
+    border-bottom: 2px solid #facc15;
+}
+
+.sanayi-auth-icon-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: rgba(250, 204, 21, 0.14);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    color: #facc15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.sanayi-auth-title {
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 0 0 0.2rem;
+}
+
+.sanayi-auth-subtitle {
+    color: #a3a3a3;
+    font-size: 0.85rem;
+}
+
+.sanayi-auth-body {
+    padding: 1.35rem 1.75rem;
+}
+
+.sanayi-form-section {
+    background-color: #fafafa;
+    border: 1px solid #eceef2;
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
+}
+
+.sanayi-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #111111;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+    .sanayi-form-section-title i {
+        color: #d97706;
+        font-size: 1.05rem;
+    }
+
+.sanayi-auth-hint {
+    background-color: #fefce8;
+    border: 1px solid #fef08a;
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.82rem;
+    color: #374151;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.sanayi-legal-subbox {
+    background-color: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+}
+
+/* آکاردئون آدرس‌ها */
+.sanayi-address-accordion .accordion-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px !important;
+    overflow: hidden;
+    background-color: #fafafa;
+}
+
+.sanayi-address-accordion .accordion-button {
+    background-color: #fafafa;
+    color: #111111;
+    padding: 0.85rem 1.25rem;
+    box-shadow: none !important;
+}
+
+    .sanayi-address-accordion .accordion-button:not(.collapsed) {
+        background-color: #111111;
+        color: #ffffff;
+        border-bottom: 2px solid #facc15;
+    }
+
+    .sanayi-address-accordion .accordion-button::after {
+        margin-right: auto;
+        margin-left: 0;
+    }
+
+    .sanayi-address-accordion .accordion-button:not(.collapsed)::after {
+        filter: invert(1);
+    }
+
+.sanayi-optional-pill {
+    background-color: #e5e7eb;
+    color: #374151;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+}
+
+.sanayi-address-counter {
+    background-color: #facc15;
+    color: #111111;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+}
+
+.sanayi-address-builder {
+    background-color: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+}
+
+.sanayi-btn-add-address {
+    background-color: #111111;
+    color: #facc15;
+    border: 1px solid #111111;
+    border-radius: 8px;
+    padding: 0.42rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .sanayi-btn-add-address:hover {
+        background-color: #262626;
+        color: #fde047;
+    }
+
+.sanayi-empty-address-box {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 0.82rem;
+    color: #6b7280;
+}
+
+.sanayi-address-item-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-right: 3px solid #facc15;
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+}
+
+.smaller {
+    font-size: 0.78rem;
+}
+
+@media (max-width: 767.98px) {
+    .sanayi-auth-body {
+        padding: 1rem;
+    }
+}
