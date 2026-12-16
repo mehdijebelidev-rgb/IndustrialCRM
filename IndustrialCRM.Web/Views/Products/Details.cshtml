@@ -1,0 +1,25 @@
+@model IndustrialCRM.Domain.Entities.Product
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="products-list-page">
+    <article class="container py-4">
+        <a asp-action="Category" asp-route-slug="@Model.Category.Slug">@Model.Category.Title</a>
+        <h1 class="products-page-heading mt-3">@Model.Title</h1>
+        <dl>
+            <dt>کد کالا</dt><dd><bdi>@Model.Code</bdi></dd>
+            <dt>واحد</dt><dd>@Model.Unit</dd>
+            <dt>قیمت</dt><dd>@(User.Identity?.IsAuthenticated == true && Model.Price.HasValue ? Model.Price.Value.ToString("N0") : "تماس بگیرید")</dd>
+            @if (!string.IsNullOrWhiteSpace(Model.Brand))
+            {
+                <dt>برند</dt><dd>@Model.Brand</dd>
+            }
+            @foreach (var specification in Model.Attributes)
+            {
+                <dt>@specification.Name</dt><dd>@specification.Value</dd>
+            }
+        </dl>
+        <p>@Model.Description</p>
+    </article>
+</div>

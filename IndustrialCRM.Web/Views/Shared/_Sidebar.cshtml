@@ -1,5 +1,4 @@
 @using Microsoft.Extensions.Hosting
-@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostingEnvironment
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
@@ -7,7 +6,7 @@
     var isAdministrator = User.IsInRole(AppRoles.Administrator);
     var isLogin = string.Equals(currentController, "Login", StringComparison.OrdinalIgnoreCase);
     var username = User.Identity?.Name;
-    var canSignIn = !isAdministrator && HostingEnvironment.IsDevelopment();
+    var canSignIn = !isAuthenticated;
 
     var topLinks = new[]
     {
@@ -40,6 +39,7 @@
         string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase);
 
     var hasActiveUserSubLink = userSubLinks.Any(sub => IsCurrent(sub.Controller, sub.Action));
+    var showProductSubmenu = IsCurrent("Admin", "Users");
     var hasActiveProductSubLink = productSubLinks.Any(sub => IsCurrent(sub.Controller, sub.Action));
     var isOrdersActive = IsCurrent("Admin", "OrdersAndInvoices");
 }
@@ -48,7 +48,7 @@
     <div class="crm-sidebar-header sanayi-sidebar-header">
         <a class="crm-brand sanayi-sidebar-brand" asp-controller="Home" asp-action="Index">
             <span class="sanayi-sidebar-logo-box" aria-hidden="true">
-                <img src="~/images/logo.png" alt="سنایی صنعت" onerror="this.style.display='none'" />
+                <partial name="_CrmIcon" model="@("factory")" />
             </span>
             <span class="d-flex flex-column text-end">
                 <bdi id="crm-sidebar-title" class="sanayi-sidebar-title">پنل مدیریت</bdi>
@@ -123,7 +123,7 @@
                                 class="crm-nav-link sanayi-nav-link w-100 sanayi-collapse-toggle @(hasActiveProductSubLink ? "has-active" : "")"
                                 data-bs-toggle="collapse"
                                 data-bs-target="#productsSubmenu"
-                                aria-expanded="@(hasActiveProductSubLink ? "true" : "false")"
+                                aria-expanded="@(hasActiveProductSubLink || showProductSubmenu ? "true" : "false")"
                                 aria-controls="productsSubmenu">
                             <span class="d-inline-flex align-items-center gap-2">
                                 <i class="bi bi-box-seam sanayi-menu-bi"></i>
@@ -132,7 +132,7 @@
                             <i class="bi bi-chevron-down sanayi-chevron"></i>
                         </button>
 
-                        <div class="collapse @(hasActiveProductSubLink ? "show" : "")" id="productsSubmenu">
+                        <div class="collapse @(hasActiveProductSubLink || showProductSubmenu ? "show" : "")" id="productsSubmenu">
                             <ul class="crm-nav-list sanayi-submenu">
                                 @foreach (var sub in productSubLinks)
                                 {
@@ -202,7 +202,7 @@
                     <form asp-controller="Login" asp-action="Logout" method="post" class="m-0">
                         <button class="crm-nav-link sanayi-nav-link w-100" type="submit">
                             <partial name="_CrmIcon" model="@("logout")" />
-                            <span>خروج</span>
+                            <span class="visually-hidden">خروج</span>
                         </button>
                     </form>
                 }

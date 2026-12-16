@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8" />
@@ -7,25 +7,40 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/industrial-admin.css" asp-append-version="true" />
+    <script src="~/js/industrial-admin.js" asp-append-version="true"></script>
 </head>
 <body class="crm-admin-body">
     <div class="crm-layout-shell">
         <partial name="_Sidebar" />
 
         <div class="crm-main-wrapper">
-            <div class="crm-mobile-topbar d-lg-none">
-                <button class="sanayi-toggler"
-                        type="button"
-                        data-bs-toggle="offcanvas"
-                        data-bs-target="#crm-sidebar"
-                        aria-controls="crm-sidebar"
-                        aria-label="باز کردن منو">
-                    <i class="bi bi-list fs-4 text-warning"></i>
+            <header class="industrial-bar">
+                <button class="industrial-menu d-lg-none" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#crm-sidebar" aria-controls="crm-sidebar" aria-label="باز کردن منو">
+                    <partial name="_CrmIcon" model="@("menu")" />
                 </button>
-                <span class="fw-bold">پنل مدیریت - سنایی صنعت</span>
-            </div>
+                <nav aria-label="مسیر صفحه" class="industrial-crumb">
+                    <a asp-controller="Admin" asp-action="Index">پنل مدیریت</a>
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    @if (ViewContext.RouteData.Values["action"]?.ToString() == "Users")
+                    {
+                        <span>کاربران</span>
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        <b aria-current="page">لیست کاربران</b>
+                    }
+                    else
+                    {
+                        <b aria-current="page">@ViewData["Title"]</b>
+                    }
+                </nav>
+                <div class="industrial-mode" role="group" aria-label="تم نمایش">
+                    <button type="button" data-industrial-theme="light" aria-label="تم روشن" aria-pressed="true"><i class="bi bi-sun" aria-hidden="true"></i></button>
+                    <button type="button" data-industrial-theme="dark" aria-label="تم تیره" aria-pressed="false"><i class="bi bi-moon" aria-hidden="true"></i></button>
+                </div>
+            </header>
 
-            <main class="container-fluid py-4 px-3 px-lg-5">
+            <main class="industrial-main">
                 @RenderBody()
             </main>
         </div>

@@ -1,12 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using IndustrialCRM.ApplicationContract.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
-namespace IndustrialCRM.Web.Controllers
+namespace IndustrialCRM.Web.Controllers;
+
+public class CategoriesController(IProductService products) : Controller
 {
-    public class CategoriesController : Controller
-    {
-        public IActionResult Index()
-        {
-            return View();
-        }
-    }
+    [HttpGet]
+    public async Task<IActionResult> Index(CancellationToken cancellationToken) =>
+        View(await products.CategoriesAsync(cancellationToken));
 }

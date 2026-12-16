@@ -1,74 +1,45 @@
-using System.Security.Claims;
+using IndustrialCRM.Domain.Entities.User;
 using IndustrialCRM.Web.Models;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-namespace IndustrialCRM.Web.Controllers
+namespace IndustrialCRM.Web.Controllers;
+
+public class LoginController(SignInManager<User> signInManager, UserManager<User> users) : Controller
 {
-    public class LoginController(IWebHostEnvironment environment) : Controller
+    [HttpGet]
+    public IActionResult Index(string? returnUrl = null) =>
+        View(new LoginViewModel { ReturnUrl = returnUrl });
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Index(LoginViewModel model)
     {
-        private const string DevelopmentUsername = "admin";
-        private const string DevelopmentPassword = "CrmDev!2026";
+        if (!ModelState.IsValid)
+            return View(model);
 
-        [HttpGet]
-        public IActionResult Index([FromQuery] string? returnUrl = null)
+        var user = await users.FindByNameAsync(model.Username.Trim());
+        if (user is null || !user.IsActive || user.IsDeleted ||
+            !(await signInManager.PasswordSignInAsync(user, model.Password, false, lockoutOnFailure: true)).Succeeded)
         {
-            if (!environment.IsDevelopment())
-            {
-                return NotFound();
-            }
-
-            return View(new LoginViewModel { ReturnUrl = returnUrl });
+            ModelState.AddModelError(string.Empty, "نام کاربری یا رمز عبور اشتباه است.");
+            return View(model);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Index(LoginViewModel model)
-        {
-            if (!environment.IsDevelopment())
-            {
-                return NotFound();
-            }
+        return Url.IsLocalUrl(model.ReturnUrl)
+            ? LocalRedirect(model.ReturnUrl)
+            : RedirectToAction(nameof(HomeController.Index), "Home");
+    }
 
-            if (!ModelState.IsValid)
-            {
-                return View(model);
-            }
+    [HttpGet]
+    public IActionResult AccessDenied() => StatusCode(403, "دسترسی به این صفحه مجاز نیست.");
 
-            if (model.Username != DevelopmentUsername || model.Password != DevelopmentPassword)
-            {
-                ModelState.AddModelError(string.Empty, "نام کاربری یا رمز عبور اشتباه است.");
-                return View(model);
-            }
-
-            var identity = new ClaimsIdentity(
-                [
-                    new Claim(ClaimTypes.Name, DevelopmentUsername),
-                    new Claim(ClaimTypes.Role, AppRoles.Administrator)
-                ],
-                CookieAuthenticationDefaults.AuthenticationScheme);
-
-            await HttpContext.SignInAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(identity));
-
-            if (Url.IsLocalUrl(model.ReturnUrl))
-            {
-                return LocalRedirect(model.ReturnUrl);
-            }
-
-            return RedirectToAction(nameof(HomeController.Index), "Home");
-        }
-
-        [Authorize]
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Logout()
-        {
-            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToAction(nameof(Index));
-        }
+    [Microsoft.AspNetCore.Authorization.Authorize]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout()
+    {
+        await signInManager.SignOutAsync();
+        return RedirectToAction(nameof(Index));
     }
 }

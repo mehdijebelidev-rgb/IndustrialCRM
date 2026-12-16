@@ -1,38 +1,48 @@
-using Microsoft.AspNetCore.Authentication.Cookies;
+using IndustrialCRM.Application.Services;
+using IndustrialCRM.ApplicationContract.Interfaces;
+using IndustrialCRM.Domain.Entities.User;
+using IndustrialCRM.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("Crm")
+    ?? $"Data Source={Path.Combine(builder.Environment.ContentRootPath, "industrialcrm.db")}";
 
-// Add services to the container.
+builder.Services.AddDbContext<CrmDbContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddIdentity<User, Role>()
+    .AddEntityFrameworkStores<CrmDbContext>();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Login";
+    options.AccessDeniedPath = "/Login/AccessDenied";
+});
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IAccountDirectory, AccountDirectory>();
 builder.Services.AddControllersWithViews();
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        options.LoginPath = "/Login";
-        options.AccessDeniedPath = "/Login";
-    });
 
 var app = builder.Build();
+var seedOnly = app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Seed:Only");
 
-// Configure the HTTP request pipeline.
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await scope.ServiceProvider.GetRequiredService<CrmDbContext>().Database.MigrateAsync();
+    await IndustrialCRM.Web.DatabaseSeed.RunAsync(scope.ServiceProvider, app.Configuration, app.Environment);
+}
+
+if (seedOnly)
+    return;
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapStaticAssets();
-
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
+app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}").WithStaticAssets();
 
 app.Run();

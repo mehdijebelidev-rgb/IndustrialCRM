@@ -1,34 +1,16 @@
-﻿@{
-    ViewData["Title"] = "سرمته و مته حفاری - محصولات";
+@model IReadOnlyList<IndustrialCRM.Domain.Entities.Product>
+@{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
-
-    var subCategories = new[]
-    {
-        (Key: "all", Label: "همه"),
-        (Key: "button-bit", Label: "سرمته دکمه‌ای"),
-        (Key: "cross-bit", Label: "سرمته صلیبی"),
-        (Key: "diamond-bit", Label: "مته الماسه")
-    };
-
-    var products = new[]
-    {
-        (Code: "DB-45-R32", Title: "سرمته دکمه‌ای ۴۵ میلی‌متر رزوه R32", Brand: "[برند]", PriceText: "قیمت: تماس بگیرید", SubCategory: "button-bit", Page: 1),
-        (Code: "DB-51-R32", Title: "سرمته دکمه‌ای ۵۱ میلی‌متر رزوه R32", Brand: "[برند]", PriceText: "قیمت: تماس بگیرید", SubCategory: "button-bit", Page: 1),
-        (Code: "DB-64-T38", Title: "سرمته دکمه‌ای ۶۴ میلی‌متر رزوه T38", Brand: "[برند]", PriceText: "قیمت: تماس بگیرید", SubCategory: "button-bit", Page: 1),
-        (Code: "CB-38-H22", Title: "سرمته صلیبی ۳۸ میلی‌متر", Brand: "[برند]", PriceText: "قیمت: تماس بگیرید", SubCategory: "cross-bit", Page: 1),
-        (Code: "CB-41-H22", Title: "سرمته صلیبی ۴۱ میلی‌متر", Brand: "[برند]", PriceText: "قیمت: تماس بگیرید", SubCategory: "cross-bit", Page: 1),
-        (Code: "TB-36-H22", Title: "سرمته تیغه‌ای ۳۶ میلی‌متر", Brand: "[برند]", PriceText: "قیمت: تماس بگیرید", SubCategory: "cross-bit", Page: 1),
-        (Code: "DB-76-T45", Title: "سرمته دکمه‌ای ۷۶ میلی‌متر رزوه T45", Brand: "[برند]", PriceText: "قیمت: تماس بگیرید", SubCategory: "button-bit", Page: 1),
-        (Code: "DM-30-NQ", Title: "مته الماسه ۳۰ میلی‌متر", Brand: "[برند]", PriceText: "قیمت: تماس بگیرید", SubCategory: "diamond-bit", Page: 1)
-    };
+    var subCategories = Model.Select(product => (product.Category.Slug, product.Category.Title))
+        .Distinct().Prepend((Slug: "all", Title: "همه")).ToArray();
 }
 
 <div class="products-list-page">
     <div class="container-fluid px-3 px-lg-5 py-4">
         <!-- عنوان دسته و تعداد کالا -->
         <div class="products-header-row mb-3">
-            <h1 class="products-page-heading">سرمته و مته حفاری</h1>
-            <p class="products-page-count">۱۲۰ کالا</p>
+            <h1 class="products-page-heading">@ViewData["Title"]</h1>
+            <p class="products-page-count">@Model.Count کالا</p>
         </div>
 
         <!-- دکمه‌های فیلتر زیرگروه (چیدمان RTL از راست به چپ) -->
@@ -38,8 +20,8 @@
                 var sub = subCategories[i];
                 <button type="button"
                         class="products-filter-btn @(i == 0 ? "active" : "")"
-                        data-filter="@sub.Key">
-                    @sub.Label
+                        data-filter="@sub.Slug">
+                    @sub.Title
                 </button>
             }
         </div>
@@ -51,16 +33,19 @@
             </span>
             @if (!isAuthenticated)
             {
-                <a asp-controller="Login" asp-action="Index" class="products-price-banner-link">ورود مشتریان</a>
+                <a asp-controller="Login" asp-action="Index" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)" class="products-price-banner-link">ورود مشتریان</a>
             }
         </div>
 
-        <!-- گرید ۴ ستونه کارت‌های کالا -->
+        @if (Model.Count == 0)
+        {
+            <p>کالایی برای نمایش وجود ندارد.</p>
+        }
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="productsGrid">
-            @foreach (var item in products)
+            @foreach (var item in Model)
             {
                 var inquiryText = Uri.EscapeDataString($"سلام، جهت استعلام قیمت و موجودی کالای «{item.Title}» با کد {item.Code} لطفاً راهنمایی بفرمایید.");
-                <div class="col product-card-col" data-subcategory="@item.SubCategory">
+                <div class="col product-card-col" data-subcategory="@item.Category.Slug">
                     <article class="product-item-card">
                         <a asp-controller="Products"
                            asp-action="Details"
@@ -88,7 +73,7 @@
                                    aria-label="استعلام سریع @item.Title">
                                     <i class="bi bi-chat-dots"></i>
                                 </a>
-                                <span class="product-item-price">@item.PriceText</span>
+                                <span class="product-item-price">@(isAuthenticated && item.Price.HasValue ? $"قیمت: {item.Price:N0}" : "قیمت: تماس بگیرید")</span>
                             </div>
                         </div>
                     </article>
@@ -96,12 +81,6 @@
             }
         </div>
 
-        <!-- صفحه‌بندی -->
-        <nav class="products-pagination mt-5" aria-label="صفحه‌بندی محصولات">
-            <a href="?page=3" class="products-page-btn">۳</a>
-            <a href="?page=2" class="products-page-btn">۲</a>
-            <a href="?page=1" class="products-page-btn active" aria-current="page">۱</a>
-        </nav>
     </div>
 </div>
 

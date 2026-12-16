@@ -1,4 +1,5 @@
-﻿@{
+@model IReadOnlyList<IndustrialCRM.ApplicationContract.Interfaces.CategorySummary>
+@{
     ViewData["Title"] = "کاتالوگ قطعات و کالاها";
 
     var popularSearches = new[]
@@ -8,17 +9,6 @@
         "کلاه ایمنی"
     };
 
-    var categories = new[]
-    {
-        (Title: "سرمته و مته حفاری", Count: "۱۲۰ کالا", Slug: "drill-bits"),
-        (Title: "میله و لوله حفاری", Count: "۶۴ کالا", Slug: "drill-rods"),
-        (Title: "قطعات کمپرسور", Count: "۸۸ کالا", Slug: "compressor-parts"),
-        (Title: "قطعات لودر و بیل", Count: "۱۵۰ کالا", Slug: "loader-excavator-parts"),
-        (Title: "چکش و ابزار دستی", Count: "۷۲ کالا", Slug: "hammers-hand-tools"),
-        (Title: "شلینگ و اتصالات", Count: "۹۵ کالا", Slug: "hoses-fittings"),
-        (Title: "لوازم ایمنی", Count: "۴۰ کالا", Slug: "safety-gear"),
-        (Title: "روغن و مصرفی‌ها", Count: "۳۸ کالا", Slug: "oils-consumables")
-    };
 }
 
 <div class="products-index-page">
@@ -46,9 +36,7 @@
                         <span class="products-popular-label">جست‌وجوهای پرتکرار:</span>
                         @foreach (var term in popularSearches)
                         {
-                            <a href="javascript:void(0)"
-                               class="products-popular-link"
-                               data-search-term="@term">@term</a>
+                            <a asp-controller="Products" asp-action="Search" asp-route-q="@term" class="products-popular-link">@term</a>
                         }
                     </div>
                 </div>
@@ -62,14 +50,15 @@
             <!-- هدر بخش دسته‌بندی‌ها -->
             <div class="d-flex align-items-center justify-content-between mb-4">
                 <h2 class="products-section-title m-0">دسته‌بندی کالاها</h2>
-                <a asp-controller="Products" asp-action="Categories" class="products-all-categories-link">
-                    همه دسته‌ها ←
-                </a>
+                <a asp-controller="Products" asp-action="Index" class="products-all-categories-link">همه کالاها ←</a>
             </div>
 
-            <!-- گرید کارت‌های دسته‌بندی -->
+            @if (Model.Count == 0)
+            {
+                <p>دسته‌ای برای نمایش وجود ندارد.</p>
+            }
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-                @foreach (var category in categories)
+                @foreach (var category in Model)
                 {
                     <div class="col">
                         <a asp-controller="Products"
@@ -80,7 +69,7 @@
                                 <i class="bi bi-wrench-adjustable"></i>
                             </div>
                             <h3 class="product-category-title">@category.Title</h3>
-                            <span class="product-category-count">@category.Count</span>
+                            <span class="product-category-count">@category.Count کالا</span>
                         </a>
                     </div>
                 }
@@ -118,21 +107,3 @@
         </div>
     </section>
 </div>
-
-@section Scripts {
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const input = document.getElementById("productSearchInput");
-            const links = document.querySelectorAll(".products-popular-link[data-search-term]");
-
-            links.forEach(function (link) {
-                link.addEventListener("click", function (e) {
-                    e.preventDefault();
-                    if (!input) return;
-                    input.value = link.getAttribute("data-search-term") || "";
-                    input.focus();
-                });
-            });
-        });
-    </script>
-}
