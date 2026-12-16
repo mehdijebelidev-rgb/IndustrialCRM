@@ -1,25 +1,266 @@
+@using System.Globalization
 @model IndustrialCRM.Domain.Entities.Product
 @{
-    ViewData["Title"] = Model.Title;
+    ViewData["Title"] = Model.MetaTitle ?? Model.Title;
+
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var sortedAttributes = (Model.Attributes ?? Array.Empty<IndustrialCRM.Domain.Entities.ProductAttribute>())
+        .OrderBy(a => a.SortOrder)
+        .ThenBy(a => a.Id)
+        .ToList();
+
+    var technicalCodeAttr = sortedAttributes.FirstOrDefault(a =>
+        !string.IsNullOrWhiteSpace(a.Name) &&
+        (a.Name.Contains("کد فنی", StringComparison.OrdinalIgnoreCase) ||
+         a.Name.Contains("کد سازنده", StringComparison.OrdinalIgnoreCase)));
+
+    var compatibleModelsAttr = sortedAttributes.FirstOrDefault(a =>
+        !string.IsNullOrWhiteSpace(a.Name) &&
+        (a.Name.Contains("دستگاه", StringComparison.OrdinalIgnoreCase) ||
+         a.Name.Contains("مناسب", StringComparison.OrdinalIgnoreCase)));
+
+    var compatibleModels = compatibleModelsAttr is not null
+        ? compatibleModelsAttr.Value
+            .Split(new[] { '،', ',', '/', '|', '-' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Where(s => !string.IsNullOrWhiteSpace(s))
+            .ToList()
+        : new List<string>();
+
+    var tableAttributes = sortedAttributes
+        .Where(a => a != technicalCodeAttr && a != compatibleModelsAttr)
+        .ToList();
+
+    var whatsappMessage = Uri.EscapeDataString(
+        $"سلام، جهت سفارش و استعلام قیمت کالای «{Model.Title}» با کد {Model.Code} لطفاً راهنمایی بفرمایید.");
+    var whatsappUrl = $"https://wa.me/?text={whatsappMessage}";
 }
 
-<div class="products-list-page">
-    <article class="container py-4">
-        <a asp-action="Category" asp-route-slug="@Model.Category.Slug">@Model.Category.Title</a>
-        <h1 class="products-page-heading mt-3">@Model.Title</h1>
-        <dl>
-            <dt>کد کالا</dt><dd><bdi>@Model.Code</bdi></dd>
-            <dt>واحد</dt><dd>@Model.Unit</dd>
-            <dt>قیمت</dt><dd>@(User.Identity?.IsAuthenticated == true && Model.Price.HasValue ? Model.Price.Value.ToString("N0") : "تماس بگیرید")</dd>
-            @if (!string.IsNullOrWhiteSpace(Model.Brand))
-            {
-                <dt>برند</dt><dd>@Model.Brand</dd>
-            }
-            @foreach (var specification in Model.Attributes)
-            {
-                <dt>@specification.Name</dt><dd>@specification.Value</dd>
-            }
-        </dl>
-        <p>@Model.Description</p>
-    </article>
+<div class="product-details-page">
+    <div class="container-fluid px-3 px-lg-5 py-4">
+        <article class="product-master-card">
+            <!-- نوار بالای کارت: مسیر ناوبری -->
+            <div class="product-master-topbar">
+                <nav aria-label="مسیر صفحه" class="product-breadcrumb-bar">
+                    <ol class="product-breadcrumb-list">
+                        <li><a asp-controller="Home" asp-action="Index">خانه</a></li>
+                        <li><span class="product-breadcrumb-sep">/</span></li>
+                        <li>
+                            <a asp-controller="Products" asp-action="Category" asp-route-slug="@Model.Category.Slug">
+                                @Model.Category.Title
+                            </a>
+                        </li>
+                        <li><span class="product-breadcrumb-sep">/</span></li>
+                        <li class="active" aria-current="page">@Model.Title</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <!-- بدنه اصلی کارت: گالری تصویر (راست در دسکتاپ) + مشخصات و خرید (چپ در دسکتاپ) -->
+            <div class="product-master-body">
+                <div class="row g-4 align-items-start">
+                    <!-- ستون گالری تصویر کالا (در دسکتاپ در سمت راست) -->
+                    <div class="col-12 col-lg-5 order-lg-1">
+                        <div class="product-gallery-wrapper">
+                            <div class="product-gallery-main" id="productMainImageBox">
+                                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                                {
+                                    <img src="@Model.ImageUrl"
+                                         alt="@Model.Title"
+                                         id="productMainImage"
+                                         class="product-gallery-main-img" />
+                                }
+                                else
+                                {
+                                    <div class="product-gallery-placeholder" id="productMainPlaceholder">
+                                        <i class="bi bi-image"></i>
+                                        <span>[عکس کالا]</span>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="product-gallery-thumbs mt-3" role="group" aria-label="تصاویر کالا">
+                                @for (var i = 0; i < 4; i++)
+                                {
+                                    <button type="button"
+                                            class="product-thumb-btn @(i == 3 ? "active" : "")"
+                                            data-thumb-index="@i"
+                                            aria-label="تصویر @(i + 1)">
+                                        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl) && i == 0)
+                                        {
+                                            <img src="@Model.ImageUrl" alt="@Model.Title" class="product-thumb-img" />
+                                        }
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ستون عنوان، کدها، باکس قیمت و دکمه‌ها (در دسکتاپ در سمت چپ) -->
+                    <div class="col-12 col-lg-7 order-lg-2">
+                        <div class="product-main-info text-end">
+                            @if (!string.IsNullOrWhiteSpace(Model.Brand))
+                            {
+                                <span class="product-brand-tag">@Model.Brand</span>
+                            }
+
+                            <h1 class="product-details-title text-end">@Model.Title</h1>
+
+                            <!-- بج‌های کد کالا و کد فنی -->
+                            <div class="product-code-badges justify-content-start mt-2 mb-4">
+                                <span class="product-code-pill">
+                                    <i class="bi bi-upc-scan"></i>
+                                    کد کالا: <bdi>@Model.Code</bdi>
+                                </span>
+                                @if (technicalCodeAttr is not null)
+                                {
+                                    <span class="product-code-pill">
+                                        <i class="bi bi-cpu"></i>
+                                        کد فنی: <bdi>@technicalCodeAttr.Value</bdi>
+                                    </span>
+                                }
+                            </div>
+
+                            <!-- باکس قیمت و سفارش -->
+                            <div class="product-purchase-card">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <span class="product-price-label">قیمت برای شما</span>
+                                    @if (isAuthenticated && Model.Price.HasValue)
+                                    {
+                                        <span class="product-partner-badge">قیمت ویژه حساب</span>
+                                    }
+                                </div>
+
+                                @if (isAuthenticated && Model.Price.HasValue)
+                                {
+                                    <div class="product-price-row">
+                                        <div class="product-price-current">
+                                            <span class="product-price-amount">@Model.Price.Value.ToString("N0", CultureInfo.InvariantCulture)</span>
+                                            <span class="product-price-unit">تومان</span>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="product-price-row">
+                                        <span class="product-price-inquiry">تماس بگیرید</span>
+                                        @if (!isAuthenticated)
+                                        {
+                                            <a asp-controller="Login" asp-action="Index" class="product-login-inline-link">
+                                                ورود به حساب برای مشاهده قیمت روز
+                                            </a>
+                                        }
+                                    </div>
+                                }
+
+                                <div class="product-stock-meta mt-2 mb-3">
+                                    <span class="product-stock-dot @(Model.StockStatus == IndustrialCRM.Domain.Enums.StockStatus.Inquiry ? "is-inquiry" : "is-available")"></span>
+                                    <span>@(isAuthenticated ? "استعلام موجودی فعال" : "موجودی و قیمت پس از استعلام یا ورود")</span>
+                                    @if (Model.PriceUpdatedAt.HasValue)
+                                    {
+                                        <span class="product-updated-date">
+                                            آخرین به‌روزرسانی قیمت: @Model.PriceUpdatedAt.Value.ToString("yyyy/MM/dd HH:mm", CultureInfo.InvariantCulture)
+                                        </span>
+                                    }
+                                </div>
+
+                                <div class="product-action-buttons">
+                                    <a href="@whatsappUrl"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="product-btn-whatsapp">
+                                        <i class="bi bi-chat-dots"></i>
+                                        <span>سفارش در واتساپ</span>
+                                    </a>
+
+                                    <a href="#contact-phone" class="product-btn-call">
+                                        <i class="bi bi-telephone"></i>
+                                        <span>تماس تلفنی</span>
+                                    </a>
+                                </div>
+
+                                <p class="product-purchase-note mt-3 mb-0">
+                                    ثبت سفارش مستقیم در سایت در نسخه‌های بعدی اضافه می‌شود.
+                                </p>
+                            </div>
+
+                            <!-- مناسب برای دستگاه‌های -->
+                            @if (compatibleModels.Count > 0)
+                            {
+                                <div class="product-compatible-section mt-4">
+                                    <div class="product-compatible-heading mb-2">مناسب برای دستگاه‌های</div>
+                                    <div class="product-compatible-list">
+                                        @foreach (var deviceModel in compatibleModels)
+                                        {
+                                            <span class="product-device-chip">@deviceModel</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="product-master-divider my-4" />
+
+                <!-- بخش پایین کارت اصلی: مشخصات و توضیحات -->
+                <div class="row g-4">
+                    <div class="col-12 col-lg-6">
+                        <section class="product-detail-card h-100 text-end" aria-label="مشخصات فنی کالا">
+                            <h2 class="product-detail-card-title">مشخصات</h2>
+
+                            <div class="table-responsive">
+                                <table class="table product-specs-table mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">واحد</th>
+                                            <td>@Model.Unit</td>
+                                        </tr>
+                                        @foreach (var attr in tableAttributes)
+                                        {
+                                            <tr>
+                                                <th scope="row">@attr.Name</th>
+                                                <td>@attr.Value</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <section class="product-detail-card h-100 text-end" aria-label="توضیحات کالا">
+                            <h2 class="product-detail-card-title">توضیحات</h2>
+                            @if (!string.IsNullOrWhiteSpace(Model.Description))
+                            {
+                                <p class="product-description-text">@Model.Description</p>
+                            }
+                            else
+                            {
+                                <p class="product-description-text text-muted">
+                                    توضیحات تکمیلی این کالا در پنل مدیریت ثبت نشده است.
+                                </p>
+                            }
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const thumbs = document.querySelectorAll(".product-thumb-btn[data-thumb-index]");
+            thumbs.forEach(function (thumb) {
+                thumb.addEventListener("click", function () {
+                    thumbs.forEach(function (btn) { btn.classList.remove("active"); });
+                    thumb.classList.add("active");
+                });
+            });
+        });
+    </script>
+}
+
+
