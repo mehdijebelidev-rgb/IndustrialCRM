@@ -1,4 +1,4 @@
-﻿@{
+@{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
 }
 <!DOCTYPE html>
@@ -55,10 +55,13 @@
                         @if (isAuthenticated)
                         {
                             <!-- حالت لاگین‌شده: دکمه پروفایل و خروج -->
+                            @if (User.IsInRole(AppRoles.Administrator))
+                            {
                             <a asp-controller="Admin" asp-action="Index" class="btn sanayi-btn-outline d-inline-flex align-items-center gap-2">
                                 <i class="bi bi-person-circle"></i>
-                                <span>پروفایل</span>
+                                <span>پنل مدیریت</span>
                             </a>
+                            }
 
                             <form asp-controller="Login" asp-action="Logout" method="post" class="m-0">
                                 <button type="submit" class="btn sanayi-btn-gold d-inline-flex align-items-center gap-2">

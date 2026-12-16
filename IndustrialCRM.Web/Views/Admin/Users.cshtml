@@ -1,15 +1,60 @@
+@model IReadOnlyList<IndustrialCRM.ApplicationContract.Interfaces.AccountRow>
 @{
-    ViewData["Title"] = "کاربران";
+    static string RoleLabel(string role) => role switch
+    {
+        "Administrator" => "مدیر سیستم",
+        "Customer" => "مشتری",
+        _ => role
+    };
+
+    var roles = Model.SelectMany(account => account.Roles).Distinct().OrderBy(RoleLabel);
 }
 
-<h1 class="crm-page-title">کاربران</h1>
+<div class="industrial-title">
+    <h1>@ViewData["Title"]</h1>
+    <span data-account-count>@string.Concat(Model.Count.ToString().Select(digit => (char)('۰' + digit - '0'))) نفر</span>
+</div>
 
-<section class="crm-panel" aria-labelledby="current-account-title">
-    <h2 class="h5 mb-3" id="current-account-title">حساب فعلی</h2>
-    <dl class="crm-account-details">
-        <dt>نام کاربری</dt>
-        <dd><bdi>@User.Identity?.Name</bdi></dd>
-        <dt>نقش</dt>
-        <dd>مدیر</dd>
-    </dl>
+<section class="industrial-directory" aria-label="@ViewData["Title"]">
+    <div class="industrial-tools">
+        <label class="industrial-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" data-account-search aria-label="جست‌وجو در نام یا نام کاربری" placeholder="جست‌وجو در نام یا نام کاربری" />
+        </label>
+        <select data-account-role aria-label="فیلتر نقش">
+            <option value="">همه نقش‌ها</option>
+            @foreach (var role in roles)
+            {
+                <option value="@role">@RoleLabel(role)</option>
+            }
+        </select>
+        <select data-account-status aria-label="فیلتر وضعیت">
+            <option value="">همه وضعیت‌ها</option>
+            <option value="active">فعال</option>
+            <option value="inactive">غیرفعال</option>
+        </select>
+    </div>
+
+    <div class="industrial-table-wrap">
+        <table class="industrial-table">
+            <thead><tr><th scope="col">نام کاربری</th><th scope="col">نام</th><th scope="col">نقش</th><th scope="col">وضعیت</th></tr></thead>
+            <tbody>
+                @foreach (var account in Model)
+                {
+                    var isAdmin = account.Roles.Contains("Administrator");
+                    <tr data-account-row data-name="@account.FullName" data-username="@account.Username"
+                        data-roles="@System.Text.Json.JsonSerializer.Serialize(account.Roles)"
+                        data-status="@(account.IsActive ? "active" : "inactive")">
+                        <td><span class="industrial-user"><span class="industrial-user-icon @(isAdmin ? "is-admin" : "")">
+                            <partial name="_CrmIcon" model="@(isAdmin ? "shield" : account.FullName.StartsWith("شرکت") ? "building" : "users")" />
+                        </span><bdi>@account.Username</bdi></span></td>
+                        <td>@account.FullName</td>
+                        <td>@string.Join("، ", account.Roles.Select(RoleLabel))</td>
+                        <td><span class="industrial-status @(account.IsActive ? "" : "is-inactive")"><i class="bi @(account.IsActive ? "bi-check2" : "bi-dash")" aria-hidden="true"></i>@(account.IsActive ? "فعال" : "غیرفعال")</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="industrial-empty" data-account-empty role="status" hidden="@(Model.Count != 0)">حسابی برای نمایش وجود ندارد.</p>
 </section>

@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local CRM SQLite database
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+/scripts/.last-demo-db
