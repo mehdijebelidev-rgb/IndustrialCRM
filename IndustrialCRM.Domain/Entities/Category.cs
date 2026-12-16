@@ -1,10 +1,11 @@
-﻿using System;
+﻿using IndustrialCRM.Domain.Entities.Base;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace IndustrialCRM.Domain.Entities
 {
-    public class Category //: BaseEntity
+    public class Category : BaseEntity
     {
         public string Title { get; set; } = string.Empty;
         public string? TitleEn { get; set; }

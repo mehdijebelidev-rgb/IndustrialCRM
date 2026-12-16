@@ -1,11 +1,12 @@
-﻿using IndustrialCRM.Domain.Enums;
+﻿using IndustrialCRM.Domain.Entities.Base;
+using IndustrialCRM.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace IndustrialCRM.Domain.Entities
 {
-    public class Product //: BaseEntity
+    public class Product : BaseEntity
     {
         /// <summary>کد کالا (یکتا) مثل DB-45-R32</summary>
         public string Code { get; set; } = string.Empty;
