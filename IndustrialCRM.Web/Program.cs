@@ -2,7 +2,10 @@ using IndustrialCRM.Application.Services;
 using IndustrialCRM.ApplicationContract.Interfaces;
 using IndustrialCRM.Domain.Entities.User;
 using IndustrialCRM.Infrastructure.Persistence;
+using IndustrialCRM.Web.Localization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("Crm")
@@ -19,7 +22,22 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IAccountDirectory, AccountDirectory>();
 builder.Services.AddScoped<IUserRegistrationService, UserRegistrationService>();
-builder.Services.AddControllersWithViews();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.Configure<RequestLocalizationOptions>(CustomerCulture.Configure);
+builder.Services.AddControllersWithViews()
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(CustomerText)));
+
+builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizer<CustomerText>>((options, text) =>
+{
+    var messages = options.ModelBindingMessageProvider;
+    messages.SetAttemptedValueIsInvalidAccessor((_, field) => text["InvalidField", field]);
+    messages.SetNonPropertyAttemptedValueIsInvalidAccessor(_ => text["InvalidValue"]);
+    messages.SetUnknownValueIsInvalidAccessor(field => text["InvalidField", field]);
+    messages.SetNonPropertyUnknownValueIsInvalidAccessor(() => text["InvalidValue"]);
+    messages.SetValueMustNotBeNullAccessor(_ => text["InvalidValue"]);
+    messages.SetValueIsInvalidAccessor(_ => text["InvalidValue"]);
+});
 
 var app = builder.Build();
 var seedOnly = app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Seed:Only");
@@ -42,6 +60,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseAuthentication();
+// Language selection checks the authenticated user's role.
+app.UseRequestLocalization();
 app.UseAuthorization();
 app.MapStaticAssets();
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}").WithStaticAssets();

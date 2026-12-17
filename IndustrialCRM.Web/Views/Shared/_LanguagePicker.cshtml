@@ -1,0 +1,24 @@
+@{
+    var culture = System.Globalization.CultureInfo.CurrentUICulture;
+    var currentName = CustomerCulture.Supported.GetValueOrDefault(culture.Name);
+    var languageCode = culture.TwoLetterISOLanguageName.ToUpperInvariant();
+    var returnUrl = Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString;
+}
+<form asp-controller="Language" asp-action="Set" method="post" class="dropdown m-0">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <button class="btn sanayi-lang-btn dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown"
+            aria-expanded="false" aria-label="@T["ChooseLanguage"] (@currentName)">
+        <span class="bfz-lang-flag d-flex align-items-center justify-content-center rounded-1" aria-hidden="true">@languageCode</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+        @foreach (var (optionCulture, name) in CustomerCulture.Supported)
+        {
+            var selected = string.Equals(culture.Name, optionCulture, StringComparison.OrdinalIgnoreCase);
+            <li>
+                <button class="dropdown-item @(selected ? "active" : "")" type="submit"
+                        name="culture" value="@optionCulture" lang="@optionCulture" dir="auto"
+                        aria-current="@(selected ? "true" : null)">@name</button>
+            </li>
+        }
+    </ul>
+</form>

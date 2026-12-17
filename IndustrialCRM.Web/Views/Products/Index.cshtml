@@ -1,8 +1,8 @@
 @model IReadOnlyList<IndustrialCRM.Domain.Entities.Product>
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
-    var subCategories = Model.Select(product => (product.Category.Slug, product.Category.Title))
-        .Distinct().Prepend((Slug: "all", Title: "همه")).ToArray();
+    var subCategories = Model.Select(product => (product.Category.Slug, Title: product.Category.DisplayTitle()))
+        .Distinct().Prepend((Slug: "all", Title: T["AllItems"].Value)).ToArray();
 }
 
 <div class="products-list-page">
@@ -10,11 +10,11 @@
         <!-- عنوان دسته و تعداد کالا -->
         <div class="products-header-row mb-3">
             <h1 class="products-page-heading">@ViewData["Title"]</h1>
-            <p class="products-page-count">@Model.Count کالا</p>
+            <p class="products-page-count">@T["ItemCount", Model.Count]</p>
         </div>
 
         <!-- دکمه‌های فیلتر زیرگروه (چیدمان RTL از راست به چپ) -->
-        <div class="products-filter-bar mb-4" role="tablist" aria-label="فیلتر زیرگروه کالاها">
+        <div class="products-filter-bar mb-4" role="tablist" aria-label="@T["FilterProducts"]">
             @for (var i = 0; i < subCategories.Length; i++)
             {
                 var sub = subCategories[i];
@@ -29,37 +29,38 @@
         <!-- نوار اطلاع‌رسانی قیمت روز -->
         <div class="products-price-banner mb-4">
             <span class="products-price-banner-text">
-                برای دیدن قیمت روز وارد حساب مشتری شوید یا استعلام بگیرید.
+                @T["SignInOrRequestQuote"]
             </span>
             @if (!isAuthenticated)
             {
-                <a asp-controller="Login" asp-action="Index" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)" class="products-price-banner-link">ورود مشتریان</a>
+                <a asp-controller="Login" asp-action="Index" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)" class="products-price-banner-link">@T["CustomerSignIn"]</a>
             }
         </div>
 
         @if (Model.Count == 0)
         {
-            <p>کالایی برای نمایش وجود ندارد.</p>
+            <p>@T["NoProducts"]</p>
         }
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="productsGrid">
             @foreach (var item in Model)
             {
-                var inquiryText = Uri.EscapeDataString($"سلام، جهت استعلام قیمت و موجودی کالای «{item.Title}» با کد {item.Code} لطفاً راهنمایی بفرمایید.");
+                var title = item.DisplayTitle();
+                var inquiryText = Uri.EscapeDataString(T["ItemInquiryMessage", title, item.Code]);
                 <div class="col product-card-col" data-subcategory="@item.Category.Slug">
                     <article class="product-item-card">
                         <a asp-controller="Products"
                            asp-action="Details"
                            asp-route-code="@item.Code"
                            class="product-item-image-box"
-                           aria-label="@item.Title">
+                           aria-label="@title">
                             <i class="bi bi-image product-item-placeholder-icon"></i>
                         </a>
 
                         <div class="product-item-body">
-                            <div class="product-item-code">کد: @item.Code</div>
+                            <div class="product-item-code">@T["Code", item.Code]</div>
                             <h2 class="product-item-title">
                                 <a asp-controller="Products" asp-action="Details" asp-route-code="@item.Code">
-                                    @item.Title
+                                    <bdi>@title</bdi>
                                 </a>
                             </h2>
                             <div class="product-item-brand">@item.Brand</div>
@@ -69,11 +70,11 @@
                                    target="_blank"
                                    rel="noopener noreferrer"
                                    class="product-inquiry-btn"
-                                   title="استعلام سریع"
-                                   aria-label="استعلام سریع @item.Title">
+                                   title="@T["QuickQuote"]"
+                                   aria-label="@T["InquiryButtonLabel", title]">
                                     <i class="bi bi-chat-dots"></i>
                                 </a>
-                                <span class="product-item-price">@(isAuthenticated && item.Price.HasValue ? $"قیمت: {item.Price:N0}" : "قیمت: تماس بگیرید")</span>
+                                <span class="product-item-price">@(isAuthenticated && item.Price.HasValue ? T["PriceValue", item.Price.Value] : T["PriceInquiry"])</span>
                             </div>
                         </div>
                     </article>

@@ -1,12 +1,12 @@
 @model IReadOnlyList<IndustrialCRM.ApplicationContract.Interfaces.CategorySummary>
 @{
-    ViewData["Title"] = "کاتالوگ قطعات و کالاها";
+    ViewData["Title"] = T["CatalogTitle"];
 
     var popularSearches = new[]
     {
-        "سرمته دکمه‌ای",
-        "میله حفاری",
-        "کلاه ایمنی"
+        T["PopularDrillBit"].Value,
+        T["PopularDrillRod"].Value,
+        T["PopularHardHat"].Value
     };
 
 }
@@ -17,23 +17,23 @@
         <div class="container py-5">
             <div class="row justify-content-center text-center">
                 <div class="col-12 col-xl-9">
-                    <h1 class="products-hero-title">قطعه‌ای که لازم داری را پیدا کن</h1>
-                    <p class="products-hero-subtitle">با کد قطعه، مدل دستگاه یا نام کالا جست‌وجو کن</p>
+                    <h1 class="products-hero-title">@T["FindParts"]</h1>
+                    <p class="products-hero-subtitle">@T["FindPartsHint"]</p>
 
                     <form class="products-search-form mx-auto" asp-controller="Products" asp-action="Search" method="get">
                         <div class="products-search-bar">
-                            <button type="submit" class="products-search-submit">جست‌وجو</button>
+                            <button type="submit" class="products-search-submit">@T["Search"]</button>
                             <input type="search"
                                    id="productSearchInput"
                                    name="q"
                                    class="products-search-input"
-                                   placeholder="مثلاً: سرمته ۴۵ یا کد 7310 یا لودر L120"
-                                   aria-label="جستجوی قطعه" />
+                                   placeholder="@T["SearchExample"]"
+                                   aria-label="@T["SearchPart"]" />
                         </div>
                     </form>
 
                     <div class="products-popular-searches mt-3">
-                        <span class="products-popular-label">جست‌وجوهای پرتکرار:</span>
+                        <span class="products-popular-label">@T["PopularSearches"]</span>
                         @foreach (var term in popularSearches)
                         {
                             <a asp-controller="Products" asp-action="Search" asp-route-q="@term" class="products-popular-link">@term</a>
@@ -49,13 +49,13 @@
         <div class="container-fluid px-3 px-lg-5">
             <!-- هدر بخش دسته‌بندی‌ها -->
             <div class="d-flex align-items-center justify-content-between mb-4">
-                <h2 class="products-section-title m-0">دسته‌بندی کالاها</h2>
-                <a asp-controller="Products" asp-action="Index" class="products-all-categories-link">همه کالاها ←</a>
+                <h2 class="products-section-title m-0">@T["ProductCategories"]</h2>
+                <a asp-controller="Products" asp-action="Index" class="products-all-categories-link">@T["AllProducts"]</a>
             </div>
 
             @if (Model.Count == 0)
             {
-                <p>دسته‌ای برای نمایش وجود ندارد.</p>
+                <p>@T["NoCategories"]</p>
             }
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
                 @foreach (var category in Model)
@@ -63,13 +63,13 @@
                     <div class="col">
                         <a asp-controller="Products"
                            asp-action="Category"
-                           asp-route-slug="@category.Slug"
+                           asp-route-slug="@category.Category.Slug"
                            class="product-category-card">
                             <div class="product-category-icon-box" aria-hidden="true">
                                 <i class="bi bi-wrench-adjustable"></i>
                             </div>
-                            <h3 class="product-category-title">@category.Title</h3>
-                            <span class="product-category-count">@category.Count کالا</span>
+                            <h3 class="product-category-title"><bdi>@category.Category.DisplayTitle()</bdi></h3>
+                            <span class="product-category-count">@T["ItemCount", category.Count]</span>
                         </a>
                     </div>
                 }
@@ -79,27 +79,27 @@
             <div class="row row-cols-1 row-cols-lg-3 g-4 mt-2">
                 <div class="col">
                     <div class="products-info-card">
-                        <h3 class="products-info-title">مشتری ثابت هستید؟</h3>
+                        <h3 class="products-info-title">@T["RegularCustomerQuestion"]</h3>
                         <p class="products-info-text">
-                            ثبت‌نام کنید و درخواست ارتقای حساب بدهید.
+                            @T["AccountUpgradeHint"]
                         </p>
                     </div>
                 </div>
 
                 <div class="col">
                     <div class="products-info-card">
-                        <h3 class="products-info-title">استعلام سریع</h3>
+                        <h3 class="products-info-title">@T["QuickQuote"]</h3>
                         <p class="products-info-text">
-                            روی هر کالا دکمه واتساپ هست؛ نام و کد کالا خودکار در پیام می‌آید.
+                            @T["QuickQuoteHint"]
                         </p>
                     </div>
                 </div>
 
                 <div class="col">
                     <div class="products-info-card">
-                        <h3 class="products-info-title">قیمت روز</h3>
+                        <h3 class="products-info-title">@T["CurrentPricing"]</h3>
                         <p class="products-info-text">
-                            مشتریان ثابت بعد از ورود، قیمت و موجودی را با شرایط خودشان می‌بینند.
+                            @T["CurrentPricingHint"]
                         </p>
                     </div>
                 </div>

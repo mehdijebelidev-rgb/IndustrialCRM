@@ -4,12 +4,12 @@ namespace IndustrialCRM.Web.Models
 {
     public class LoginViewModel
     {
-        [Display(Name = "نام کاربری")]
-        [Required(ErrorMessage = "نام کاربری را وارد کنید.")]
+        [Display(Name = "Username")]
+        [Required(ErrorMessage = "RequiredField")]
         public string Username { get; set; } = string.Empty;
 
-        [Display(Name = "رمز عبور")]
-        [Required(ErrorMessage = "رمز عبور را وارد کنید.")]
+        [Display(Name = "Password")]
+        [Required(ErrorMessage = "RequiredField")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
 

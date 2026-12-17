@@ -16,40 +16,55 @@ public sealed class ProductService(CrmDbContext db) : IProductService
         .Where(product => product.IsActive && !product.IsDeleted &&
             Categories.Any(category => category.Id == product.CategoryId));
 
-    public async Task<IReadOnlyList<Product>> ListAsync(string? category, string? query, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<Product>> ListAsync(
+        string? category, string? query, string language, CancellationToken cancellationToken)
     {
-        var products = Products.Include(product => product.Category).AsQueryable();
+        var products = Products.Include(product => product.Category)
+            .ThenInclude(category => category.Translations.Where(row => row.Language == language))
+            .AsSplitQuery();
         if (category is not null)
             products = products.Where(product => product.Category.Slug == category || product.Category.Parent!.Slug == category);
 
         var terms = TextHelper.Normalize(query).Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (terms.Length == 0)
-            return await products.OrderBy(product => product.Code).ToListAsync(cancellationToken);
+            return await products.Include(product => product.Translations.Where(row => row.Language == language))
+                .OrderBy(product => product.Code).ToListAsync(cancellationToken);
 
-        var candidates = await products.Include(product => product.Attributes)
+        var candidates = await products
+            .Include(product => product.Translations)
+            .Include(product => product.Attributes.Where(attribute => !attribute.IsDeleted))
+                .ThenInclude(attribute => attribute.Translations)
             .OrderBy(product => product.Code).ToListAsync(cancellationToken);
         return candidates.Where(product =>
         {
+            var translatedProducts = product.Translations.Select(row => $"{row.Title} {row.Description}");
+            var attributes = product.Attributes.SelectMany(attribute => attribute.Translations
+                .Select(row => $"{row.Name} {row.Value}").Prepend($"{attribute.Name} {attribute.Value}"));
             var searchable = TextHelper.Normalize(string.Join(" ", product.Code, product.Title, product.TitleEn,
                 product.Brand, product.Description, product.SearchText,
-                string.Join(" ", product.Attributes.Where(attribute => !attribute.IsDeleted)
-                    .Select(attribute => $"{attribute.Name} {attribute.Value}"))));
+                string.Join(" ", translatedProducts), string.Join(" ", attributes)));
             return terms.All(term => searchable.Contains(term, StringComparison.Ordinal));
         }).ToList();
     }
 
-    public async Task<IReadOnlyList<CategorySummary>> CategoriesAsync(CancellationToken cancellationToken) =>
-        await Categories.Where(category => category.ParentId == null)
+    public async Task<IReadOnlyList<CategorySummary>> CategoriesAsync(string language, CancellationToken cancellationToken) =>
+        await Categories.Include(category => category.Translations.Where(row => row.Language == language))
+            .Where(category => category.ParentId == null)
             .OrderBy(category => category.SortOrder).ThenBy(category => category.Title)
-            .Select(category => new CategorySummary(category.Title, category.Slug, Products.Count(product =>
+            .Select(category => new CategorySummary(category, Products.Count(product =>
                 product.CategoryId == category.Id || product.Category.ParentId == category.Id)))
             .ToListAsync(cancellationToken);
 
-    public Task<Category?> FindCategoryAsync(string slug, CancellationToken cancellationToken) =>
-        Categories.SingleOrDefaultAsync(category => category.Slug == slug, cancellationToken);
+    public Task<Category?> FindCategoryAsync(string slug, string language, CancellationToken cancellationToken) =>
+        Categories.Include(category => category.Translations.Where(row => row.Language == language))
+            .SingleOrDefaultAsync(category => category.Slug == slug, cancellationToken);
 
-    public Task<Product?> FindProductAsync(string code, CancellationToken cancellationToken) =>
+    public Task<Product?> FindProductAsync(string code, string language, CancellationToken cancellationToken) =>
         Products.Include(product => product.Category)
+            .ThenInclude(category => category.Translations.Where(row => row.Language == language))
+            .Include(product => product.Translations.Where(row => row.Language == language))
             .Include(product => product.Attributes.Where(attribute => !attribute.IsDeleted).OrderBy(attribute => attribute.SortOrder))
+                .ThenInclude(attribute => attribute.Translations.Where(row => row.Language == language))
+            .AsSplitQuery()
             .SingleOrDefaultAsync(product => product.Code == code, cancellationToken);
 }

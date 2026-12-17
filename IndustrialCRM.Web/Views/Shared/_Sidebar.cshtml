@@ -30,8 +30,8 @@
 
     var publicLinks = new[]
     {
-        (Controller: "Home", Action: "Index", Label: "خانه", Icon: "home"),
-        (Controller: "Home", Action: "Privacy", Label: "حریم خصوصی", Icon: "shield")
+        (Controller: "Home", Action: "Index", Label: T["Home"], Icon: "home"),
+        (Controller: "Home", Action: "Privacy", Label: T["Privacy"], Icon: "shield")
     };
 
     bool IsCurrent(string controller, string action) =>
@@ -51,21 +51,21 @@
                 <partial name="_CrmIcon" model="@("factory")" />
             </span>
             <span class="d-flex flex-column text-end">
-                <bdi id="crm-sidebar-title" class="sanayi-sidebar-title">پنل مدیریت</bdi>
-                <span class="sanayi-sidebar-subtitle">سنایی صنعت</span>
+                <bdi id="crm-sidebar-title" class="sanayi-sidebar-title">@(isAdministrator ? "پنل مدیریت" : T["CustomerPanel"].Value)</bdi>
+                <span class="sanayi-sidebar-subtitle">@T["Brand"]</span>
             </span>
         </a>
         <button type="button"
                 class="crm-icon-button crm-sidebar-close d-lg-none"
                 data-bs-dismiss="offcanvas"
                 data-bs-target="#crm-sidebar"
-                aria-label="بستن منو">
+                aria-label="@T["CloseMenu"]">
             <i class="bi bi-x-lg fs-5"></i>
         </button>
     </div>
 
     <div class="offcanvas-body d-flex flex-column justify-content-between">
-        <nav class="crm-nav" aria-label="منوی اصلی">
+        <nav class="crm-nav" aria-label="@T["MainMenu"]">
             <ul class="crm-nav-list">
                 @if (isAdministrator)
                 {
@@ -176,6 +176,10 @@
                         </a>
                     </li>
                 }
+                @if (isAuthenticated && !isAdministrator)
+                {
+                    <li class="mt-2 px-2"><partial name="_LanguagePicker" /></li>
+                }
             </ul>
         </nav>
 
@@ -202,7 +206,7 @@
                     <form asp-controller="Login" asp-action="Logout" method="post" class="m-0">
                         <button class="crm-nav-link sanayi-nav-link w-100" type="submit">
                             <partial name="_CrmIcon" model="@("logout")" />
-                            <span class="visually-hidden">خروج</span>
+                            <span class="visually-hidden">@T["SignOut"]</span>
                         </button>
                     </form>
                 }
@@ -213,7 +217,7 @@
                        asp-action="Index"
                        aria-current="@(isLogin ? "page" : null)">
                         <partial name="_CrmIcon" model="@("login")" />
-                        <span>ورود</span>
+                        <span>@T["SignIn"]</span>
                     </a>
                 }
             </div>

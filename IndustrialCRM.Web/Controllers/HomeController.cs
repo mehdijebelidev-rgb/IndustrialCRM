@@ -1,15 +1,15 @@
+using IndustrialCRM.ApplicationContract.Interfaces;
+using IndustrialCRM.Web.Localization;
 using IndustrialCRM.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
 namespace IndustrialCRM.Web.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController(IProductService products) : Controller
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
+        public async Task<IActionResult> Index(CancellationToken cancellationToken) =>
+            View(await products.CategoriesAsync(CatalogText.Language, cancellationToken));
 
         public IActionResult Privacy()
         {

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="About" xml:space="preserve"><value>درباره ما</value></data>
+  <data name="AccessDenied" xml:space="preserve"><value>دسترسی به این صفحه مجاز نیست.</value></data>
+  <data name="AccountRoleAndAddresses" xml:space="preserve"><value>حساب شما پس از ثبت‌نام با نقش مشتری ایجاد می‌شود و در صورت نیاز می‌توانید آدرس‌های تحویل را از بخش آکاردئونی زیر اضافه کنید.</value></data>
+  <data name="AccountUpgradeHint" xml:space="preserve"><value>ثبت‌نام کنید و درخواست ارتقای حساب بدهید.</value></data>
+  <data name="AddAddressToList" xml:space="preserve"><value>افزودن به لیست</value></data>
+  <data name="AddAnAddress" xml:space="preserve"><value>افزودن آدرس جدید</value></data>
+  <data name="AddressCount" xml:space="preserve"><value>تعداد آدرس: {0}</value></data>
+  <data name="AddressLabel" xml:space="preserve"><value>عنوان آدرس</value></data>
+  <data name="AddressLabelExample" xml:space="preserve"><value>دفتر / کارگاه</value></data>
+  <data name="AddressList" xml:space="preserve"><value>لیست آدرس‌های فعلی</value></data>
+  <data name="AddressNumber" xml:space="preserve"><value>آدرس {0}</value></data>
+  <data name="AddressRequired" xml:space="preserve"><value>لطفاً نشانی کامل را وارد کنید.</value></data>
+  <data name="AddressesAndInvoices" xml:space="preserve"><value>مدیریت آدرس‌ها و فاکتورها</value></data>
+  <data name="AddressesAndInvoicesDetails" xml:space="preserve"><value>ذخیره نشانی‌های ارسال برای سفارش‌های بعدی و صدور فاکتور رسمی</value></data>
+  <data name="AllCategories" xml:space="preserve"><value>مشاهده همه دسته‌بندی‌ها ←</value></data>
+  <data name="AllItems" xml:space="preserve"><value>همه</value></data>
+  <data name="AllProducts" xml:space="preserve"><value>همه کالاها ←</value></data>
+  <data name="AlreadyRegistered" xml:space="preserve"><value>قبلاً ثبت‌نام کرده‌اید؟</value></data>
+  <data name="Brand" xml:space="preserve"><value>سنایی صنعت</value></data>
+  <data name="BrandSubtitle" xml:space="preserve"><value>قطعات، لوازم و ابزار معدن</value></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>مسیر صفحه</value></data>
+  <data name="BrowseCategories" xml:space="preserve"><value>مشاهده دسته‌بندی کالاها</value></data>
+  <data name="BrowseProducts" xml:space="preserve"><value>فهرست محصولات و استعلام</value></data>
+  <data name="BusinessHours" xml:space="preserve"><value>ساعات پاسخ‌گویی</value></data>
+  <data name="BusinessHoursDetails" xml:space="preserve"><value>شنبه تا چهارشنبه ۸:۳۰ تا ۱۷:۳۰ — پنج‌شنبه‌ها تا ۱۳:۳۰</value></data>
+  <data name="CallByPhone" xml:space="preserve"><value>تماس تلفنی</value></data>
+  <data name="CallForQuote" xml:space="preserve"><value>تماس بگیرید</value></data>
+  <data name="CatalogTitle" xml:space="preserve"><value>کاتالوگ قطعات و کالاها</value></data>
+  <data name="Categories" xml:space="preserve"><value>دسته‌بندی‌ها</value></data>
+  <data name="ChooseLanguage" xml:space="preserve"><value>انتخاب زبان</value></data>
+  <data name="City" xml:space="preserve"><value>شهر</value></data>
+  <data name="Code" xml:space="preserve"><value>کد: {0}</value></data>
+  <data name="CompanyIdRequired" xml:space="preserve"><value>برای مشتری حقوقی، وارد کردن شناسه ملی / کد ثبت شرکت الزامی است.</value></data>
+  <data name="CompanyName" xml:space="preserve"><value>نام شرکت / سازمان</value></data>
+  <data name="CompanyNameExample" xml:space="preserve"><value>شرکت فنی و مهندسی...</value></data>
+  <data name="CompanyNameRequired" xml:space="preserve"><value>برای مشتری حقوقی، وارد کردن نام شرکت الزامی است.</value></data>
+  <data name="CompanyNationalId" xml:space="preserve"><value>شناسه ملی / کد ثبت شرکت</value></data>
+  <data name="CompanyRegistration" xml:space="preserve"><value>مشخصات ثبتی شرکت / سازمان</value></data>
+  <data name="CompanyRegistrationId" xml:space="preserve"><value>شناسه ملی / کد ثبت</value></data>
+  <data name="CompatibleMachines" xml:space="preserve"><value>مناسب برای دستگاه‌های</value></data>
+  <data name="CompleteRegistration" xml:space="preserve"><value>تکمیل ثبت‌نام و ساخت حساب</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>تکرار رمز عبور</value></data>
+  <data name="Contact" xml:space="preserve"><value>تماس</value></data>
+  <data name="ContactBrand" xml:space="preserve"><value>ارتباط با سنایی صنعت</value></data>
+  <data name="ContactFormDescription" xml:space="preserve"><value>مشخصات قطعه یا درخواست خود را بنویسید تا کارشناسان ما در کوتاه‌ترین زمان با شما تماس بگیرند.</value></data>
+  <data name="ContactFormTitle" xml:space="preserve"><value>ارسال پیام یا درخواست استعلام</value></data>
+  <data name="ContactIntroduction" xml:space="preserve"><value>برای دریافت مشاوره فنی، استعلام قیمت عمده یا ثبت سفارش قطعات خاص با کارشناسان فروش ما در ارتباط باشید.</value></data>
+  <data name="ContactMessage" xml:space="preserve"><value>شرح درخواست یا کد قطعات</value></data>
+  <data name="ContactMessageExample" xml:space="preserve"><value>نام کالا، کد فنی یا مدل دستگاه را بنویسید...</value></data>
+  <data name="ContactPhone" xml:space="preserve"><value>شماره تماس</value></data>
+  <data name="ContactSubject" xml:space="preserve"><value>موضوع درخواست</value></data>
+  <data name="ContactSubjectExample" xml:space="preserve"><value>استعلام قیمت سرمته، قطعات کمپرسور، درخواست همکاری و...</value></data>
+  <data name="ContactSubmit" xml:space="preserve"><value>ثبت و ارسال درخواست</value></data>
+  <data name="ContactSuccess" xml:space="preserve"><value>پیام شما با موفقیت ثبت شد. کارشناسان ما به‌زودی تماس می‌گیرند.</value></data>
+  <data name="ContactTelephone" xml:space="preserve"><value>تلفن تماس</value></data>
+  <data name="CreateAccount" xml:space="preserve"><value>ایجاد حساب کاربری مشتری</value></data>
+  <data name="CurrentPricing" xml:space="preserve"><value>قیمت روز</value></data>
+  <data name="CurrentPricingHint" xml:space="preserve"><value>مشتریان ثابت بعد از ورود، قیمت و موجودی را با شرایط خودشان می‌بینند.</value></data>
+  <data name="CustomerSignIn" xml:space="preserve"><value>ورود مشتریان</value></data>
+  <data name="CustomerType" xml:space="preserve"><value>نوع مشتری</value></data>
+  <data name="DefaultAddress" xml:space="preserve"><value>پیش‌فرض</value></data>
+  <data name="DeliveryAddresses" xml:space="preserve"><value>آدرس‌های تحویل کالا</value></data>
+  <data name="Description" xml:space="preserve"><value>توضیحات</value></data>
+  <data name="DirectOrderFuture" xml:space="preserve"><value>ثبت سفارش مستقیم در سایت در نسخه‌های بعدی اضافه می‌شود.</value></data>
+  <data name="DuplicateUsername" xml:space="preserve"><value>این نام کاربری قبلاً ثبت شده است.</value></data>
+  <data name="EconomicCode" xml:space="preserve"><value>کد اقتصادی</value></data>
+  <data name="Error" xml:space="preserve"><value>خطا</value></data>
+  <data name="FilterProducts" xml:space="preserve"><value>فیلتر زیرگروه کالاها</value></data>
+  <data name="FindParts" xml:space="preserve"><value>قطعه‌ای که لازم داری را پیدا کن</value></data>
+  <data name="FindPartsHint" xml:space="preserve"><value>با کد قطعه، مدل دستگاه یا نام کالا جست‌وجو کن</value></data>
+  <data name="FirstName" xml:space="preserve"><value>نام</value></data>
+  <data name="FirstNameExample" xml:space="preserve"><value>مثلاً: علی</value></data>
+  <data name="FullName" xml:space="preserve"><value>نام و نام خانوادگی</value></data>
+  <data name="FullNameExample" xml:space="preserve"><value>مثلاً: علی رضایی</value></data>
+  <data name="GalleryImageNumber" xml:space="preserve"><value>تصویر {0}</value></data>
+  <data name="GalleryLabel" xml:space="preserve"><value>تصاویر کالا</value></data>
+  <data name="GalleryPlaceholder" xml:space="preserve"><value>[عکس کالا]</value></data>
+  <data name="HeadOffice" xml:space="preserve"><value>نشانی دفتر مرکزی و انبار</value></data>
+  <data name="HeadOfficeAddress" xml:space="preserve"><value>تهران، خیابان قزوین / جاده مخصوص، مجتمع صنعتی سنایی صنعت</value></data>
+  <data name="HeroBadge" xml:space="preserve"><value>تأمین تخصصی قطعات حفاری، راه‌سازی و معدنی</value></data>
+  <data name="HeroImage" xml:space="preserve"><value>تجهیزات و قطعات صنعتی سنایی صنعت</value></data>
+  <data name="HeroIntroduction" xml:space="preserve"><value>در سنایی صنعت مجموعه کاملی از سرمته و مته حفاری، قطعات کمپرسور، لودر و بیل مکانیکی را با استعلام فوری قیمت و شرایط ویژه برای مشتریان ثابت و پروژه‌های صنعتی در اختیار دارید.</value></data>
+  <data name="HeroLabel" xml:space="preserve"><value>معرفی سنایی صنعت</value></data>
+  <data name="HeroTitleEnd" xml:space="preserve"><value>و معدنی</value></data>
+  <data name="HeroTitleStart" xml:space="preserve"><value>تأمین سریع و مطمئن</value></data>
+  <data name="Home" xml:space="preserve"><value>خانه</value></data>
+  <data name="IdentityAndAccount" xml:space="preserve"><value>اطلاعات هویتی و نوع حساب</value></data>
+  <data name="Individual" xml:space="preserve"><value>مشتری حقیقی</value></data>
+  <data name="IndustrialParts" xml:space="preserve"><value>قطعات صنعتی</value></data>
+  <data name="InquiryButtonLabel" xml:space="preserve"><value>استعلام سریع {0}</value></data>
+  <data name="InvalidCredentials" xml:space="preserve"><value>نام کاربری یا رمز عبور اشتباه است.</value></data>
+  <data name="InvalidField" xml:space="preserve"><value>مقدار واردشده برای «{0}» معتبر نیست.</value></data>
+  <data name="InvalidUsername" xml:space="preserve"><value>نام کاربری فقط می‌تواند شامل حروف انگلیسی، اعداد انگلیسی و نشانه‌های -._@+ باشد.</value></data>
+  <data name="InvalidValue" xml:space="preserve"><value>مقدار واردشده معتبر نیست.</value></data>
+  <data name="ItemCount" xml:space="preserve"><value>{0:N0} کالا</value></data>
+  <data name="ItemInquiryMessage" xml:space="preserve"><value>سلام، جهت استعلام قیمت و موجودی کالای «{0}» با کد {1} لطفاً راهنمایی بفرمایید.</value></data>
+  <data name="ItemOrderMessage" xml:space="preserve"><value>سلام، جهت سفارش و استعلام قیمت کالای «{0}» با کد {1} لطفاً راهنمایی بفرمایید.</value></data>
+  <data name="LastName" xml:space="preserve"><value>نام خانوادگی</value></data>
+  <data name="LastNameExample" xml:space="preserve"><value>مثلاً: رضایی</value></data>
+  <data name="Legal" xml:space="preserve"><value>مشتری حقوقی (شرکت / سازمان)</value></data>
+  <data name="MaxLength" xml:space="preserve"><value>«{0}» باید حداکثر {1} نویسه داشته باشد.</value></data>
+  <data name="MemberPricing" xml:space="preserve"><value>مشاهده قیمت روز و ویژه اعضا</value></data>
+  <data name="MemberPricingDetails" xml:space="preserve"><value>دسترسی به تعرفه‌های به‌روز برای مشتریان حقیقی و حقوقی</value></data>
+  <data name="MoneyUnit" xml:space="preserve"><value>تومان</value></data>
+  <data name="NationalCode" xml:space="preserve"><value>کد ملی</value></data>
+  <data name="NoAccount" xml:space="preserve"><value>حساب کاربری ندارید؟</value></data>
+  <data name="NoAddresses" xml:space="preserve"><value>هنوز آدرسی ثبت نشده است.</value></data>
+  <data name="NoCategories" xml:space="preserve"><value>دسته‌ای برای نمایش وجود ندارد.</value></data>
+  <data name="NoProductDescription" xml:space="preserve"><value>توضیحات تکمیلی این کالا در پنل مدیریت ثبت نشده است.</value></data>
+  <data name="NoProducts" xml:space="preserve"><value>کالایی برای نمایش وجود ندارد.</value></data>
+  <data name="Optional" xml:space="preserve"><value>اختیاری</value></data>
+  <data name="OptionalParentheses" xml:space="preserve"><value>(اختیاری)</value></data>
+  <data name="OrderWhatsApp" xml:space="preserve"><value>سفارش در واتساپ</value></data>
+  <data name="PartnerDescription" xml:space="preserve"><value>مشاهده قیمت روز، موجودی لحظه‌ای و تخفیف‌های اختصاصی پس از تأیید حساب.</value></data>
+  <data name="PartnerTitle" xml:space="preserve"><value>شرایط ویژه مشتریان ثابت</value></data>
+  <data name="Password" xml:space="preserve"><value>رمز عبور</value></data>
+  <data name="PasswordDigit" xml:space="preserve"><value>رمز عبور باید حداقل یک عدد انگلیسی داشته باشد.</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>رمز عبور باید حداقل {0} کاراکتر باشد.</value></data>
+  <data name="PasswordLower" xml:space="preserve"><value>رمز عبور باید حداقل یک حرف کوچک انگلیسی داشته باشد.</value></data>
+  <data name="PasswordSymbol" xml:space="preserve"><value>رمز عبور باید حداقل یک نشانه مانند ! یا # داشته باشد.</value></data>
+  <data name="PasswordUnique" xml:space="preserve"><value>رمز عبور باید حداقل {0} کاراکتر متفاوت داشته باشد.</value></data>
+  <data name="PasswordUpper" xml:space="preserve"><value>رمز عبور باید حداقل یک حرف بزرگ انگلیسی داشته باشد.</value></data>
+  <data name="PasswordsDoNotMatch" xml:space="preserve"><value>رمز عبور و تکرار آن یکسان نیستند.</value></data>
+  <data name="PopularCategories" xml:space="preserve"><value>دسته‌بندی‌های پرکاربرد</value></data>
+  <data name="PopularCategoriesDescription" xml:space="preserve"><value>دسترسی سریع به پرتقاضاترین گروه‌های قطعات</value></data>
+  <data name="PopularDrillBit" xml:space="preserve"><value>سرمته دکمه‌ای</value></data>
+  <data name="PopularDrillRod" xml:space="preserve"><value>میله حفاری</value></data>
+  <data name="PopularHardHat" xml:space="preserve"><value>کلاه ایمنی</value></data>
+  <data name="PopularSearches" xml:space="preserve"><value>جست‌وجوهای پرتکرار:</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>کد پستی</value></data>
+  <data name="PostalCodeLabel" xml:space="preserve"><value>کد پستی: {0}</value></data>
+  <data name="PriceInquiry" xml:space="preserve"><value>قیمت: تماس بگیرید</value></data>
+  <data name="PriceUpdated" xml:space="preserve"><value>آخرین به‌روزرسانی قیمت: {0:g}</value></data>
+  <data name="PriceValue" xml:space="preserve"><value>قیمت: {0:N0}</value></data>
+  <data name="Privacy" xml:space="preserve"><value>حریم خصوصی</value></data>
+  <data name="PrivacyPending" xml:space="preserve"><value>متن سیاست حریم خصوصی هنوز منتشر نشده است.</value></data>
+  <data name="ProductCategories" xml:space="preserve"><value>دسته‌بندی کالاها</value></data>
+  <data name="ProductCodeLabel" xml:space="preserve"><value>کد کالا:</value></data>
+  <data name="ProductDescriptionLabel" xml:space="preserve"><value>توضیحات کالا</value></data>
+  <data name="Products" xml:space="preserve"><value>محصولات</value></data>
+  <data name="Province" xml:space="preserve"><value>استان</value></data>
+  <data name="QualityDescription" xml:space="preserve"><value>تأمین مستقیم قطعات اصلی و معتبر حفاری، معدنی و راه‌سازی از برندهای شناخته‌شده.</value></data>
+  <data name="QualityTitle" xml:space="preserve"><value>ضمانت اصالت و کیفیت</value></data>
+  <data name="QuickFollowUp" xml:space="preserve"><value>استعلام و پیگیری سریع</value></data>
+  <data name="QuickFollowUpDetails" xml:space="preserve"><value>ارتباط مستقیم با واحد فروش و ثبت سریع سفارش در واتساپ</value></data>
+  <data name="QuickQuote" xml:space="preserve"><value>استعلام سریع</value></data>
+  <data name="QuickQuoteHint" xml:space="preserve"><value>روی هر کالا دکمه واتساپ هست؛ نام و کد کالا خودکار در پیام می‌آید.</value></data>
+  <data name="Recipient" xml:space="preserve"><value>تحویل‌گیرنده</value></data>
+  <data name="Register" xml:space="preserve"><value>ثبت‌نام</value></data>
+  <data name="RegisterIntroduction" xml:space="preserve"><value>ثبت‌نام مشتریان حقیقی و حقوقی در سامانه سنایی صنعت</value></data>
+  <data name="RegisterLink" xml:space="preserve"><value>ثبت‌نام کنید</value></data>
+  <data name="RegisterTitle" xml:space="preserve"><value>ثبت‌نام مشتری</value></data>
+  <data name="RegistrationFailed" xml:space="preserve"><value>ساخت حساب انجام نشد. دوباره تلاش کنید.</value></data>
+  <data name="RegistrationSuccessful" xml:space="preserve"><value>حساب شما با موفقیت ساخته شد. اکنون با نام کاربری و رمز عبور خود وارد شوید.</value></data>
+  <data name="RegularCustomerQuestion" xml:space="preserve"><value>مشتری ثابت هستید؟</value></data>
+  <data name="RemoveAddress" xml:space="preserve"><value>حذف آدرس</value></data>
+  <data name="RequestFailed" xml:space="preserve"><value>خطایی هنگام پردازش درخواست شما رخ داد.</value></data>
+  <data name="RequestId" xml:space="preserve"><value>شناسه درخواست</value></data>
+  <data name="RequiredField" xml:space="preserve"><value>تکمیل فیلد «{0}» الزامی است.</value></data>
+  <data name="SalesPhone" xml:space="preserve"><value>تلفن واحد فروش</value></data>
+  <data name="SalesPhoneNumber" xml:space="preserve"><value>۰۲۱ - ۲۲۳۳۴۴۵۵</value></data>
+  <data name="SalesSupport" xml:space="preserve"><value>پشتیبانی و واحد فروش</value></data>
+  <data name="Search" xml:space="preserve"><value>جست‌وجو</value></data>
+  <data name="SearchExample" xml:space="preserve"><value>مثلاً: سرمته ۴۵ یا کد 7310 یا لودر L120</value></data>
+  <data name="SearchPart" xml:space="preserve"><value>جستجوی قطعه</value></data>
+  <data name="SearchResults" xml:space="preserve"><value>نتایج جست‌وجو</value></data>
+  <data name="SignIn" xml:space="preserve"><value>ورود</value></data>
+  <data name="SignInBenefits" xml:space="preserve"><value>با ورود به پنل مشتریان سنایی صنعت، به قیمت‌های به‌روز، شرایط ویژه همکاران و تاریخچه سفارش‌ها و آدرس‌های خود دسترسی مستقیم خواهید داشت.</value></data>
+  <data name="SignInDetails" xml:space="preserve"><value>اطلاعات ورود به سامانه</value></data>
+  <data name="SignInForPrice" xml:space="preserve"><value>ورود به حساب برای مشاهده قیمت روز</value></data>
+  <data name="SignInHeadingStart" xml:space="preserve"><value>سامانه جامع تأمین</value></data>
+  <data name="SignInInstead" xml:space="preserve"><value>وارد حساب شوید</value></data>
+  <data name="SignInIntroduction" xml:space="preserve"><value>برای مشاهده قیمت روز، موجودی و ثبت استعلام وارد شوید.</value></data>
+  <data name="SignInLink" xml:space="preserve"><value>ورود به حساب</value></data>
+  <data name="SignInOrRequestQuote" xml:space="preserve"><value>برای دیدن قیمت روز وارد حساب مشتری شوید یا استعلام بگیرید.</value></data>
+  <data name="SignInSubmit" xml:space="preserve"><value>ورود به سامانه</value></data>
+  <data name="SignInTitle" xml:space="preserve"><value>ورود به حساب کاربری</value></data>
+  <data name="SignOut" xml:space="preserve"><value>خروج</value></data>
+  <data name="Specifications" xml:space="preserve"><value>مشخصات</value></data>
+  <data name="SpecificationsLabel" xml:space="preserve"><value>مشخصات فنی کالا</value></data>
+  <data name="SpeedDescription" xml:space="preserve"><value>پاسخ‌گویی فوری از طریق واتساپ و ارسال سریع سفارش‌ها به سراسر کشور.</value></data>
+  <data name="SpeedTitle" xml:space="preserve"><value>استعلام و ارسال سریع</value></data>
+  <data name="StockAndPriceNotice" xml:space="preserve"><value>موجودی و قیمت پس از استعلام یا ورود</value></data>
+  <data name="StockAvailableForInquiry" xml:space="preserve"><value>استعلام موجودی فعال</value></data>
+  <data name="StreetAddress" xml:space="preserve"><value>نشانی کامل پستی</value></data>
+  <data name="StreetAddressExample" xml:space="preserve"><value>خیابان، کوچه، پلاک، واحد...</value></data>
+  <data name="TechnicalCodeLabel" xml:space="preserve"><value>کد فنی:</value></data>
+  <data name="Tehran" xml:space="preserve"><value>تهران</value></data>
+  <data name="ToggleNavigation" xml:space="preserve"><value>تغییر وضعیت منو</value></data>
+  <data name="Unit" xml:space="preserve"><value>واحد</value></data>
+  <data name="UnitBranch" xml:space="preserve"><value>شاخه</value></data>
+  <data name="UnitKg" xml:space="preserve"><value>کیلوگرم</value></data>
+  <data name="UnitPiece" xml:space="preserve"><value>عدد</value></data>
+  <data name="UnitTonne" xml:space="preserve"><value>تن</value></data>
+  <data name="Username" xml:space="preserve"><value>نام کاربری</value></data>
+  <data name="UsernameEnglish" xml:space="preserve"><value>نام کاربری (انگلیسی)</value></data>
+  <data name="WhatsAppChat" xml:space="preserve"><value>گفت‌وگوی مستقیم در واتساپ</value></data>
+  <data name="WhatsAppNumber" xml:space="preserve"><value>۰۹۱۲ ۳۴۵ ۶۷۸۹</value></data>
+  <data name="WhatsAppQuote" xml:space="preserve"><value>استعلام سریع واتساپ</value></data>
+  <data name="WhyBrand" xml:space="preserve"><value>چرا سنایی صنعت؟</value></data>
+  <data name="WhyDescription" xml:space="preserve"><value>همراه مطمئن پروژه‌های معدنی، عمرانی و کارگاه‌های صنعتی</value></data>
+  <data name="YourAccountPrice" xml:space="preserve"><value>قیمت ویژه حساب</value></data>
+  <data name="YourPrice" xml:space="preserve"><value>قیمت برای شما</value></data>
+  <data name="CloseMenu" xml:space="preserve"><value>بستن منو</value></data>
+  <data name="CustomerPanel" xml:space="preserve"><value>پنل مشتریان</value></data>
+  <data name="DarkTheme" xml:space="preserve"><value>تم تیره</value></data>
+  <data name="DisplayTheme" xml:space="preserve"><value>تم نمایش</value></data>
+  <data name="FeaturedCompressors" xml:space="preserve"><value>قطعات کمپرسور</value></data>
+  <data name="FeaturedDrillBits" xml:space="preserve"><value>سرمته و مته حفاری</value></data>
+  <data name="FeaturedDrillRods" xml:space="preserve"><value>میله و لوله حفاری</value></data>
+  <data name="FeaturedLoaders" xml:space="preserve"><value>قطعات لودر و بیل</value></data>
+  <data name="LightTheme" xml:space="preserve"><value>تم روشن</value></data>
+  <data name="MainMenu" xml:space="preserve"><value>منوی اصلی</value></data>
+  <data name="OpenMenu" xml:space="preserve"><value>باز کردن منو</value></data>
+</root>

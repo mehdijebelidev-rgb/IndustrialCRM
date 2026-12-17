@@ -1,4 +1,5 @@
 using IndustrialCRM.Domain.Entities;
+using IndustrialCRM.Web.Localization;
 using IndustrialCRM.Domain.Entities.User;
 using IndustrialCRM.Infrastructure.Persistence;
 using IndustrialCRM.Web.Models;
@@ -64,63 +65,84 @@ internal static class DatabaseSeed
 
     private static async Task SeedCatalog(CrmDbContext db)
     {
-        (string Slug, string Title)[] roots =
+        (string Slug, string Title, string EnglishTitle)[] roots =
         [
-            ("drill-bits", "سرمته و مته حفاری"),
-            ("drill-rods", "میله و لوله حفاری"),
-            ("compressor-parts", "قطعات کمپرسور"),
-            ("loader-excavator-parts", "قطعات لودر و بیل"),
-            ("hammers-hand-tools", "چکش و ابزار دستی"),
-            ("hoses-fittings", "شلینگ و اتصالات"),
-            ("safety-gear", "لوازم ایمنی"),
-            ("oils-consumables", "روغن و مصرفی‌ها"),
+            ("drill-bits", "سرمته و مته حفاری", "Drill bits"),
+            ("drill-rods", "میله و لوله حفاری", "Drill rods and pipes"),
+            ("compressor-parts", "قطعات کمپرسور", "Compressor parts"),
+            ("loader-excavator-parts", "قطعات لودر و بیل", "Loader and excavator parts"),
+            ("hammers-hand-tools", "چکش و ابزار دستی", "Hammers and hand tools"),
+            ("hoses-fittings", "شلینگ و اتصالات", "Hoses and fittings"),
+            ("safety-gear", "لوازم ایمنی", "Safety equipment"),
+            ("oils-consumables", "روغن و مصرفی‌ها", "Oils and consumables"),
         ];
-        (string Slug, string Title)[] children =
+        (string Slug, string Title, string EnglishTitle)[] children =
         [
-            ("button-bit", "سرمته دکمه‌ای"),
-            ("cross-bit", "سرمته صلیبی"),
-            ("diamond-bit", "مته الماسه"),
+            ("button-bit", "سرمته دکمه‌ای", "Button drill bits"),
+            ("cross-bit", "سرمته صلیبی", "Cross drill bits"),
+            ("diamond-bit", "مته الماسه", "Diamond drill bits"),
         ];
-        (string Code, string Title, string Category)[] products =
+        (string Code, string Title, string Category, string EnglishTitle)[] products =
         [
-            ("DB-45-R32", "سرمته دکمه‌ای ۴۵ میلی‌متر رزوه R32", "button-bit"),
-            ("DB-51-R32", "سرمته دکمه‌ای ۵۱ میلی‌متر رزوه R32", "button-bit"),
-            ("DB-64-T38", "سرمته دکمه‌ای ۶۴ میلی‌متر رزوه T38", "button-bit"),
-            ("CB-38-H22", "سرمته صلیبی ۳۸ میلی‌متر", "cross-bit"),
-            ("CB-41-H22", "سرمته صلیبی ۴۱ میلی‌متر", "cross-bit"),
-            ("TB-36-H22", "سرمته تیغه‌ای ۳۶ میلی‌متر", "cross-bit"),
-            ("DB-76-T45", "سرمته دکمه‌ای ۷۶ میلی‌متر رزوه T45", "button-bit"),
-            ("DM-30-NQ", "مته الماسه ۳۰ میلی‌متر", "diamond-bit"),
-            ("ROD-R32", "میله حفاری R32", "drill-rods"),
-            ("SAFE-H01", "کلاه ایمنی", "safety-gear"),
-            ("CP-7310", "فیلتر کمپرسور 7310", "compressor-parts"),
-            ("LD-L120", "فیلتر لودر L120", "loader-excavator-parts"),
+            ("DB-45-R32", "سرمته دکمه‌ای ۴۵ میلی‌متر رزوه R32", "button-bit", "45 mm button drill bit, R32 thread"),
+            ("DB-51-R32", "سرمته دکمه‌ای ۵۱ میلی‌متر رزوه R32", "button-bit", "51 mm button drill bit, R32 thread"),
+            ("DB-64-T38", "سرمته دکمه‌ای ۶۴ میلی‌متر رزوه T38", "button-bit", "64 mm button drill bit, T38 thread"),
+            ("CB-38-H22", "سرمته صلیبی ۳۸ میلی‌متر", "cross-bit", "38 mm cross drill bit"),
+            ("CB-41-H22", "سرمته صلیبی ۴۱ میلی‌متر", "cross-bit", "41 mm cross drill bit"),
+            ("TB-36-H22", "سرمته تیغه‌ای ۳۶ میلی‌متر", "cross-bit", "36 mm blade drill bit"),
+            ("DB-76-T45", "سرمته دکمه‌ای ۷۶ میلی‌متر رزوه T45", "button-bit", "76 mm button drill bit, T45 thread"),
+            ("DM-30-NQ", "مته الماسه ۳۰ میلی‌متر", "diamond-bit", "30 mm diamond drill bit"),
+            ("ROD-R32", "میله حفاری R32", "drill-rods", "R32 drill rod"),
+            ("SAFE-H01", "کلاه ایمنی", "safety-gear", "Safety hard hat"),
+            ("CP-7310", "فیلتر کمپرسور 7310", "compressor-parts", "7310 compressor filter"),
+            ("LD-L120", "فیلتر لودر L120", "loader-excavator-parts", "L120 loader filter"),
         ];
 
-        var categories = await db.Categories.ToDictionaryAsync(category => category.Slug);
+        const string english = CustomerCulture.English;
+        var categories = await db.Categories.Include(category => category.Translations)
+            .ToDictionaryAsync(category => category.Slug);
         for (var index = 0; index < roots.Length; index++)
             AddCategory(roots[index], index, null);
         for (var index = 0; index < children.Length; index++)
             AddCategory(children[index], index, categories["drill-bits"]);
 
-        var existing = (await db.Products.Select(product => product.Code).ToListAsync()).ToHashSet();
-        foreach (var product in products.Where(product => !existing.Contains(product.Code)))
+        var sampleCodes = products.Select(sample => sample.Code).ToArray();
+        var existing = await db.Products.Include(product => product.Translations)
+            .Where(product => sampleCodes.Contains(product.Code)).ToDictionaryAsync(product => product.Code);
+        foreach (var sample in products)
         {
-            db.Products.Add(new Product
+            if (!existing.TryGetValue(sample.Code, out var product))
             {
-                Code = product.Code,
-                Title = product.Title,
-                Category = categories[product.Category]
-            });
+                product = new Product
+                {
+                    Code = sample.Code,
+                    Title = sample.Title,
+                    Category = categories[sample.Category]
+                };
+                db.Products.Add(product);
+            }
+
+            if (product.Title == sample.Title && string.IsNullOrWhiteSpace(product.TitleEn) &&
+                !product.Translations.Any(row => row.Language == english))
+            {
+                product.Translations.Add(new ProductTranslation { Language = english, Title = sample.EnglishTitle });
+            }
         }
 
-        void AddCategory((string Slug, string Title) sample, int order, Category? parent)
+        void AddCategory((string Slug, string Title, string EnglishTitle) sample, int order, Category? parent)
         {
-            if (categories.ContainsKey(sample.Slug))
-                return;
-            var category = new Category { Title = sample.Title, Slug = sample.Slug, Parent = parent, SortOrder = order };
-            categories.Add(sample.Slug, category);
-            db.Categories.Add(category);
+            if (!categories.TryGetValue(sample.Slug, out var category))
+            {
+                category = new Category { Title = sample.Title, Slug = sample.Slug, Parent = parent, SortOrder = order };
+                categories.Add(sample.Slug, category);
+                db.Categories.Add(category);
+            }
+
+            if (category.Title == sample.Title && string.IsNullOrWhiteSpace(category.TitleEn) &&
+                !category.Translations.Any(row => row.Language == english))
+            {
+                category.Translations.Add(new CategoryTranslation { Language = english, Title = sample.EnglishTitle });
+            }
         }
     }
 }

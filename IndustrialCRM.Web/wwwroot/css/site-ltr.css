@@ -1,0 +1,59 @@
+.products-search-input,
+.product-category-card,
+.products-info-card,
+.products-header-row,
+.product-item-body,
+.product-main-info,
+.product-main-info * {
+    text-align: left;
+}
+
+.product-details-title {
+    text-align: left !important;
+}
+
+.product-specs-table td {
+    text-align: right;
+}
+
+.product-purchase-card,
+.sanayi-address-item-card,
+.sanayi-login-info-col {
+    border-left: 3px solid #facc15;
+    border-right: 1px solid #e5e7eb;
+}
+
+.product-purchase-card {
+    border-left-width: 4px;
+}
+
+.sanayi-login-info-col {
+    border-right: 0;
+}
+
+.product-price-unit,
+.product-updated-date {
+    margin-left: 0.25rem;
+    margin-right: 0;
+}
+
+.sanayi-address-accordion .accordion-button::after {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.localized-direction-icon {
+    transform: scaleX(-1);
+}
+
+@media (max-width: 991.98px) {
+    .crm-sidebar.sanayi-sidebar:is(.offcanvas, .offcanvas-lg) {
+        left: 0 !important;
+        right: auto !important;
+        transform: translateX(-100%) !important;
+    }
+
+    .sanayi-login-info-col {
+        border-left: 0;
+    }
+}

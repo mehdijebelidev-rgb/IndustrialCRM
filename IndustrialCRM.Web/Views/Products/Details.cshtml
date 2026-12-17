@@ -1,7 +1,18 @@
 @using System.Globalization
 @model IndustrialCRM.Domain.Entities.Product
 @{
-    ViewData["Title"] = Model.MetaTitle ?? Model.Title;
+    var title = Model.DisplayTitle();
+    var description = Model.DisplayDescription();
+    ViewData["Title"] = CatalogText.Language == CustomerCulture.Default ? Model.MetaTitle ?? title : title;
+
+    var unit = Model.DisplayUnit() switch
+    {
+        "عدد" => T["UnitPiece"].Value,
+        "شاخه" => T["UnitBranch"].Value,
+        "کیلوگرم" => T["UnitKg"].Value,
+        "تن" => T["UnitTonne"].Value,
+        var value => value
+    };
 
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
     var sortedAttributes = (Model.Attributes ?? Array.Empty<IndustrialCRM.Domain.Entities.ProductAttribute>())
@@ -20,7 +31,7 @@
          a.Name.Contains("مناسب", StringComparison.OrdinalIgnoreCase)));
 
     var compatibleModels = compatibleModelsAttr is not null
-        ? compatibleModelsAttr.Value
+        ? compatibleModelsAttr.DisplayValue()
             .Split(new[] { '،', ',', '/', '|', '-' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Where(s => !string.IsNullOrWhiteSpace(s))
             .ToList()
@@ -31,7 +42,7 @@
         .ToList();
 
     var whatsappMessage = Uri.EscapeDataString(
-        $"سلام، جهت سفارش و استعلام قیمت کالای «{Model.Title}» با کد {Model.Code} لطفاً راهنمایی بفرمایید.");
+        T["ItemOrderMessage", title, Model.Code]);
     var whatsappUrl = $"https://wa.me/?text={whatsappMessage}";
 }
 
@@ -40,17 +51,17 @@
         <article class="product-master-card">
             <!-- نوار بالای کارت: مسیر ناوبری -->
             <div class="product-master-topbar">
-                <nav aria-label="مسیر صفحه" class="product-breadcrumb-bar">
+                <nav aria-label="@T["Breadcrumb"]" class="product-breadcrumb-bar">
                     <ol class="product-breadcrumb-list">
-                        <li><a asp-controller="Home" asp-action="Index">خانه</a></li>
+                        <li><a asp-controller="Home" asp-action="Index">@T["Home"]</a></li>
                         <li><span class="product-breadcrumb-sep">/</span></li>
                         <li>
                             <a asp-controller="Products" asp-action="Category" asp-route-slug="@Model.Category.Slug">
-                                @Model.Category.Title
+                                @Model.Category.DisplayTitle()
                             </a>
                         </li>
                         <li><span class="product-breadcrumb-sep">/</span></li>
-                        <li class="active" aria-current="page">@Model.Title</li>
+                        <li class="active" aria-current="page">@title</li>
                     </ol>
                 </nav>
             </div>
@@ -65,7 +76,7 @@
                                 @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
                                 {
                                     <img src="@Model.ImageUrl"
-                                         alt="@Model.Title"
+                                         alt="@title"
                                          id="productMainImage"
                                          class="product-gallery-main-img" />
                                 }
@@ -73,21 +84,21 @@
                                 {
                                     <div class="product-gallery-placeholder" id="productMainPlaceholder">
                                         <i class="bi bi-image"></i>
-                                        <span>[عکس کالا]</span>
+                                        <span>@T["GalleryPlaceholder"]</span>
                                     </div>
                                 }
                             </div>
 
-                            <div class="product-gallery-thumbs mt-3" role="group" aria-label="تصاویر کالا">
+                            <div class="product-gallery-thumbs mt-3" role="group" aria-label="@T["GalleryLabel"]">
                                 @for (var i = 0; i < 4; i++)
                                 {
                                     <button type="button"
                                             class="product-thumb-btn @(i == 3 ? "active" : "")"
                                             data-thumb-index="@i"
-                                            aria-label="تصویر @(i + 1)">
+                                            aria-label="@T["GalleryImageNumber", i + 1]">
                                         @if (!string.IsNullOrWhiteSpace(Model.ImageUrl) && i == 0)
                                         {
-                                            <img src="@Model.ImageUrl" alt="@Model.Title" class="product-thumb-img" />
+                                            <img src="@Model.ImageUrl" alt="@title" class="product-thumb-img" />
                                         }
                                     </button>
                                 }
@@ -103,19 +114,19 @@
                                 <span class="product-brand-tag">@Model.Brand</span>
                             }
 
-                            <h1 class="product-details-title text-end">@Model.Title</h1>
+                            <h1 class="product-details-title text-end"><bdi>@title</bdi></h1>
 
                             <!-- بج‌های کد کالا و کد فنی -->
                             <div class="product-code-badges justify-content-start mt-2 mb-4">
                                 <span class="product-code-pill">
                                     <i class="bi bi-upc-scan"></i>
-                                    کد کالا: <bdi>@Model.Code</bdi>
+                                    @T["ProductCodeLabel"] <bdi>@Model.Code</bdi>
                                 </span>
                                 @if (technicalCodeAttr is not null)
                                 {
                                     <span class="product-code-pill">
                                         <i class="bi bi-cpu"></i>
-                                        کد فنی: <bdi>@technicalCodeAttr.Value</bdi>
+                                        @T["TechnicalCodeLabel"] <bdi>@technicalCodeAttr.DisplayValue()</bdi>
                                     </span>
                                 }
                             </div>
@@ -123,10 +134,10 @@
                             <!-- باکس قیمت و سفارش -->
                             <div class="product-purchase-card">
                                 <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                                    <span class="product-price-label">قیمت برای شما</span>
+                                    <span class="product-price-label">@T["YourPrice"]</span>
                                     @if (isAuthenticated && Model.Price.HasValue)
                                     {
-                                        <span class="product-partner-badge">قیمت ویژه حساب</span>
+                                        <span class="product-partner-badge">@T["YourAccountPrice"]</span>
                                     }
                                 </div>
 
@@ -134,19 +145,19 @@
                                 {
                                     <div class="product-price-row">
                                         <div class="product-price-current">
-                                            <span class="product-price-amount">@Model.Price.Value.ToString("N0", CultureInfo.InvariantCulture)</span>
-                                            <span class="product-price-unit">تومان</span>
+                                            <span class="product-price-amount">@Model.Price.Value.ToString("N0", CultureInfo.CurrentCulture)</span>
+                                            <span class="product-price-unit">@T["MoneyUnit"]</span>
                                         </div>
                                     </div>
                                 }
                                 else
                                 {
                                     <div class="product-price-row">
-                                        <span class="product-price-inquiry">تماس بگیرید</span>
+                                        <span class="product-price-inquiry">@T["CallForQuote"]</span>
                                         @if (!isAuthenticated)
                                         {
                                             <a asp-controller="Login" asp-action="Index" class="product-login-inline-link">
-                                                ورود به حساب برای مشاهده قیمت روز
+                                                @T["SignInForPrice"]
                                             </a>
                                         }
                                     </div>
@@ -154,11 +165,11 @@
 
                                 <div class="product-stock-meta mt-2 mb-3">
                                     <span class="product-stock-dot @(Model.StockStatus == IndustrialCRM.Domain.Enums.StockStatus.Inquiry ? "is-inquiry" : "is-available")"></span>
-                                    <span>@(isAuthenticated ? "استعلام موجودی فعال" : "موجودی و قیمت پس از استعلام یا ورود")</span>
+                                    <span>@(isAuthenticated ? T["StockAvailableForInquiry"] : T["StockAndPriceNotice"])</span>
                                     @if (Model.PriceUpdatedAt.HasValue)
                                     {
                                         <span class="product-updated-date">
-                                            آخرین به‌روزرسانی قیمت: @Model.PriceUpdatedAt.Value.ToString("yyyy/MM/dd HH:mm", CultureInfo.InvariantCulture)
+                                            @T["PriceUpdated", Model.PriceUpdatedAt.Value]
                                         </span>
                                     }
                                 </div>
@@ -169,17 +180,17 @@
                                        rel="noopener noreferrer"
                                        class="product-btn-whatsapp">
                                         <i class="bi bi-chat-dots"></i>
-                                        <span>سفارش در واتساپ</span>
+                                        <span>@T["OrderWhatsApp"]</span>
                                     </a>
 
                                     <a href="#contact-phone" class="product-btn-call">
                                         <i class="bi bi-telephone"></i>
-                                        <span>تماس تلفنی</span>
+                                        <span>@T["CallByPhone"]</span>
                                     </a>
                                 </div>
 
                                 <p class="product-purchase-note mt-3 mb-0">
-                                    ثبت سفارش مستقیم در سایت در نسخه‌های بعدی اضافه می‌شود.
+                                    @T["DirectOrderFuture"]
                                 </p>
                             </div>
 
@@ -187,7 +198,7 @@
                             @if (compatibleModels.Count > 0)
                             {
                                 <div class="product-compatible-section mt-4">
-                                    <div class="product-compatible-heading mb-2">مناسب برای دستگاه‌های</div>
+                                    <div class="product-compatible-heading mb-2">@T["CompatibleMachines"]</div>
                                     <div class="product-compatible-list">
                                         @foreach (var deviceModel in compatibleModels)
                                         {
@@ -205,21 +216,21 @@
                 <!-- بخش پایین کارت اصلی: مشخصات و توضیحات -->
                 <div class="row g-4">
                     <div class="col-12 col-lg-6">
-                        <section class="product-detail-card h-100 text-end" aria-label="مشخصات فنی کالا">
-                            <h2 class="product-detail-card-title">مشخصات</h2>
+                        <section class="product-detail-card h-100 text-end" aria-label="@T["SpecificationsLabel"]">
+                            <h2 class="product-detail-card-title">@T["Specifications"]</h2>
 
                             <div class="table-responsive">
                                 <table class="table product-specs-table mb-0">
                                     <tbody>
                                         <tr>
-                                            <th scope="row">واحد</th>
-                                            <td>@Model.Unit</td>
+                                            <th scope="row">@T["Unit"]</th>
+                                            <td>@unit</td>
                                         </tr>
                                         @foreach (var attr in tableAttributes)
                                         {
                                             <tr>
-                                                <th scope="row">@attr.Name</th>
-                                                <td>@attr.Value</td>
+                                                <th scope="row">@attr.DisplayName()</th>
+                                                <td>@attr.DisplayValue()</td>
                                             </tr>
                                         }
                                     </tbody>
@@ -229,16 +240,16 @@
                     </div>
 
                     <div class="col-12 col-lg-6">
-                        <section class="product-detail-card h-100 text-end" aria-label="توضیحات کالا">
-                            <h2 class="product-detail-card-title">توضیحات</h2>
-                            @if (!string.IsNullOrWhiteSpace(Model.Description))
+                        <section class="product-detail-card h-100 text-end" aria-label="@T["ProductDescriptionLabel"]">
+                            <h2 class="product-detail-card-title">@T["Description"]</h2>
+                            @if (!string.IsNullOrWhiteSpace(description))
                             {
-                                <p class="product-description-text">@Model.Description</p>
+                                <p class="product-description-text"><bdi>@description</bdi></p>
                             }
                             else
                             {
                                 <p class="product-description-text text-muted">
-                                    توضیحات تکمیلی این کالا در پنل مدیریت ثبت نشده است.
+                                    @T["NoProductDescription"]
                                 </p>
                             }
                         </section>

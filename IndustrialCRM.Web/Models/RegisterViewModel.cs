@@ -1,88 +1,89 @@
 using System.ComponentModel.DataAnnotations;
+using IndustrialCRM.Web.Localization;
+using Microsoft.Extensions.Localization;
 
 namespace IndustrialCRM.Web.Models;
 
 public enum CustomerAccountType
 {
-    [Display(Name = "مشتری حقیقی")]
     Individual = 1,
-
-    [Display(Name = "مشتری حقوقی (شرکت / سازمان)")]
     Legal = 2
 }
 
 public class RegisterViewModel : IValidatableObject
 {
-    [Display(Name = "نوع مشتری")]
-    [Required(ErrorMessage = "انتخاب نوع مشتری الزامی است.")]
+    [Display(Name = "CustomerType")]
+    [Required(ErrorMessage = "RequiredField")]
     public CustomerAccountType CustomerType { get; set; } = CustomerAccountType.Individual;
 
-    [Display(Name = "نام")]
-    [Required(ErrorMessage = "وارد کردن نام الزامی است.")]
-    [MaxLength(100)]
+    [Display(Name = "FirstName")]
+    [Required(ErrorMessage = "RequiredField")]
+    [MaxLength(100, ErrorMessage = "MaxLength")]
     public string FirstName { get; set; } = string.Empty;
 
-    [Display(Name = "نام خانوادگی")]
-    [Required(ErrorMessage = "وارد کردن نام خانوادگی الزامی است.")]
-    [MaxLength(100)]
+    [Display(Name = "LastName")]
+    [Required(ErrorMessage = "RequiredField")]
+    [MaxLength(100, ErrorMessage = "MaxLength")]
     public string LastName { get; set; } = string.Empty;
 
-    [Display(Name = "نام کاربری")]
-    [Required(ErrorMessage = "وارد کردن نام کاربری الزامی است.")]
-    [MaxLength(100)]
+    [Display(Name = "Username")]
+    [Required(ErrorMessage = "RequiredField")]
+    [MaxLength(100, ErrorMessage = "MaxLength")]
     public string Username { get; set; } = string.Empty;
 
-    [Display(Name = "رمز عبور")]
-    [Required(ErrorMessage = "وارد کردن رمز عبور الزامی است.")]
+    [Display(Name = "Password")]
+    [Required(ErrorMessage = "RequiredField")]
     [DataType(DataType.Password)]
     public string Password { get; set; } = string.Empty;
 
-    [Display(Name = "تکرار رمز عبور")]
-    [Required(ErrorMessage = "تکرار رمز عبور الزامی است.")]
+    [Display(Name = "ConfirmPassword")]
+    [Required(ErrorMessage = "RequiredField")]
     [DataType(DataType.Password)]
-    [Compare(nameof(Password), ErrorMessage = "رمز عبور و تکرار آن یکسان نیستند.")]
+    [Compare(nameof(Password), ErrorMessage = "PasswordsDoNotMatch")]
     public string ConfirmPassword { get; set; } = string.Empty;
 
-    // اطلاعات مشتری حقیقی
-    [Display(Name = "کد ملی")]
-    [MaxLength(10)]
+    [Display(Name = "NationalCode")]
+    [MaxLength(10, ErrorMessage = "MaxLength")]
     public string? NationalCode { get; set; }
 
-    // اطلاعات مشتری حقوقی
-    [Display(Name = "نام شرکت / سازمان")]
-    [MaxLength(200)]
+    [Display(Name = "CompanyName")]
+    [MaxLength(200, ErrorMessage = "MaxLength")]
     public string? CompanyName { get; set; }
 
-    [Display(Name = "شناسه ملی / کد ثبت شرکت")]
-    [MaxLength(20)]
+    [Display(Name = "CompanyNationalId")]
+    [MaxLength(20, ErrorMessage = "MaxLength")]
     public string? CompanyNationalId { get; set; }
 
-    [Display(Name = "کد اقتصادی")]
-    [MaxLength(20)]
+    [Display(Name = "EconomicCode")]
+    [MaxLength(20, ErrorMessage = "MaxLength")]
     public string? EconomicCode { get; set; }
 
-    // لیست آدرس‌های اختیاری
     public List<RegisterAddressItemViewModel> Addresses { get; set; } = [];
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        if (CustomerType == CustomerAccountType.Legal)
-        {
-            if (string.IsNullOrWhiteSpace(CompanyName))
-                yield return new ValidationResult("برای مشتری حقوقی، وارد کردن نام شرکت الزامی است.", [nameof(CompanyName)]);
+        if (CustomerType != CustomerAccountType.Legal)
+            yield break;
 
-            if (string.IsNullOrWhiteSpace(CompanyNationalId))
-                yield return new ValidationResult("برای مشتری حقوقی، وارد کردن شناسه ملی / کد ثبت شرکت الزامی است.", [nameof(CompanyNationalId)]);
-        }
+        var text = validationContext.GetRequiredService<IStringLocalizer<CustomerText>>();
+        if (string.IsNullOrWhiteSpace(CompanyName))
+            yield return new ValidationResult(text["CompanyNameRequired"], [nameof(CompanyName)]);
+
+        if (string.IsNullOrWhiteSpace(CompanyNationalId))
+            yield return new ValidationResult(text["CompanyIdRequired"], [nameof(CompanyNationalId)]);
     }
 }
 
 public class RegisterAddressItemViewModel
 {
-    public string Title { get; set; } = string.Empty;
-    public string Province { get; set; } = string.Empty;
-    public string City { get; set; } = string.Empty;
+    public string? Title { get; set; }
+    public string? Province { get; set; }
+    public string? City { get; set; }
+
+    [Display(Name = "StreetAddress")]
+    [Required(ErrorMessage = "RequiredField")]
     public string AddressLine { get; set; } = string.Empty;
+
     public string? PostalCode { get; set; }
     public string? ReceiverName { get; set; }
     public string? ReceiverPhone { get; set; }

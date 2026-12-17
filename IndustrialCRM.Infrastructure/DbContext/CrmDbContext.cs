@@ -36,5 +36,16 @@ public sealed class CrmDbContext(DbContextOptions<CrmDbContext> options)
         builder.Entity<Product>().HasOne(product => product.Category)
             .WithMany(category => category.Products).HasForeignKey(product => product.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<CategoryTranslation>().HasKey(row => new { row.CategoryId, row.Language });
+        builder.Entity<ProductTranslation>().HasKey(row => new { row.ProductId, row.Language });
+        builder.Entity<ProductAttributeTranslation>().HasKey(row => new { row.ProductAttributeId, row.Language });
+
+        builder.Entity<Category>().HasMany(category => category.Translations).WithOne()
+            .HasForeignKey(row => row.CategoryId);
+        builder.Entity<Product>().HasMany(product => product.Translations).WithOne()
+            .HasForeignKey(row => row.ProductId);
+        builder.Entity<ProductAttribute>().HasMany(attribute => attribute.Translations).WithOne()
+            .HasForeignKey(row => row.ProductAttributeId);
     }
 }

@@ -77,6 +77,23 @@ namespace IndustrialCRM.Infrastructure.DbContext.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("IndustrialCRM.Domain.Entities.CategoryTranslation", b =>
+                {
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Language")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("CategoryId", "Language");
+
+                    b.ToTable("CategoryTranslation");
+                });
+
             modelBuilder.Entity("IndustrialCRM.Domain.Entities.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -190,6 +207,25 @@ namespace IndustrialCRM.Infrastructure.DbContext.Migrations
                     b.ToTable("ProductAttributes");
                 });
 
+            modelBuilder.Entity("IndustrialCRM.Domain.Entities.ProductAttributeTranslation", b =>
+                {
+                    b.Property<int>("ProductAttributeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Language")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ProductAttributeId", "Language");
+
+                    b.ToTable("ProductAttributeTranslation");
+                });
+
             modelBuilder.Entity("IndustrialCRM.Domain.Entities.ProductPriceHistory", b =>
                 {
                     b.Property<int>("Id")
@@ -225,6 +261,28 @@ namespace IndustrialCRM.Infrastructure.DbContext.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ProductPriceHistory");
+                });
+
+            modelBuilder.Entity("IndustrialCRM.Domain.Entities.ProductTranslation", b =>
+                {
+                    b.Property<int>("ProductId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Language")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Unit")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ProductId", "Language");
+
+                    b.ToTable("ProductTranslation");
                 });
 
             modelBuilder.Entity("IndustrialCRM.Domain.Entities.User.Role", b =>
@@ -523,6 +581,15 @@ namespace IndustrialCRM.Infrastructure.DbContext.Migrations
                     b.Navigation("Parent");
                 });
 
+            modelBuilder.Entity("IndustrialCRM.Domain.Entities.CategoryTranslation", b =>
+                {
+                    b.HasOne("IndustrialCRM.Domain.Entities.Category", null)
+                        .WithMany("Translations")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("IndustrialCRM.Domain.Entities.Product", b =>
                 {
                     b.HasOne("IndustrialCRM.Domain.Entities.Category", "Category")
@@ -545,6 +612,15 @@ namespace IndustrialCRM.Infrastructure.DbContext.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("IndustrialCRM.Domain.Entities.ProductAttributeTranslation", b =>
+                {
+                    b.HasOne("IndustrialCRM.Domain.Entities.ProductAttribute", null)
+                        .WithMany("Translations")
+                        .HasForeignKey("ProductAttributeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("IndustrialCRM.Domain.Entities.ProductPriceHistory", b =>
                 {
                     b.HasOne("IndustrialCRM.Domain.Entities.Product", "Product")
@@ -554,6 +630,15 @@ namespace IndustrialCRM.Infrastructure.DbContext.Migrations
                         .IsRequired();
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("IndustrialCRM.Domain.Entities.ProductTranslation", b =>
+                {
+                    b.HasOne("IndustrialCRM.Domain.Entities.Product", null)
+                        .WithMany("Translations")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("IndustrialCRM.Domain.Entities.User.UserAddress", b =>
@@ -627,6 +712,8 @@ namespace IndustrialCRM.Infrastructure.DbContext.Migrations
                     b.Navigation("Children");
 
                     b.Navigation("Products");
+
+                    b.Navigation("Translations");
                 });
 
             modelBuilder.Entity("IndustrialCRM.Domain.Entities.Product", b =>
@@ -634,6 +721,13 @@ namespace IndustrialCRM.Infrastructure.DbContext.Migrations
                     b.Navigation("Attributes");
 
                     b.Navigation("PriceHistory");
+
+                    b.Navigation("Translations");
+                });
+
+            modelBuilder.Entity("IndustrialCRM.Domain.Entities.ProductAttribute", b =>
+                {
+                    b.Navigation("Translations");
                 });
 
             modelBuilder.Entity("IndustrialCRM.Domain.Entities.User.Role", b =>
