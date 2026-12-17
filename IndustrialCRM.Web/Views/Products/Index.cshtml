@@ -7,81 +7,141 @@
 
 <div class="products-list-page">
     <div class="container-fluid px-3 px-lg-5 py-4">
-        <!-- عنوان دسته و تعداد کالا -->
-        <div class="products-header-row mb-3">
-            <h1 class="products-page-heading">@ViewData["Title"]</h1>
-            <p class="products-page-count">@T["ItemCount", Model.Count]</p>
-        </div>
+        <!-- کارت اصلی یکپارچه صفحه لیست محصولات -->
+        <section class="products-catalog-master-card" aria-label="@ViewData["Title"]">
+            <!-- هدر کارت: عنوان، شمارنده و فیلتر زیرگروه‌ها -->
+            <div class="products-catalog-header">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                    <div class="products-header-row">
+                        <h1 class="products-page-heading">
+                            <i class="bi bi-box-seam-fill text-warning ms-2"></i>
+                            <span>@ViewData["Title"]</span>
+                        </h1>
+                        <p class="products-page-count">
+                            <i class="bi bi-layers ms-1"></i>
+                            <span>@T["ItemCount", Model.Count]</span>
+                        </p>
+                    </div>
 
-        <!-- دکمه‌های فیلتر زیرگروه (چیدمان RTL از راست به چپ) -->
-        <div class="products-filter-bar mb-4" role="tablist" aria-label="@T["FilterProducts"]">
-            @for (var i = 0; i < subCategories.Length; i++)
-            {
-                var sub = subCategories[i];
-                <button type="button"
-                        class="products-filter-btn @(i == 0 ? "active" : "")"
-                        data-filter="@sub.Slug">
-                    @sub.Title
-                </button>
-            }
-        </div>
-
-        <!-- نوار اطلاع‌رسانی قیمت روز -->
-        <div class="products-price-banner mb-4">
-            <span class="products-price-banner-text">
-                @T["SignInOrRequestQuote"]
-            </span>
-            @if (!isAuthenticated)
-            {
-                <a asp-controller="Login" asp-action="Index" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)" class="products-price-banner-link">@T["CustomerSignIn"]</a>
-            }
-        </div>
-
-        @if (Model.Count == 0)
-        {
-            <p>@T["NoProducts"]</p>
-        }
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="productsGrid">
-            @foreach (var item in Model)
-            {
-                var title = item.DisplayTitle();
-                var inquiryText = Uri.EscapeDataString(T["ItemInquiryMessage", title, item.Code]);
-                <div class="col product-card-col" data-subcategory="@item.Category.Slug">
-                    <article class="product-item-card">
-                        <a asp-controller="Products"
-                           asp-action="Details"
-                           asp-route-code="@item.Code"
-                           class="product-item-image-box"
-                           aria-label="@title">
-                            <i class="bi bi-image product-item-placeholder-icon"></i>
-                        </a>
-
-                        <div class="product-item-body">
-                            <div class="product-item-code">@T["Code", item.Code]</div>
-                            <h2 class="product-item-title">
-                                <a asp-controller="Products" asp-action="Details" asp-route-code="@item.Code">
-                                    <bdi>@title</bdi>
-                                </a>
-                            </h2>
-                            <div class="product-item-brand">@item.Brand</div>
-
-                            <div class="product-item-footer">
-                                <a href="https://wa.me/?text=@inquiryText"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="product-inquiry-btn"
-                                   title="@T["QuickQuote"]"
-                                   aria-label="@T["InquiryButtonLabel", title]">
-                                    <i class="bi bi-chat-dots"></i>
-                                </a>
-                                <span class="product-item-price">@(isAuthenticated && item.Price.HasValue ? T["PriceValue", item.Price.Value] : T["PriceInquiry"])</span>
-                            </div>
-                        </div>
-                    </article>
+                    <a asp-controller="Products" asp-action="Categories" class="products-back-categories-btn">
+                        <i class="bi bi-grid-3x3-gap-fill"></i>
+                        <span>@T["AllCategories"]</span>
+                    </a>
                 </div>
-            }
-        </div>
 
+                <!-- دکمه‌های فیلتر زیرگروه -->
+                <div class="products-filter-bar" role="tablist" aria-label="@T["FilterProducts"]">
+                    @for (var i = 0; i < subCategories.Length; i++)
+                    {
+                        var sub = subCategories[i];
+                        <button type="button"
+                                class="products-filter-btn @(i == 0 ? "active" : "")"
+                                data-filter="@sub.Slug">
+                            <i class="bi @(i == 0 ? "bi-funnel-fill" : "bi-tag")"></i>
+                            <span>@sub.Title</span>
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <!-- بدنه کارت: بنر قیمت و شبکه محصولات -->
+            <div class="products-catalog-body">
+                <!-- نوار اطلاع‌رسانی قیمت روز -->
+                <div class="products-price-banner mb-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-info-circle-fill fs-5 text-dark flex-shrink-0"></i>
+                        <span class="products-price-banner-text">
+                            @T["SignInOrRequestQuote"]
+                        </span>
+                    </div>
+                    @if (!isAuthenticated)
+                    {
+                        <a asp-controller="Login"
+                           asp-action="Index"
+                           asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+                           class="products-price-banner-link">
+                            <i class="bi bi-box-arrow-in-left"></i>
+                            <span>@T["CustomerSignIn"]</span>
+                        </a>
+                    }
+                </div>
+
+                @if (Model.Count == 0)
+                {
+                    <div class="products-empty-state text-center py-5">
+                        <i class="bi bi-box2 fs-1 text-muted d-block mb-2"></i>
+                        <p class="mb-0 fw-semibold text-muted">@T["NoProducts"]</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="productsGrid">
+                        @foreach (var item in Model)
+                        {
+                            var title = item.DisplayTitle();
+                            var inquiryText = Uri.EscapeDataString(T["ItemInquiryMessage", title, item.Code]);
+                            <div class="col product-card-col" data-subcategory="@item.Category.Slug">
+                                <article class="product-item-card">
+                                    <a asp-controller="Products"
+                                       asp-action="Details"
+                                       asp-route-code="@item.Code"
+                                       class="product-item-image-box"
+                                       aria-label="@title">
+                                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                                        {
+                                            <img src="@item.ImageUrl" alt="@title" class="product-item-img" />
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-image product-item-placeholder-icon"></i>
+                                        }
+                                    </a>
+
+                                    <div class="product-item-body">
+                                        <div class="product-item-code">
+                                            <i class="bi bi-upc-scan"></i>
+                                            <bdi>@T["Code", item.Code]</bdi>
+                                        </div>
+
+                                        <h2 class="product-item-title">
+                                            <a asp-controller="Products" asp-action="Details" asp-route-code="@item.Code">
+                                                <bdi>@title</bdi>
+                                            </a>
+                                        </h2>
+
+                                        @if (!string.IsNullOrWhiteSpace(item.Brand))
+                                        {
+                                            <div class="product-item-brand">
+                                                <i class="bi bi-award"></i>
+                                                <bdi>@item.Brand</bdi>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="product-item-brand product-item-brand-empty"></div>
+                                        }
+
+                                        <div class="product-item-footer">
+                                            <span class="product-item-price">
+                                                @(isAuthenticated && item.Price.HasValue ? T["PriceValue", item.Price.Value] : T["PriceInquiry"])
+                                            </span>
+                                            <a href="https://wa.me/?text=@inquiryText"
+                                               target="_blank"
+                                               rel="noopener noreferrer"
+                                               class="product-inquiry-btn"
+                                               title="@T["QuickQuote"]"
+                                               aria-label="@T["InquiryButtonLabel", title]">
+                                                <i class="bi bi-chat-dots-fill"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </section>
     </div>
 </div>
 
