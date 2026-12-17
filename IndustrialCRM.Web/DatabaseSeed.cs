@@ -1,6 +1,7 @@
 using IndustrialCRM.Domain.Entities;
 using IndustrialCRM.Web.Localization;
 using IndustrialCRM.Domain.Entities.User;
+using IndustrialCRM.Domain.Enums;
 using IndustrialCRM.Infrastructure.Persistence;
 using IndustrialCRM.Web.Models;
 using Microsoft.AspNetCore.Identity;
@@ -35,15 +36,15 @@ internal static class DatabaseSeed
             await SeedCatalog(db);
             if (!string.IsNullOrWhiteSpace(demoPassword))
             {
-                await CreateAccount("demo-customer", demoPassword, IndustrialCRM.Application.Services.AccountDirectory.CustomerRole, "مشتری", "آزمایشی");
-                await CreateAccount("demo-company", demoPassword, IndustrialCRM.Application.Services.AccountDirectory.CustomerRole, "شرکت", "آزمایشی");
+                await CreateAccount("demo-customer", demoPassword, IndustrialCRM.Application.Services.AccountDirectory.CustomerRole, "مشتری", "آزمایشی", CustomerType.Individual);
+                await CreateAccount("demo-company", demoPassword, IndustrialCRM.Application.Services.AccountDirectory.CustomerRole, "شرکت", "آزمایشی", CustomerType.Company);
             }
         }
 
         await db.SaveChangesAsync();
         await transaction.CommitAsync();
 
-        async Task CreateAccount(string name, string password, string role, string first, string last)
+        async Task CreateAccount(string name, string password, string role, string first, string last, CustomerType? customerType = null)
         {
             if (await users.FindByNameAsync(name) is not null)
                 return;
@@ -52,6 +53,17 @@ internal static class DatabaseSeed
                 Check(await roles.CreateAsync(new Role { Name = role, DisplayName = role, IsSystem = true }));
 
             var user = new User { UserName = name, FirstName = first, LastName = last };
+            if (customerType is { } type)
+            {
+                user.Customer = new Customer
+                {
+                    Type = type,
+                    FirstName = first,
+                    LastName = last,
+                    CreatedAt = user.CreatedAtUtc
+                };
+            }
+
             Check(await users.CreateAsync(user, password));
             Check(await users.AddToRoleAsync(user, role));
         }

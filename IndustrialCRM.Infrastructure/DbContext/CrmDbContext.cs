@@ -10,7 +10,8 @@ public sealed class CrmDbContext(DbContextOptions<CrmDbContext> options)
     : IdentityDbContext<User, Role, int, IdentityUserClaim<int>, UserRole,
         IdentityUserLogin<int>, IdentityRoleClaim<int>, IdentityUserToken<int>>(options)
 {
-    public DbSet<UserAddress> UserAddresses => Set<UserAddress>();
+    public DbSet<Customer> Customers => Set<Customer>();
+    public DbSet<CustomerAddress> CustomerAddresses => Set<CustomerAddress>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Product> Products => Set<Product>();
     public DbSet<ProductAttribute> ProductAttributes => Set<ProductAttribute>();
@@ -21,6 +22,10 @@ public sealed class CrmDbContext(DbContextOptions<CrmDbContext> options)
         base.OnModelCreating(builder);
 
         builder.Entity<User>().ToTable("Users");
+        builder.Entity<User>().HasOne(user => user.Customer).WithMany(customer => customer.Users)
+            .HasForeignKey(user => user.CustomerId).OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<CustomerAddress>().HasOne(address => address.Customer).WithMany(customer => customer.Addresses)
+            .HasForeignKey(address => address.CustomerId);
         builder.Entity<Role>().ToTable("Roles");
         builder.Entity<UserRole>().ToTable("UserRoles");
         builder.Entity<UserRole>().HasOne(link => link.User).WithMany(user => user.UserRoles)

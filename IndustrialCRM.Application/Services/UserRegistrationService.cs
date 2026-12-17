@@ -1,5 +1,7 @@
 using IndustrialCRM.ApplicationContract.Interfaces;
+using IndustrialCRM.Domain.Entities;
 using IndustrialCRM.Domain.Entities.User;
+using IndustrialCRM.Domain.Enums;
 using IndustrialCRM.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 
@@ -17,42 +19,37 @@ public sealed class UserRegistrationService(CrmDbContext db, UserManager<User> u
         {
             UserName = request.Username.Trim(),
             FirstName = request.FirstName.Trim(),
-            LastName = request.LastName.Trim(),
-            NationalCode = !request.IsLegalEntity && !string.IsNullOrWhiteSpace(request.NationalCode)
-                ? request.NationalCode.Trim()
-                : null,
-            CompanyName = request.IsLegalEntity && !string.IsNullOrWhiteSpace(request.CompanyName)
-                ? request.CompanyName.Trim()
-                : null,
-            CompanyNationalId = request.IsLegalEntity && !string.IsNullOrWhiteSpace(request.CompanyNationalId)
-                ? request.CompanyNationalId.Trim()
-                : null,
-            EconomicCode = request.IsLegalEntity && !string.IsNullOrWhiteSpace(request.EconomicCode)
-                ? request.EconomicCode.Trim()
-                : null
+            LastName = request.LastName.Trim()
         };
 
-        if (request.Addresses is { Count: > 0 })
+        // Add the customer through the account so Identity saves both in the same transaction.
+        var customer = new Customer
         {
-            var validAddresses = request.Addresses
-                .Where(a => !string.IsNullOrWhiteSpace(a.AddressLine))
-                .ToList();
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            CreatedAt = user.CreatedAtUtc,
+            Type = request.IsLegalEntity ? CustomerType.Company : CustomerType.Individual,
+            NationalCode = !request.IsLegalEntity ? TrimOptional(request.NationalCode) : null,
+            CompanyName = request.IsLegalEntity ? TrimOptional(request.CompanyName) : null,
+            CompanyNationalId = request.IsLegalEntity ? TrimOptional(request.CompanyNationalId) : null,
+            EconomicCode = request.IsLegalEntity ? TrimOptional(request.EconomicCode) : null
+        };
+        user.Customer = customer;
 
-            for (var i = 0; i < validAddresses.Count; i++)
+        var validAddresses = request.Addresses.Where(item => !string.IsNullOrWhiteSpace(item.AddressLine));
+        foreach (var item in validAddresses)
+        {
+            customer.Addresses.Add(new CustomerAddress
             {
-                var item = validAddresses[i];
-                user.Addresses.Add(new UserAddress
-                {
-                    Title = string.IsNullOrWhiteSpace(item.Title) ? $"ÂÏÑÓ {i + 1}" : item.Title.Trim(),
-                    Province = item.Province.Trim(),
-                    City = item.City.Trim(),
-                    AddressLine = item.AddressLine.Trim(),
-                    PostalCode = string.IsNullOrWhiteSpace(item.PostalCode) ? null : item.PostalCode.Trim(),
-                    ReceiverName = string.IsNullOrWhiteSpace(item.ReceiverName) ? user.FullName : item.ReceiverName.Trim(),
-                    ReceiverPhone = string.IsNullOrWhiteSpace(item.ReceiverPhone) ? null : item.ReceiverPhone.Trim(),
-                    IsDefault = i == 0 || item.IsDefault
-                });
-            }
+                Title = TrimOptional(item.Title) ?? $"Ø¢Ø¯Ø±Ø³ {customer.Addresses.Count + 1}",
+                Province = item.Province.Trim(),
+                City = item.City.Trim(),
+                AddressLine = item.AddressLine.Trim(),
+                PostalCode = TrimOptional(item.PostalCode),
+                ReceiverName = TrimOptional(item.ReceiverName) ?? user.FullName,
+                ReceiverPhone = TrimOptional(item.ReceiverPhone),
+                IsDefault = customer.Addresses.Count == 0 || item.IsDefault
+            });
         }
 
         var result = await users.CreateAsync(user, request.Password);
@@ -72,4 +69,7 @@ public sealed class UserRegistrationService(CrmDbContext db, UserManager<User> u
 
         return result;
     }
+
+    private static string? TrimOptional(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

@@ -12,7 +12,8 @@ public sealed class AccountDirectory(CrmDbContext db) : IAccountDirectory
     {
         var accounts = db.Users.AsNoTracking().Where(user => !user.IsDeleted);
         if (customersOnly)
-            accounts = accounts.Where(user => user.UserRoles.Any(link => link.Role.Name == CustomerRole));
+            accounts = accounts.Where(user => user.CustomerId != null &&
+                user.UserRoles.Any(link => link.Role.Name == CustomerRole));
 
         return await accounts.OrderBy(user => user.UserName)
             .Select(user => new AccountRow(user.UserName!, user.FirstName + " " + user.LastName,
