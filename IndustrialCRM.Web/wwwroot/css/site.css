@@ -1647,7 +1647,7 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 .product-gallery-main-img {
     width: 100%;
     height: 340px;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .product-gallery-placeholder {
@@ -2287,7 +2287,7 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 .product-item-img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform 0.25s ease;
 }
 
@@ -2395,4 +2395,19 @@ body.bfz-public-body main:has(.sanayi-home-page) {
     .products-catalog-body {
         padding: 1.1rem;
     }
+}
+.product-category-photo {
+    width: 100%;
+    height: 7rem;
+    object-fit: contain;
+    background: #e8ebee;
+    border-radius: .75rem;
+    margin-bottom: .75rem;
+}
+
+.product-filter-photo {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+    border-radius: .375rem;
 }

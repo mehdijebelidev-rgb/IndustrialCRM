@@ -107,9 +107,16 @@
                            asp-action="@(cat is null ? "Index" : "Category")"
                            asp-route-slug="@cat?.Category.Slug"
                            class="product-category-card">
-                            <div class="product-category-icon-box" aria-hidden="true">
-                                <i class="bi @featured.Icon"></i>
-                            </div>
+                            @if (cat?.Category.ImageUrl is { Length: > 0 } imageUrl)
+                            {
+                                <img class="product-category-photo" src="@imageUrl" alt="" loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="product-category-icon-box" aria-hidden="true">
+                                    <i class="bi @featured.Icon"></i>
+                                </div>
+                            }
                             <h3 class="product-category-title"><bdi>@(cat?.Category.DisplayTitle() ?? T[featured.TitleKey].Value)</bdi></h3>
                             <span class="product-category-count">@T["ItemCount", cat?.Count ?? 0]</span>
                         </a>

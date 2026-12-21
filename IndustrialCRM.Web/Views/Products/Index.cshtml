@@ -1,8 +1,8 @@
 @model IReadOnlyList<IndustrialCRM.Domain.Entities.Product>
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
-    var subCategories = Model.Select(product => (product.Category.Slug, Title: product.Category.DisplayTitle()))
-        .Distinct().Prepend((Slug: "all", Title: T["AllItems"].Value)).ToArray();
+    var subCategories = Model.Select(product => (product.Category.Slug, Title: product.Category.DisplayTitle(), product.Category.ImageUrl))
+        .Distinct().Prepend((Slug: "all", Title: T["AllItems"].Value, ImageUrl: (string?)null)).ToArray();
 }
 
 <div class="products-list-page">
@@ -37,7 +37,14 @@
                         <button type="button"
                                 class="products-filter-btn @(i == 0 ? "active" : "")"
                                 data-filter="@sub.Slug">
-                            <i class="bi @(i == 0 ? "bi-funnel-fill" : "bi-tag")"></i>
+                            @if (sub.ImageUrl is { Length: > 0 } imageUrl)
+                            {
+                                <img class="product-filter-photo" src="@imageUrl" alt="" />
+                            }
+                            else
+                            {
+                                <i class="bi @(i == 0 ? "bi-funnel-fill" : "bi-tag")"></i>
+                            }
                             <span>@sub.Title</span>
                         </button>
                     }

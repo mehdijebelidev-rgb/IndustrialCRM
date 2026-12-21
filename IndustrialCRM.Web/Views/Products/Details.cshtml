@@ -88,21 +88,6 @@
                                     </div>
                                 }
                             </div>
-
-                            <div class="product-gallery-thumbs mt-3" role="group" aria-label="@T["GalleryLabel"]">
-                                @for (var i = 0; i < 4; i++)
-                                {
-                                    <button type="button"
-                                            class="product-thumb-btn @(i == 3 ? "active" : "")"
-                                            data-thumb-index="@i"
-                                            aria-label="@T["GalleryImageNumber", i + 1]">
-                                        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl) && i == 0)
-                                        {
-                                            <img src="@Model.ImageUrl" alt="@title" class="product-thumb-img" />
-                                        }
-                                    </button>
-                                }
-                            </div>
                         </div>
                     </div>
 
@@ -259,19 +244,3 @@
         </article>
     </div>
 </div>
-
-@section Scripts {
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const thumbs = document.querySelectorAll(".product-thumb-btn[data-thumb-index]");
-            thumbs.forEach(function (thumb) {
-                thumb.addEventListener("click", function () {
-                    thumbs.forEach(function (btn) { btn.classList.remove("active"); });
-                    thumb.classList.add("active");
-                });
-            });
-        });
-    </script>
-}
-
-
