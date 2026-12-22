@@ -111,8 +111,17 @@ body {
 .sanayi-header {
     background-color: var(--sanayi-bg);
     border-bottom: 3px solid var(--sanayi-gold);
-    padding: 0.65rem 0;
+    padding: 0.2rem 0 !important;
 }
+    .sanayi-header .navbar {
+        padding-top: 0.15rem !important;
+        padding-bottom: 0.15rem !important;
+    }
+
+    .sanayi-header .navbar-brand {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
 
 /* دکمه همبرگری سمت راست در موبایل */
 .sanayi-toggler {
@@ -154,23 +163,32 @@ body {
 }
 
 .sanayi-logo-box {
-    width: 48px;
-    height: 48px;
-    background-color: #1e1e1e;
-    border: 1px solid #2e2e2e;
-    border-radius: 10px;
-    display: flex;
+    width: auto;
+    height: auto;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
     flex-shrink: 0;
 }
 
     .sanayi-logo-box img {
-        width: 34px;
-        height: 34px;
+        width: auto !important;
+        height: 72px !important; /* ~1.5x نسبت به 48px قبلی */
+        max-width: none !important;
         object-fit: contain;
+        display: block;
     }
+
+@media (min-width: 992px) {
+    .sanayi-logo-box img {
+        height: 84px !important;
+    }
+}
 
 .sanayi-brand-title {
     color: var(--sanayi-gold);
