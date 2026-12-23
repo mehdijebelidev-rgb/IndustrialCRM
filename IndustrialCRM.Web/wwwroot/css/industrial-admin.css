@@ -1,3 +1,257 @@
+/* =========================================
+   چیدمان سایدبار سنایی صنعت و پنل
+   ========================================= */
+.sanayi-sidebar,
+.sanayi-sidebar *:not(.bi) {
+    font-family: var(--font-vazirmatn) !important;
+}
+
+.crm-layout-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.crm-main-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.crm-mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.85rem;
+    padding: 0.75rem 1rem;
+    background-color: #111111;
+    color: #facc15;
+    border-bottom: 2px solid #facc15;
+}
+
+.crm-sidebar.sanayi-sidebar,
+.offcanvas-lg.crm-sidebar.sanayi-sidebar {
+    --bs-offcanvas-bg: #111111;
+    --bs-offcanvas-color: #ffffff;
+    --bs-offcanvas-width: 280px;
+    width: 280px;
+    min-height: 100vh;
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    border-left: 1px solid #242424;
+}
+
+    .crm-sidebar.sanayi-sidebar .offcanvas-body {
+        background-color: #111111 !important;
+        overflow-y: auto;
+        padding: 1rem;
+    }
+
+/* باز شدن سایدبار دقیقاً از سمت راست در گوشی و تبلت */
+@media (max-width: 991.98px) {
+    .crm-sidebar.sanayi-sidebar.offcanvas,
+    .crm-sidebar.sanayi-sidebar.offcanvas-lg {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        left: auto !important;
+        transform: translateX(100%) !important;
+        visibility: hidden;
+        z-index: 1045;
+    }
+
+        .crm-sidebar.sanayi-sidebar.offcanvas.show,
+        .crm-sidebar.sanayi-sidebar.offcanvas-lg.show,
+        .crm-sidebar.sanayi-sidebar.offcanvas.showing,
+        .crm-sidebar.sanayi-sidebar.offcanvas-lg.showing {
+            transform: translateX(0) !important;
+            visibility: visible;
+        }
+}
+
+@media (min-width: 992px) {
+    .crm-sidebar.sanayi-sidebar,
+    .offcanvas-lg.crm-sidebar.sanayi-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        flex-shrink: 0;
+    }
+}
+
+.sanayi-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.25rem;
+    background-color: #111111 !important;
+    border-bottom: 1px solid #222222;
+}
+
+.sanayi-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.sanayi-sidebar-logo-box {
+    width: 42px;
+    height: 42px;
+    background-color: #1c1c1c;
+    border: 1px solid #2e2e2e;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+    .sanayi-sidebar-logo-box img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+    }
+
+.sanayi-sidebar-title {
+    color: #facc15 !important;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.sanayi-sidebar-subtitle {
+    color: #9ca3af !important;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.crm-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.crm-nav-link.sanayi-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.68rem 0.9rem;
+    border-radius: 10px;
+    color: #e5e7eb !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    background-color: transparent;
+    border: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .crm-nav-link.sanayi-nav-link:hover {
+        background-color: #1d1d1d !important;
+        color: #facc15 !important;
+    }
+
+    .crm-nav-link.sanayi-nav-link.active,
+    .crm-nav-link.sanayi-nav-link[aria-current="page"] {
+        background-color: #facc15 !important;
+        color: #111111 !important;
+        font-weight: 700;
+    }
+
+        .crm-nav-link.sanayi-nav-link.active .crm-icon,
+        .crm-nav-link.sanayi-nav-link[aria-current="page"] .crm-icon {
+            color: #111111 !important;
+        }
+
+/* زیرمنوهای بازشونده سایدبار */
+.sanayi-collapse-toggle {
+    justify-content: space-between;
+}
+
+    .sanayi-collapse-toggle.has-active {
+        color: #facc15 !important;
+        background-color: #1a1a1a;
+    }
+
+.sanayi-menu-bi {
+    font-size: 1.05rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.sanayi-chevron {
+    font-size: 0.8rem;
+    transition: transform 0.2s ease;
+}
+
+.sanayi-collapse-toggle[aria-expanded="true"] .sanayi-chevron {
+    transform: rotate(180deg);
+}
+
+.sanayi-submenu {
+    margin-top: 0.35rem;
+    padding-right: 0.85rem;
+    border-right: 1px solid #2a2a2a;
+    gap: 0.25rem;
+}
+
+.crm-nav-link.sanayi-nav-link.sanayi-sublink {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.88rem;
+}
+
+.sanayi-sidebar-footer {
+    border-top: 1px solid #222222;
+    padding-top: 1rem;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.crm-account {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-inline: 0.35rem;
+}
+
+.sanayi-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #facc15;
+    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.crm-account-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+    color: #ffffff;
+}
+
+    .crm-account-text span {
+        color: #9ca3af;
+        font-size: 0.75rem;
+    }
+
+.crm-icon-button {
+    background: transparent;
+    border: 0;
+    color: #e5e7eb;
+    padding: 0.25rem;
+}
+
 .crm-admin-body {
     --industrial-bg: #f4f5f7;
     --industrial-panel: #fff;
@@ -40,8 +294,8 @@
     background: var(--industrial-panel);
     border-bottom: 1px solid var(--industrial-border);
 }
-.industrial-crumb, .industrial-mode, .industrial-title, .industrial-tools,
-.industrial-search, .industrial-user { display: flex; align-items: center; }
+
+.industrial-crumb, .industrial-mode { display: flex; align-items: center; }
 .industrial-crumb { gap: 13px; font-size: 14px; color: var(--industrial-muted); }
 .industrial-crumb a { color: inherit; text-decoration: none; }
 .industrial-crumb b { font-weight: 500; color: var(--industrial-ink); }
@@ -60,11 +314,8 @@
     box-shadow: 0 1px 5px #0002;
 }
 .industrial-main { padding: 42px 44px; }
-.industrial-title { gap: 13px; margin-bottom: 24px; }
-.industrial-title::before { content: ""; height: 29px; width: 5px; background: var(--industrial-gold); border-radius: 3px; }
-.industrial-title h1 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.5; }
-.industrial-title span { font-size: 13px; font-weight: 500; border-radius: 15px; padding: 3px 11px; background: var(--industrial-head); color: var(--industrial-muted); }
-.industrial-directory, .crm-admin-body .crm-panel {
+
+.crm-admin-body .crm-panel {
     overflow: hidden;
     border: 1px solid var(--industrial-border);
     border-radius: 15px;
@@ -72,57 +323,6 @@
     color: var(--industrial-ink);
     box-shadow: 0 4px 14px #00000005;
 }
-.industrial-tools { gap: 12px; padding: 20px 24px; }
-.industrial-tools select, .industrial-search {
-    border: 1px solid var(--industrial-border);
-    border-radius: 9px;
-    padding-inline: 14px;
-    height: 44px;
-    background: var(--industrial-panel);
-    color: var(--industrial-ink);
-    font-size: 14px;
-}
-.industrial-tools select { width: 155px; }
-.industrial-search { width: 355px; gap: 11px; color: var(--industrial-muted); }
-.industrial-search input { min-width: 0; width: 100%; color: var(--industrial-ink); border: 0; background: transparent; }
-.industrial-search input::placeholder { color: var(--industrial-muted); }
-.industrial-table-wrap { overflow-x: auto; }
-.industrial-table { width: 100%; text-align: start; font-size: 15px; min-width: 560px; }
-.industrial-table th, .industrial-table td {
-    border-top: 1px solid var(--industrial-border);
-    padding-inline: 28px;
-}
-.industrial-table th { background: var(--industrial-head); font-size: 14px; height: 50px; }
-.industrial-table td { height: 76px; }
-.industrial-table th:first-child { width: 32%; }
-.industrial-table th:nth-child(2) { width: 27%; }
-.industrial-table th:last-child, .industrial-table td:last-child { width: 18%; text-align: center; }
-.industrial-table tr:nth-child(even) td { background: var(--industrial-alt); }
-.industrial-user { gap: 13px; font: 600 15px "Segoe UI", sans-serif; }
-.industrial-user-icon {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: var(--industrial-head);
-    color: var(--industrial-muted);
-}
-.industrial-user-icon svg { width: 20px; height: 20px; }
-.industrial-user-icon.is-admin { background: var(--industrial-warm); color: var(--industrial-bronze); }
-.industrial-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    border-radius: 15px;
-    padding: 4px 11px;
-    background: var(--industrial-badge);
-    color: var(--industrial-green);
-    font-size: 13px;
-    font-weight: 500;
-}
-.industrial-status.is-inactive { background: var(--industrial-head); color: var(--industrial-muted); }
-.industrial-empty { padding: 16px 24px; margin: 0; color: var(--industrial-muted); }
 .crm-admin-body .crm-sidebar.sanayi-sidebar {
     width: 270px;
     --bs-offcanvas-width: 270px;
@@ -166,12 +366,17 @@
     .industrial-crumb { gap: 6px; font-size: 12px; margin-inline-end: auto; }
     .industrial-crumb span, .industrial-crumb span + i { display: none; }
     .industrial-main { padding: 24px 14px; }
-    .industrial-tools { flex-wrap: wrap; padding: 12px; gap: 8px; }
-    .industrial-search { width: 100%; }
-    .industrial-tools select { flex: 1; min-width: 0; }
     .industrial-menu, .industrial-mode button { width: 38px; height: 40px; }
 }
 
 @media (min-width: 992px) {
     .crm-admin-body .crm-sidebar.sanayi-sidebar .offcanvas-body { flex: 1 1 auto; }
+}
+
+@media (max-width: 991.98px) {
+    :where(html[dir="ltr"]) .crm-sidebar.sanayi-sidebar:is(.offcanvas, .offcanvas-lg) {
+        left: 0 !important;
+        right: auto !important;
+        transform: translateX(-100%) !important;
+    }
 }

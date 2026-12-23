@@ -1,0 +1,431 @@
+/* =========================================
+   صفحه تکی محصول مدرن درون یک کارت (Products/Details)
+   ========================================= */
+.product-details-page,
+.product-details-page *:not(.bi) {
+    font-family: var(--font-vazirmatn) !important;
+}
+
+.product-master-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #facc15;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(17, 17, 17, 0.05);
+    overflow: hidden;
+}
+
+.product-master-topbar {
+    background-color: #fafafa;
+    border-bottom: 1px solid #eceef2;
+    padding: 0.85rem 1.75rem;
+}
+
+.product-master-body {
+    padding: 1.75rem;
+}
+
+.product-master-divider {
+    border: 0;
+    border-top: 1px solid #eceef2;
+    opacity: 1;
+    margin: 0;
+}
+
+.product-breadcrumb-bar {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.product-breadcrumb-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+    .product-breadcrumb-list a {
+        color: #4b5563;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+        .product-breadcrumb-list a:hover {
+            color: #111111;
+            text-decoration: underline;
+        }
+
+    .product-breadcrumb-list .active {
+        color: #111111;
+        font-weight: 700;
+    }
+
+.product-breadcrumb-sep {
+    color: #9ca3af;
+}
+
+.product-brand-tag {
+    display: inline-block;
+    background-color: #111111;
+    color: #facc15;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.55rem;
+}
+
+.product-details-title {
+    color: #111111;
+    font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+    font-weight: 900;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.product-code-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.product-code-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #f8f9fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.32rem 0.72rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* باکس قیمت و سفارش داخل کارت اصلی */
+.product-purchase-card {
+    background-color: #fcfcfd;
+    border: 1px solid #e5e7eb;
+    border-right: 4px solid #facc15;
+    border-radius: 12px;
+    padding: 1.3rem 1.45rem;
+}
+
+.product-price-label {
+    color: #6b7280;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.product-partner-badge {
+    background-color: #111111;
+    color: #facc15;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.24rem 0.65rem;
+    border-radius: 6px;
+}
+
+.product-price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.product-price-amount {
+    color: #111111;
+    font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+    font-weight: 900;
+}
+
+.product-price-unit {
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-right: 0.25rem;
+}
+
+.product-price-inquiry {
+    color: #111111;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.product-login-inline-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #374151;
+    text-decoration: underline;
+}
+
+.product-stock-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: #374151;
+}
+
+.product-stock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+    .product-stock-dot.is-available {
+        background-color: #16a34a;
+    }
+
+    .product-stock-dot.is-inquiry {
+        background-color: #eab308;
+    }
+
+.product-updated-date {
+    color: #9ca3af;
+    margin-right: 0.25rem;
+}
+
+.product-action-buttons {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 0.8rem;
+}
+
+.product-btn-whatsapp {
+    background-color: #facc15;
+    color: #111111 !important;
+    border: 1px solid #eab308;
+    border-radius: 10px;
+    padding: 0.75rem 1.15rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+    .product-btn-whatsapp:hover {
+        background-color: #eab308;
+        transform: translateY(-1px);
+    }
+
+.product-btn-call {
+    background-color: #ffffff;
+    color: #111111 !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0.75rem 1.15rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: all 0.2s ease;
+}
+
+    .product-btn-call:hover {
+        background-color: #111111;
+        border-color: #111111;
+        color: #facc15 !important;
+    }
+
+.product-purchase-note {
+    font-size: 0.78rem;
+    color: #9ca3af;
+}
+
+.product-compatible-heading {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #374151;
+}
+
+.product-compatible-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.product-device-chip {
+    background-color: #111111;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.78rem;
+    border-radius: 8px;
+}
+
+/* گالری تصاویر داخل کارت اصلی */
+.product-gallery-main {
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-gallery-main-img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+}
+
+.product-gallery-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+    .product-gallery-placeholder i {
+        font-size: 2.2rem;
+    }
+
+.product-gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.65rem;
+}
+
+.product-thumb-btn {
+    height: 70px;
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .product-thumb-btn.active {
+        border: 2px solid #111111;
+        box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+    }
+
+.product-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* کارت‌های داخلی مشخصات و توضیحات */
+.product-detail-card {
+    background-color: #fafafa;
+    border: 1px solid #eceef2;
+    border-radius: 12px;
+    padding: 1.25rem 1.4rem;
+}
+
+.product-detail-card-title {
+    color: #111111;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0 0 0.9rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.product-specs-table {
+    --bs-table-bg: transparent;
+}
+
+    .product-specs-table th {
+        width: 36%;
+        color: #6b7280;
+        font-size: 0.88rem;
+        font-weight: 600;
+        border-color: #e5e7eb;
+        padding: 0.65rem 0.5rem;
+    }
+
+    .product-specs-table td {
+        color: #111111;
+        font-size: 0.9rem;
+        font-weight: 700;
+        border-color: #e5e7eb;
+        padding: 0.65rem 0.5rem;
+        text-align: left;
+    }
+
+.product-description-text {
+    color: #374151;
+    font-size: 0.92rem;
+    line-height: 1.85;
+    margin: 0;
+}
+
+@media (max-width: 767.98px) {
+    .product-master-topbar {
+        padding: 0.75rem 1.1rem;
+    }
+
+    .product-master-body {
+        padding: 1.15rem;
+    }
+
+    .product-action-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .product-gallery-main {
+        min-height: 250px;
+    }
+}
+.product-main-info,
+.product-main-info * {
+    text-align: right;
+}
+
+.product-details-title {
+    width: 100%;
+    text-align: right !important;
+}
+
+.product-action-buttons a,
+.product-action-buttons span {
+    text-align: center;
+}
+
+:where(html[dir="ltr"]) .product-main-info,
+:where(html[dir="ltr"]) .product-main-info * {
+    text-align: left;
+}
+
+:where(html[dir="ltr"]) .product-details-title {
+    text-align: left !important;
+}
+
+:where(html[dir="ltr"]) .product-specs-table td {
+    text-align: right;
+}
+
+:where(html[dir="ltr"]) .product-purchase-card {
+    border-left: 4px solid #facc15;
+    border-right: 1px solid #e5e7eb;
+}
+
+:where(html[dir="ltr"]) .product-price-unit,
+:where(html[dir="ltr"]) .product-updated-date {
+    margin-left: 0.25rem;
+    margin-right: 0;
+}

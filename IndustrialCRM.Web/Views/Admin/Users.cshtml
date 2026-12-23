@@ -10,6 +10,10 @@
     var roles = Model.SelectMany(account => account.Roles).Distinct().OrderBy(RoleLabel);
 }
 
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/admin-users.css" asp-append-version="true" />
+}
+
 <div class="industrial-title">
     <h1>@ViewData["Title"]</h1>
     <span data-account-count>@string.Concat(Model.Count.ToString().Select(digit => (char)('۰' + digit - '0'))) نفر</span>

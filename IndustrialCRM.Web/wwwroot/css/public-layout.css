@@ -1,0 +1,145 @@
+/* =========================================
+   استایل‌های هدر سنایی صنعت
+   ========================================= */
+.sanayi-header,
+.sanayi-header *:not(.bi) {
+    font-family: var(--font-vazirmatn) !important;
+}
+
+.sanayi-header {
+    background-color: var(--sanayi-bg);
+    border-bottom: 3px solid var(--sanayi-gold);
+    padding: 0.2rem 0 !important;
+}
+    .sanayi-header .navbar {
+        padding-top: 0.15rem !important;
+        padding-bottom: 0.15rem !important;
+    }
+
+    .sanayi-header .navbar-brand {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+/* دکمه همبرگری سمت راست در موبایل */
+.sanayi-toggler {
+    border: 1px solid #2f2f2f;
+    background-color: #181818;
+    border-radius: 8px;
+    padding: 0.35rem 0.6rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .sanayi-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(250, 204, 21, 0.25);
+    }
+
+@media (max-width: 991.98px) {
+    .sanayi-header .container,
+    .sanayi-header .container-fluid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.75rem;
+    }
+
+    .sanayi-header .navbar-toggler {
+        order: -1;
+        margin-inline-start: 0 !important;
+        margin-inline-end: 0 !important;
+    }
+
+    .sanayi-actions-group {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #262626;
+    }
+}
+
+.sanayi-logo-box {
+    width: auto;
+    height: auto;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .sanayi-logo-box img {
+        width: auto !important;
+        height: 72px !important; /* ~1.5x نسبت به 48px قبلی */
+        max-width: none !important;
+        object-fit: contain;
+        display: block;
+    }
+
+@media (min-width: 992px) {
+    .sanayi-logo-box img {
+        height: 84px !important;
+    }
+}
+
+.sanayi-brand-title {
+    color: var(--sanayi-gold);
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.sanayi-brand-subtitle {
+    color: #a3a3a3;
+    font-size: 0.78rem;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.sanayi-header .navbar-nav .nav-link {
+    color: #e5e5e5 !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.5rem 0.6rem;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+    .sanayi-header .navbar-nav .nav-link:hover,
+    .sanayi-header .navbar-nav .nav-link:focus {
+        color: var(--sanayi-gold) !important;
+    }
+
+@media (min-width: 992px) {
+    .sanayi-header .navbar-collapse {
+        display: flex !important;
+        align-items: center;
+    }
+
+    .sanayi-header .navbar-nav {
+        margin-inline: auto !important;
+        gap: 2.25rem !important;
+    }
+}
+
+.sanayi-btn-outline {
+    background-color: #161616;
+    border: 1px solid #333333;
+    color: #ffffff !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.55rem 1.35rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+    .sanayi-btn-outline:hover {
+        background-color: #242424;
+        border-color: #525252;
+    }

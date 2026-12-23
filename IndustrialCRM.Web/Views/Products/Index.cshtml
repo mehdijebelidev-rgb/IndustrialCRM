@@ -5,6 +5,10 @@
         .Distinct().Prepend((Slug: "all", Title: T["AllItems"].Value)).ToArray();
 }
 
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/products-index.css" asp-append-version="true" />
+}
+
 <div class="products-list-page">
     <div class="container-fluid px-3 px-lg-5 py-4">
         <!-- کارت اصلی یکپارچه صفحه لیست محصولات -->
