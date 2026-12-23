@@ -34,7 +34,7 @@ body.bfz-public-body main:has(.sanayi-home-page) {
     height: calc(100% + 32px);
     object-fit: cover;
     object-position: center;
-    filter: blur(3px) brightness(0.65);
+    filter: blur(1px) brightness(1.2);
     transform: scale(1.03);
     z-index: 0;
     pointer-events: none;

@@ -9,7 +9,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - @T["Brand"]</title>
+    <title>@ViewData["Title"] - ”ÊÅ— «ò‘‰</title>
     <link rel="stylesheet" href="@Url.Content($"~/lib/bootstrap/dist/css/{bootstrap}")" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -22,10 +22,10 @@
             <div class="container-fluid px-3 px-lg-5">
                 <a class="navbar-brand d-flex align-items-center gap-3 me-0 ms-lg-3" asp-controller="Home" asp-action="Index">
                     <div class="sanayi-logo-box">
-                        <img src="~/images/logo.png" alt="@T["Brand"]" onerror="this.style.display='none'" />
+                        <img src="~/images/logo.png" alt="”ÊÅ— «ò‘‰" onerror="this.style.display='none'" />
                     </div>
                     <div class="d-flex flex-column text-end">
-                        <span class="sanayi-brand-title">@T["Brand"]</span>
+                        <span class="sanayi-brand-title">”ÊÅ— «ò‘‰</span>
                         <span class="sanayi-brand-subtitle">@T["BrandSubtitle"]</span>
                     </div>
                 </a>
@@ -40,9 +40,39 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Categories" asp-action="Index">@T["Categories"]</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="about-us">@T["About"]</a>
+
+                        <li class="nav-item dropdown sanayi-dropdown">
+                            <a class="nav-link dropdown-toggle d-inline-flex align-items-center gap-1"
+                               href="@Url.Action("Index", "Home")#about-us"
+                               id="companyIntroDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               data-bs-auto-close="outside"
+                               aria-expanded="false">
+                                @T["CompanyIntro"]
+                            </a>
+                            <ul class="dropdown-menu sanayi-dropdown-menu" aria-labelledby="companyIntroDropdown">
+                                <li>
+                                    <a class="dropdown-item sanayi-dropdown-item"
+                                       asp-controller="Home"
+                                       asp-action="Index"
+                                       asp-fragment="about-us">
+                                        <i class="bi bi-building me-2" aria-hidden="true"></i>
+                                        <span>@T["About"]</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item sanayi-dropdown-item"
+                                       asp-controller="Home"
+                                       asp-action="Index"
+                                       asp-fragment="certificates">
+                                        <i class="bi bi-award me-2" aria-hidden="true"></i>
+                                        <span>@T["CertificatesAndAppreciations"]</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
+
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="contact-us">@T["Contact"]</a>
                         </li>

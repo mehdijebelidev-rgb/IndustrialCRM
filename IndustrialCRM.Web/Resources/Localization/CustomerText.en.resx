@@ -1,221 +1,768 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="About" xml:space="preserve"><value>About us</value></data>
-  <data name="AccessDenied" xml:space="preserve"><value>You don’t have access to this page.</value></data>
-  <data name="AccountRoleAndAddresses" xml:space="preserve"><value>You’ll receive a customer account. You can add delivery addresses below if needed.</value></data>
-  <data name="AccountUpgradeHint" xml:space="preserve"><value>Register and request an account upgrade.</value></data>
-  <data name="AddAddressToList" xml:space="preserve"><value>Add address</value></data>
-  <data name="AddAnAddress" xml:space="preserve"><value>Add a new address</value></data>
-  <data name="AddressCount" xml:space="preserve"><value>Addresses: {0}</value></data>
-  <data name="AddressLabel" xml:space="preserve"><value>Address label</value></data>
-  <data name="AddressLabelExample" xml:space="preserve"><value>Office or workshop</value></data>
-  <data name="AddressList" xml:space="preserve"><value>Saved addresses</value></data>
-  <data name="AddressNumber" xml:space="preserve"><value>Address {0}</value></data>
-  <data name="AddressRequired" xml:space="preserve"><value>Enter the full street address.</value></data>
-  <data name="AddressesAndInvoices" xml:space="preserve"><value>Manage addresses and invoices</value></data>
-  <data name="AddressesAndInvoicesDetails" xml:space="preserve"><value>Save shipping addresses for future orders and request official invoices</value></data>
-  <data name="AllCategories" xml:space="preserve"><value>Browse all categories →</value></data>
-  <data name="AllItems" xml:space="preserve"><value>All</value></data>
-  <data name="AllProducts" xml:space="preserve"><value>All products →</value></data>
-  <data name="AlreadyRegistered" xml:space="preserve"><value>Already have an account?</value></data>
-  <data name="Brand" xml:space="preserve"><value>Sanayi Sanat</value></data>
-  <data name="BrandSubtitle" xml:space="preserve"><value>Mining parts, supplies and tools</value></data>
-  <data name="Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
-  <data name="BrowseCategories" xml:space="preserve"><value>Browse product categories</value></data>
-  <data name="BrowseProducts" xml:space="preserve"><value>Browse products and request quotes</value></data>
-  <data name="BusinessHours" xml:space="preserve"><value>Business hours</value></data>
-  <data name="BusinessHoursDetails" xml:space="preserve"><value>Saturday to Wednesday, 8:30 am to 5:30 pm. Thursday until 1:30 pm.</value></data>
-  <data name="CallByPhone" xml:space="preserve"><value>Call by phone</value></data>
-  <data name="CallForQuote" xml:space="preserve"><value>Call for a quote</value></data>
-  <data name="CatalogTitle" xml:space="preserve"><value>Parts and equipment catalog</value></data>
-  <data name="Categories" xml:space="preserve"><value>Categories</value></data>
-  <data name="ChooseLanguage" xml:space="preserve"><value>Choose language</value></data>
-  <data name="City" xml:space="preserve"><value>City</value></data>
-  <data name="Code" xml:space="preserve"><value>Code: {0}</value></data>
-  <data name="CompanyIdRequired" xml:space="preserve"><value>Enter the national ID or registration number for a business account.</value></data>
-  <data name="CompanyName" xml:space="preserve"><value>Business or organization name</value></data>
-  <data name="CompanyNameExample" xml:space="preserve"><value>e.g. Acme Engineering</value></data>
-  <data name="CompanyNameRequired" xml:space="preserve"><value>Enter the company name for a business account.</value></data>
-  <data name="CompanyNationalId" xml:space="preserve"><value>National ID or company registration number</value></data>
-  <data name="CompanyRegistration" xml:space="preserve"><value>Business registration details</value></data>
-  <data name="CompanyRegistrationId" xml:space="preserve"><value>National ID or registration number</value></data>
-  <data name="CompatibleMachines" xml:space="preserve"><value>Compatible machines</value></data>
-  <data name="CompleteRegistration" xml:space="preserve"><value>Create account</value></data>
-  <data name="ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
-  <data name="Contact" xml:space="preserve"><value>Contact</value></data>
-  <data name="ContactBrand" xml:space="preserve"><value>Contact Sanayi Sanat</value></data>
-  <data name="ContactFormDescription" xml:space="preserve"><value>Tell us what you need and our sales team will get back to you as soon as possible.</value></data>
-  <data name="ContactFormTitle" xml:space="preserve"><value>Send a message or request a quote</value></data>
-  <data name="ContactIntroduction" xml:space="preserve"><value>Contact our sales team for technical advice, wholesale quotes or special orders.</value></data>
-  <data name="ContactMessage" xml:space="preserve"><value>Request details or part numbers</value></data>
-  <data name="ContactMessageExample" xml:space="preserve"><value>Enter the product name, part number or machine model</value></data>
-  <data name="ContactPhone" xml:space="preserve"><value>Phone number</value></data>
-  <data name="ContactSubject" xml:space="preserve"><value>Subject</value></data>
-  <data name="ContactSubjectExample" xml:space="preserve"><value>e.g. drill bit quote, compressor parts or partnership inquiry</value></data>
-  <data name="ContactSubmit" xml:space="preserve"><value>Submit request</value></data>
-  <data name="ContactSuccess" xml:space="preserve"><value>Your message has been received. Our team will be in touch soon.</value></data>
-  <data name="ContactTelephone" xml:space="preserve"><value>Contact phone</value></data>
-  <data name="CreateAccount" xml:space="preserve"><value>Create a customer account</value></data>
-  <data name="CurrentPricing" xml:space="preserve"><value>Current prices</value></data>
-  <data name="CurrentPricingHint" xml:space="preserve"><value>Regular customers can sign in to see their prices and product availability.</value></data>
-  <data name="CustomerSignIn" xml:space="preserve"><value>Customer sign-in</value></data>
-  <data name="CustomerType" xml:space="preserve"><value>Customer type</value></data>
-  <data name="DefaultAddress" xml:space="preserve"><value>Default</value></data>
-  <data name="DeliveryAddresses" xml:space="preserve"><value>Delivery addresses</value></data>
-  <data name="Description" xml:space="preserve"><value>Description</value></data>
-  <data name="DirectOrderFuture" xml:space="preserve"><value>Direct online ordering will be added in a future release.</value></data>
-  <data name="DuplicateUsername" xml:space="preserve"><value>This username is already registered.</value></data>
-  <data name="EconomicCode" xml:space="preserve"><value>Tax identification number</value></data>
-  <data name="Error" xml:space="preserve"><value>Error</value></data>
-  <data name="FilterProducts" xml:space="preserve"><value>Filter by product subcategory</value></data>
-  <data name="FindParts" xml:space="preserve"><value>Find the part you need</value></data>
-  <data name="FindPartsHint" xml:space="preserve"><value>Search by part number, machine model or product name</value></data>
-  <data name="FirstName" xml:space="preserve"><value>First name</value></data>
-  <data name="FirstNameExample" xml:space="preserve"><value>e.g. Ali</value></data>
-  <data name="FullName" xml:space="preserve"><value>Full name</value></data>
-  <data name="FullNameExample" xml:space="preserve"><value>e.g. Ali Rezaei</value></data>
-  <data name="GalleryImageNumber" xml:space="preserve"><value>Image {0}</value></data>
-  <data name="GalleryLabel" xml:space="preserve"><value>Product images</value></data>
-  <data name="GalleryPlaceholder" xml:space="preserve"><value>[Product image]</value></data>
-  <data name="HeadOffice" xml:space="preserve"><value>Head office and warehouse</value></data>
-  <data name="HeadOfficeAddress" xml:space="preserve"><value>Sanayi Sanat Industrial Complex, Qazvin Street / Jadeh Makhsoos, Tehran</value></data>
-  <data name="HeroBadge" xml:space="preserve"><value>Specialist supplier of drilling, construction and mining parts</value></data>
-  <data name="HeroImage" xml:space="preserve"><value>Industrial equipment and parts from Sanayi Sanat</value></data>
-  <data name="HeroIntroduction" xml:space="preserve"><value>Sanayi Sanat supplies drill bits and parts for compressors, loaders and excavators, with quick quotes and special terms for regular customers and industrial projects.</value></data>
-  <data name="HeroLabel" xml:space="preserve"><value>About Sanayi Sanat</value></data>
-  <data name="HeroTitleEnd" xml:space="preserve"><value>and mining equipment</value></data>
-  <data name="HeroTitleStart" xml:space="preserve"><value>Fast, reliable supply of</value></data>
-  <data name="Home" xml:space="preserve"><value>Home</value></data>
-  <data name="IdentityAndAccount" xml:space="preserve"><value>Identity and account type</value></data>
-  <data name="Individual" xml:space="preserve"><value>Individual</value></data>
-  <data name="IndustrialParts" xml:space="preserve"><value>industrial parts</value></data>
-  <data name="InquiryButtonLabel" xml:space="preserve"><value>Request a quote for {0}</value></data>
-  <data name="InvalidCredentials" xml:space="preserve"><value>Incorrect username or password.</value></data>
-  <data name="InvalidField" xml:space="preserve"><value>Enter a valid value for {0}.</value></data>
-  <data name="InvalidUsername" xml:space="preserve"><value>Use only English letters, digits and these characters in your username: -._@+.</value></data>
-  <data name="InvalidValue" xml:space="preserve"><value>Enter a valid value.</value></data>
-  <data name="ItemCount" xml:space="preserve"><value>Items: {0:N0}</value></data>
-  <data name="ItemInquiryMessage" xml:space="preserve"><value>Hello, could you confirm the price and availability of {0} (code {1})?</value></data>
-  <data name="ItemOrderMessage" xml:space="preserve"><value>Hello, I would like to order or request a quote for {0} (code {1}).</value></data>
-  <data name="LastName" xml:space="preserve"><value>Last name</value></data>
-  <data name="LastNameExample" xml:space="preserve"><value>e.g. Rezaei</value></data>
-  <data name="Legal" xml:space="preserve"><value>Business or organization</value></data>
-  <data name="MaxLength" xml:space="preserve"><value>{0} must be {1} characters or fewer.</value></data>
-  <data name="MemberPricing" xml:space="preserve"><value>Current prices and member pricing</value></data>
-  <data name="MemberPricingDetails" xml:space="preserve"><value>Up-to-date rates for individuals and businesses</value></data>
-  <data name="MoneyUnit" xml:space="preserve"><value>tomans</value></data>
-  <data name="NationalCode" xml:space="preserve"><value>National ID</value></data>
-  <data name="NoAccount" xml:space="preserve"><value>Need an account?</value></data>
-  <data name="NoAddresses" xml:space="preserve"><value>No addresses have been added.</value></data>
-  <data name="NoCategories" xml:space="preserve"><value>No categories to display.</value></data>
-  <data name="NoProductDescription" xml:space="preserve"><value>There is no additional description for this product.</value></data>
-  <data name="NoProducts" xml:space="preserve"><value>No products to display.</value></data>
-  <data name="Optional" xml:space="preserve"><value>Optional</value></data>
-  <data name="OptionalParentheses" xml:space="preserve"><value>(optional)</value></data>
-  <data name="OrderWhatsApp" xml:space="preserve"><value>Order on WhatsApp</value></data>
-  <data name="PartnerDescription" xml:space="preserve"><value>Once your account is approved, see current prices, availability and exclusive discounts.</value></data>
-  <data name="PartnerTitle" xml:space="preserve"><value>Special terms for regular customers</value></data>
-  <data name="Password" xml:space="preserve"><value>Password</value></data>
-  <data name="PasswordDigit" xml:space="preserve"><value>The password must contain at least one digit.</value></data>
-  <data name="PasswordLength" xml:space="preserve"><value>The password must contain at least {0} characters.</value></data>
-  <data name="PasswordLower" xml:space="preserve"><value>The password must contain at least one lowercase English letter.</value></data>
-  <data name="PasswordSymbol" xml:space="preserve"><value>The password must contain at least one symbol, such as ! or #.</value></data>
-  <data name="PasswordUnique" xml:space="preserve"><value>The password must contain at least {0} distinct characters.</value></data>
-  <data name="PasswordUpper" xml:space="preserve"><value>The password must contain at least one uppercase English letter.</value></data>
-  <data name="PasswordsDoNotMatch" xml:space="preserve"><value>The passwords do not match.</value></data>
-  <data name="PopularCategories" xml:space="preserve"><value>Popular categories</value></data>
-  <data name="PopularCategoriesDescription" xml:space="preserve"><value>Find our most requested parts by category</value></data>
-  <data name="PopularDrillBit" xml:space="preserve"><value>button drill bit</value></data>
-  <data name="PopularDrillRod" xml:space="preserve"><value>drill rod</value></data>
-  <data name="PopularHardHat" xml:space="preserve"><value>hard hat</value></data>
-  <data name="PopularSearches" xml:space="preserve"><value>Popular searches:</value></data>
-  <data name="PostalCode" xml:space="preserve"><value>Postal code</value></data>
-  <data name="PostalCodeLabel" xml:space="preserve"><value>Postal code: {0}</value></data>
-  <data name="PriceInquiry" xml:space="preserve"><value>Price: call for a quote</value></data>
-  <data name="PriceUpdated" xml:space="preserve"><value>Price last updated: {0:g}</value></data>
-  <data name="PriceValue" xml:space="preserve"><value>Price: {0:N0}</value></data>
-  <data name="Privacy" xml:space="preserve"><value>Privacy</value></data>
-  <data name="PrivacyPending" xml:space="preserve"><value>The privacy policy has yet to be published.</value></data>
-  <data name="ProductCategories" xml:space="preserve"><value>Product categories</value></data>
-  <data name="ProductCodeLabel" xml:space="preserve"><value>Product code:</value></data>
-  <data name="ProductDescriptionLabel" xml:space="preserve"><value>Product description</value></data>
-  <data name="Products" xml:space="preserve"><value>Products</value></data>
-  <data name="Province" xml:space="preserve"><value>Province</value></data>
-  <data name="QualityDescription" xml:space="preserve"><value>We source genuine drilling, mining and construction parts directly from established brands.</value></data>
-  <data name="QualityTitle" xml:space="preserve"><value>Genuine parts and reliable quality</value></data>
-  <data name="QuickFollowUp" xml:space="preserve"><value>Quick quotes and follow-up</value></data>
-  <data name="QuickFollowUpDetails" xml:space="preserve"><value>Contact sales directly and order quickly on WhatsApp</value></data>
-  <data name="QuickQuote" xml:space="preserve"><value>Quick quote</value></data>
-  <data name="QuickQuoteHint" xml:space="preserve"><value>Use the WhatsApp button on a product to include its name and code in your message.</value></data>
-  <data name="Recipient" xml:space="preserve"><value>Recipient</value></data>
-  <data name="Register" xml:space="preserve"><value>Register</value></data>
-  <data name="RegisterIntroduction" xml:space="preserve"><value>Register with Sanayi Sanat as an individual or a business</value></data>
-  <data name="RegisterLink" xml:space="preserve"><value>Register</value></data>
-  <data name="RegisterTitle" xml:space="preserve"><value>Customer registration</value></data>
-  <data name="RegistrationFailed" xml:space="preserve"><value>We couldn’t create the account. Try again.</value></data>
-  <data name="RegistrationSuccessful" xml:space="preserve"><value>Your account is ready. Sign in with your username and password.</value></data>
-  <data name="RegularCustomerQuestion" xml:space="preserve"><value>Are you a regular customer?</value></data>
-  <data name="RemoveAddress" xml:space="preserve"><value>Remove address</value></data>
-  <data name="RequestFailed" xml:space="preserve"><value>An error occurred while processing your request.</value></data>
-  <data name="RequestId" xml:space="preserve"><value>Request ID</value></data>
-  <data name="RequiredField" xml:space="preserve"><value>{0} is required.</value></data>
-  <data name="SalesPhone" xml:space="preserve"><value>Sales phone</value></data>
-  <data name="SalesPhoneNumber" xml:space="preserve"><value>021 2233 4455</value></data>
-  <data name="SalesSupport" xml:space="preserve"><value>Sales and support</value></data>
-  <data name="Search" xml:space="preserve"><value>Search</value></data>
-  <data name="SearchExample" xml:space="preserve"><value>e.g. 45 mm drill bit, code 7310 or L120 loader</value></data>
-  <data name="SearchPart" xml:space="preserve"><value>Search for a part</value></data>
-  <data name="SearchResults" xml:space="preserve"><value>Search results</value></data>
-  <data name="SignIn" xml:space="preserve"><value>Sign in</value></data>
-  <data name="SignInBenefits" xml:space="preserve"><value>Sign in to access current prices, trade terms, order history and saved addresses.</value></data>
-  <data name="SignInDetails" xml:space="preserve"><value>Sign-in details</value></data>
-  <data name="SignInForPrice" xml:space="preserve"><value>Sign in to see the current price</value></data>
-  <data name="SignInHeadingStart" xml:space="preserve"><value>Your supplier for</value></data>
-  <data name="SignInInstead" xml:space="preserve"><value>Sign in</value></data>
-  <data name="SignInIntroduction" xml:space="preserve"><value>Sign in to see current prices, check availability or request a quote.</value></data>
-  <data name="SignInLink" xml:space="preserve"><value>Sign in to your account</value></data>
-  <data name="SignInOrRequestQuote" xml:space="preserve"><value>Sign in to see current prices or request a quote.</value></data>
-  <data name="SignInSubmit" xml:space="preserve"><value>Sign in</value></data>
-  <data name="SignInTitle" xml:space="preserve"><value>Sign in to your account</value></data>
-  <data name="SignOut" xml:space="preserve"><value>Sign out</value></data>
-  <data name="Specifications" xml:space="preserve"><value>Specifications</value></data>
-  <data name="SpecificationsLabel" xml:space="preserve"><value>Product specifications</value></data>
-  <data name="SpeedDescription" xml:space="preserve"><value>Get a quick response on WhatsApp and fast nationwide delivery.</value></data>
-  <data name="SpeedTitle" xml:space="preserve"><value>Fast quotes and dispatch</value></data>
-  <data name="StockAndPriceNotice" xml:space="preserve"><value>Sign in or contact us for pricing and availability</value></data>
-  <data name="StockAvailableForInquiry" xml:space="preserve"><value>Contact us to check availability</value></data>
-  <data name="StreetAddress" xml:space="preserve"><value>Full street address</value></data>
-  <data name="StreetAddressExample" xml:space="preserve"><value>Street, building number and unit</value></data>
-  <data name="TechnicalCodeLabel" xml:space="preserve"><value>Part number:</value></data>
-  <data name="Tehran" xml:space="preserve"><value>Tehran</value></data>
-  <data name="ToggleNavigation" xml:space="preserve"><value>Toggle navigation</value></data>
-  <data name="Unit" xml:space="preserve"><value>Unit</value></data>
-  <data name="UnitBranch" xml:space="preserve"><value>length</value></data>
-  <data name="UnitKg" xml:space="preserve"><value>kilogram</value></data>
-  <data name="UnitPiece" xml:space="preserve"><value>piece</value></data>
-  <data name="UnitTonne" xml:space="preserve"><value>tonne</value></data>
-  <data name="Username" xml:space="preserve"><value>Username</value></data>
-  <data name="UsernameEnglish" xml:space="preserve"><value>Username (Latin characters)</value></data>
-  <data name="WhatsAppChat" xml:space="preserve"><value>Chat on WhatsApp</value></data>
-  <data name="WhatsAppNumber" xml:space="preserve"><value>0912 345 6789</value></data>
-  <data name="WhatsAppQuote" xml:space="preserve"><value>Quick quote on WhatsApp</value></data>
-  <data name="WhyBrand" xml:space="preserve"><value>Why Sanayi Sanat?</value></data>
-  <data name="WhyDescription" xml:space="preserve"><value>A partner for mining and construction projects and industrial workshops</value></data>
-  <data name="YourAccountPrice" xml:space="preserve"><value>Account price</value></data>
-  <data name="YourPrice" xml:space="preserve"><value>Your price</value></data>
-  <data name="CloseMenu" xml:space="preserve"><value>Close menu</value></data>
-  <data name="CustomerPanel" xml:space="preserve"><value>Customer portal</value></data>
-  <data name="DarkTheme" xml:space="preserve"><value>Dark theme</value></data>
-  <data name="DisplayTheme" xml:space="preserve"><value>Display theme</value></data>
-  <data name="FeaturedCompressors" xml:space="preserve"><value>Compressor parts</value></data>
-  <data name="FeaturedDrillBits" xml:space="preserve"><value>Drill bits</value></data>
-  <data name="FeaturedDrillRods" xml:space="preserve"><value>Drill rods and pipes</value></data>
-  <data name="FeaturedLoaders" xml:space="preserve"><value>Loader and excavator parts</value></data>
-  <data name="LightTheme" xml:space="preserve"><value>Light theme</value></data>
-  <data name="MainMenu" xml:space="preserve"><value>Main menu</value></data>
-  <data name="OpenMenu" xml:space="preserve"><value>Open menu</value></data>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>About us</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>You don’t have access to this page.</value>
+  </data>
+  <data name="AccountRoleAndAddresses" xml:space="preserve">
+    <value>You’ll receive a customer account. You can add delivery addresses below if needed.</value>
+  </data>
+  <data name="AccountUpgradeHint" xml:space="preserve">
+    <value>Register and request an account upgrade.</value>
+  </data>
+  <data name="AddAddressToList" xml:space="preserve">
+    <value>Add address</value>
+  </data>
+  <data name="AddAnAddress" xml:space="preserve">
+    <value>Add a new address</value>
+  </data>
+  <data name="AddressCount" xml:space="preserve">
+    <value>Addresses: {0}</value>
+  </data>
+  <data name="AddressLabel" xml:space="preserve">
+    <value>Address label</value>
+  </data>
+  <data name="AddressLabelExample" xml:space="preserve">
+    <value>Office or workshop</value>
+  </data>
+  <data name="AddressList" xml:space="preserve">
+    <value>Saved addresses</value>
+  </data>
+  <data name="AddressNumber" xml:space="preserve">
+    <value>Address {0}</value>
+  </data>
+  <data name="AddressRequired" xml:space="preserve">
+    <value>Enter the full street address.</value>
+  </data>
+  <data name="AddressesAndInvoices" xml:space="preserve">
+    <value>Manage addresses and invoices</value>
+  </data>
+  <data name="AddressesAndInvoicesDetails" xml:space="preserve">
+    <value>Save shipping addresses for future orders and request official invoices</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Browse all categories →</value>
+  </data>
+  <data name="AllItems" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="AllProducts" xml:space="preserve">
+    <value>All products →</value>
+  </data>
+  <data name="AlreadyRegistered" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="Brand" xml:space="preserve">
+    <value>Super Action</value>
+  </data>
+  <data name="BrandSubtitle" xml:space="preserve">
+    <value>Mining parts, supplies and tools</value>
+  </data>
+  <data name="Breadcrumb" xml:space="preserve">
+    <value>Breadcrumb</value>
+  </data>
+  <data name="BrowseCategories" xml:space="preserve">
+    <value>Browse product categories</value>
+  </data>
+  <data name="BrowseProducts" xml:space="preserve">
+    <value>Browse products and request quotes</value>
+  </data>
+  <data name="BusinessHours" xml:space="preserve">
+    <value>Business hours</value>
+  </data>
+  <data name="BusinessHoursDetails" xml:space="preserve">
+    <value>Saturday to Wednesday, 8:30 am to 5:30 pm. Thursday until 1:30 pm.</value>
+  </data>
+  <data name="CallByPhone" xml:space="preserve">
+    <value>Call by phone</value>
+  </data>
+  <data name="CallForQuote" xml:space="preserve">
+    <value>Call for a quote</value>
+  </data>
+  <data name="CatalogTitle" xml:space="preserve">
+    <value>Parts and equipment catalog</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="ChooseLanguage" xml:space="preserve">
+    <value>Choose language</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code: {0}</value>
+  </data>
+  <data name="CompanyIdRequired" xml:space="preserve">
+    <value>Enter the national ID or registration number for a business account.</value>
+  </data>
+  <data name="CompanyName" xml:space="preserve">
+    <value>Business or organization name</value>
+  </data>
+  <data name="CompanyNameExample" xml:space="preserve">
+    <value>e.g. Acme Engineering</value>
+  </data>
+  <data name="CompanyNameRequired" xml:space="preserve">
+    <value>Enter the company name for a business account.</value>
+  </data>
+  <data name="CompanyNationalId" xml:space="preserve">
+    <value>National ID or company registration number</value>
+  </data>
+  <data name="CompanyRegistration" xml:space="preserve">
+    <value>Business registration details</value>
+  </data>
+  <data name="CompanyRegistrationId" xml:space="preserve">
+    <value>National ID or registration number</value>
+  </data>
+  <data name="CompatibleMachines" xml:space="preserve">
+    <value>Compatible machines</value>
+  </data>
+  <data name="CompleteRegistration" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="ContactBrand" xml:space="preserve">
+    <value>Contact Sanayi Sanat</value>
+  </data>
+  <data name="ContactFormDescription" xml:space="preserve">
+    <value>Tell us what you need and our sales team will get back to you as soon as possible.</value>
+  </data>
+  <data name="ContactFormTitle" xml:space="preserve">
+    <value>Send a message or request a quote</value>
+  </data>
+  <data name="ContactIntroduction" xml:space="preserve">
+    <value>Contact our sales team for technical advice, wholesale quotes or special orders.</value>
+  </data>
+  <data name="ContactMessage" xml:space="preserve">
+    <value>Request details or part numbers</value>
+  </data>
+  <data name="ContactMessageExample" xml:space="preserve">
+    <value>Enter the product name, part number or machine model</value>
+  </data>
+  <data name="ContactPhone" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="ContactSubject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="ContactSubjectExample" xml:space="preserve">
+    <value>e.g. drill bit quote, compressor parts or partnership inquiry</value>
+  </data>
+  <data name="ContactSubmit" xml:space="preserve">
+    <value>Submit request</value>
+  </data>
+  <data name="ContactSuccess" xml:space="preserve">
+    <value>Your message has been received. Our team will be in touch soon.</value>
+  </data>
+  <data name="ContactTelephone" xml:space="preserve">
+    <value>Contact phone</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Create a customer account</value>
+  </data>
+  <data name="CurrentPricing" xml:space="preserve">
+    <value>Current prices</value>
+  </data>
+  <data name="CurrentPricingHint" xml:space="preserve">
+    <value>Regular customers can sign in to see their prices and product availability.</value>
+  </data>
+  <data name="CustomerSignIn" xml:space="preserve">
+    <value>Customer sign-in</value>
+  </data>
+  <data name="CustomerType" xml:space="preserve">
+    <value>Customer type</value>
+  </data>
+  <data name="DefaultAddress" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="DeliveryAddresses" xml:space="preserve">
+    <value>Delivery addresses</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="DirectOrderFuture" xml:space="preserve">
+    <value>Direct online ordering will be added in a future release.</value>
+  </data>
+  <data name="DuplicateUsername" xml:space="preserve">
+    <value>This username is already registered.</value>
+  </data>
+  <data name="EconomicCode" xml:space="preserve">
+    <value>Tax identification number</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="FilterProducts" xml:space="preserve">
+    <value>Filter by product subcategory</value>
+  </data>
+  <data name="FindParts" xml:space="preserve">
+    <value>Find the part you need</value>
+  </data>
+  <data name="FindPartsHint" xml:space="preserve">
+    <value>Search by part number, machine model or product name</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="FirstNameExample" xml:space="preserve">
+    <value>e.g. Ali</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="FullNameExample" xml:space="preserve">
+    <value>e.g. Ali Rezaei</value>
+  </data>
+  <data name="GalleryImageNumber" xml:space="preserve">
+    <value>Image {0}</value>
+  </data>
+  <data name="GalleryLabel" xml:space="preserve">
+    <value>Product images</value>
+  </data>
+  <data name="GalleryPlaceholder" xml:space="preserve">
+    <value>[Product image]</value>
+  </data>
+  <data name="HeadOffice" xml:space="preserve">
+    <value>Head office and warehouse</value>
+  </data>
+  <data name="HeadOfficeAddress" xml:space="preserve">
+    <value>Sanayi Sanat Industrial Complex, Qazvin Street / Jadeh Makhsoos, Tehran</value>
+  </data>
+  <data name="HeroBadge" xml:space="preserve">
+    <value>Specialist supplier of drilling, construction and mining parts</value>
+  </data>
+  <data name="HeroImage" xml:space="preserve">
+    <value>Industrial equipment and parts from Sanayi Sanat</value>
+  </data>
+  <data name="HeroIntroduction" xml:space="preserve">
+    <value>Sanayi Sanat supplies drill bits and parts for compressors, loaders and excavators, with quick quotes and special terms for regular customers and industrial projects.</value>
+  </data>
+  <data name="HeroLabel" xml:space="preserve">
+    <value>About Sanayi Sanat</value>
+  </data>
+  <data name="HeroTitleEnd" xml:space="preserve">
+    <value>and mining equipment</value>
+  </data>
+  <data name="HeroTitleStart" xml:space="preserve">
+    <value>Fast, reliable supply of</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="IdentityAndAccount" xml:space="preserve">
+    <value>Identity and account type</value>
+  </data>
+  <data name="Individual" xml:space="preserve">
+    <value>Individual</value>
+  </data>
+  <data name="IndustrialParts" xml:space="preserve">
+    <value>industrial parts</value>
+  </data>
+  <data name="InquiryButtonLabel" xml:space="preserve">
+    <value>Request a quote for {0}</value>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Incorrect username or password.</value>
+  </data>
+  <data name="InvalidField" xml:space="preserve">
+    <value>Enter a valid value for {0}.</value>
+  </data>
+  <data name="InvalidUsername" xml:space="preserve">
+    <value>Use only English letters, digits and these characters in your username: -._@+.</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>Enter a valid value.</value>
+  </data>
+  <data name="ItemCount" xml:space="preserve">
+    <value>Items: {0:N0}</value>
+  </data>
+  <data name="ItemInquiryMessage" xml:space="preserve">
+    <value>Hello, could you confirm the price and availability of {0} (code {1})?</value>
+  </data>
+  <data name="ItemOrderMessage" xml:space="preserve">
+    <value>Hello, I would like to order or request a quote for {0} (code {1}).</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="LastNameExample" xml:space="preserve">
+    <value>e.g. Rezaei</value>
+  </data>
+  <data name="Legal" xml:space="preserve">
+    <value>Business or organization</value>
+  </data>
+  <data name="MaxLength" xml:space="preserve">
+    <value>{0} must be {1} characters or fewer.</value>
+  </data>
+  <data name="MemberPricing" xml:space="preserve">
+    <value>Current prices and member pricing</value>
+  </data>
+  <data name="MemberPricingDetails" xml:space="preserve">
+    <value>Up-to-date rates for individuals and businesses</value>
+  </data>
+  <data name="MoneyUnit" xml:space="preserve">
+    <value>tomans</value>
+  </data>
+  <data name="NationalCode" xml:space="preserve">
+    <value>National ID</value>
+  </data>
+  <data name="NoAccount" xml:space="preserve">
+    <value>Need an account?</value>
+  </data>
+  <data name="NoAddresses" xml:space="preserve">
+    <value>No addresses have been added.</value>
+  </data>
+  <data name="NoCategories" xml:space="preserve">
+    <value>No categories to display.</value>
+  </data>
+  <data name="NoProductDescription" xml:space="preserve">
+    <value>There is no additional description for this product.</value>
+  </data>
+  <data name="NoProducts" xml:space="preserve">
+    <value>No products to display.</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="OptionalParentheses" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
+  <data name="OrderWhatsApp" xml:space="preserve">
+    <value>Order on WhatsApp</value>
+  </data>
+  <data name="PartnerDescription" xml:space="preserve">
+    <value>Once your account is approved, see current prices, availability and exclusive discounts.</value>
+  </data>
+  <data name="PartnerTitle" xml:space="preserve">
+    <value>Special terms for regular customers</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PasswordDigit" xml:space="preserve">
+    <value>The password must contain at least one digit.</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>The password must contain at least {0} characters.</value>
+  </data>
+  <data name="PasswordLower" xml:space="preserve">
+    <value>The password must contain at least one lowercase English letter.</value>
+  </data>
+  <data name="PasswordSymbol" xml:space="preserve">
+    <value>The password must contain at least one symbol, such as ! or #.</value>
+  </data>
+  <data name="PasswordUnique" xml:space="preserve">
+    <value>The password must contain at least {0} distinct characters.</value>
+  </data>
+  <data name="PasswordUpper" xml:space="preserve">
+    <value>The password must contain at least one uppercase English letter.</value>
+  </data>
+  <data name="PasswordsDoNotMatch" xml:space="preserve">
+    <value>The passwords do not match.</value>
+  </data>
+  <data name="PopularCategories" xml:space="preserve">
+    <value>Popular categories</value>
+  </data>
+  <data name="PopularCategoriesDescription" xml:space="preserve">
+    <value>Find our most requested parts by category</value>
+  </data>
+  <data name="PopularDrillBit" xml:space="preserve">
+    <value>button drill bit</value>
+  </data>
+  <data name="PopularDrillRod" xml:space="preserve">
+    <value>drill rod</value>
+  </data>
+  <data name="PopularHardHat" xml:space="preserve">
+    <value>hard hat</value>
+  </data>
+  <data name="PopularSearches" xml:space="preserve">
+    <value>Popular searches:</value>
+  </data>
+  <data name="PostalCode" xml:space="preserve">
+    <value>Postal code</value>
+  </data>
+  <data name="PostalCodeLabel" xml:space="preserve">
+    <value>Postal code: {0}</value>
+  </data>
+  <data name="PriceInquiry" xml:space="preserve">
+    <value>Price: call for a quote</value>
+  </data>
+  <data name="PriceUpdated" xml:space="preserve">
+    <value>Price last updated: {0:g}</value>
+  </data>
+  <data name="PriceValue" xml:space="preserve">
+    <value>Price: {0:N0}</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="PrivacyPending" xml:space="preserve">
+    <value>The privacy policy has yet to be published.</value>
+  </data>
+  <data name="ProductCategories" xml:space="preserve">
+    <value>Product categories</value>
+  </data>
+  <data name="ProductCodeLabel" xml:space="preserve">
+    <value>Product code:</value>
+  </data>
+  <data name="ProductDescriptionLabel" xml:space="preserve">
+    <value>Product description</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="Province" xml:space="preserve">
+    <value>Province</value>
+  </data>
+  <data name="QualityDescription" xml:space="preserve">
+    <value>We source genuine drilling, mining and construction parts directly from established brands.</value>
+  </data>
+  <data name="QualityTitle" xml:space="preserve">
+    <value>Genuine parts and reliable quality</value>
+  </data>
+  <data name="QuickFollowUp" xml:space="preserve">
+    <value>Quick quotes and follow-up</value>
+  </data>
+  <data name="QuickFollowUpDetails" xml:space="preserve">
+    <value>Contact sales directly and order quickly on WhatsApp</value>
+  </data>
+  <data name="QuickQuote" xml:space="preserve">
+    <value>Quick quote</value>
+  </data>
+  <data name="QuickQuoteHint" xml:space="preserve">
+    <value>Use the WhatsApp button on a product to include its name and code in your message.</value>
+  </data>
+  <data name="Recipient" xml:space="preserve">
+    <value>Recipient</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="RegisterIntroduction" xml:space="preserve">
+    <value>Register with Sanayi Sanat as an individual or a business</value>
+  </data>
+  <data name="RegisterLink" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="RegisterTitle" xml:space="preserve">
+    <value>Customer registration</value>
+  </data>
+  <data name="RegistrationFailed" xml:space="preserve">
+    <value>We couldn’t create the account. Try again.</value>
+  </data>
+  <data name="RegistrationSuccessful" xml:space="preserve">
+    <value>Your account is ready. Sign in with your username and password.</value>
+  </data>
+  <data name="RegularCustomerQuestion" xml:space="preserve">
+    <value>Are you a regular customer?</value>
+  </data>
+  <data name="RemoveAddress" xml:space="preserve">
+    <value>Remove address</value>
+  </data>
+  <data name="RequestFailed" xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="RequestId" xml:space="preserve">
+    <value>Request ID</value>
+  </data>
+  <data name="RequiredField" xml:space="preserve">
+    <value>{0} is required.</value>
+  </data>
+  <data name="SalesPhone" xml:space="preserve">
+    <value>Sales phone</value>
+  </data>
+  <data name="SalesPhoneNumber" xml:space="preserve">
+    <value>021 2233 4455</value>
+  </data>
+  <data name="SalesSupport" xml:space="preserve">
+    <value>Sales and support</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SearchExample" xml:space="preserve">
+    <value>e.g. 45 mm drill bit, code 7310 or L120 loader</value>
+  </data>
+  <data name="SearchPart" xml:space="preserve">
+    <value>Search for a part</value>
+  </data>
+  <data name="SearchResults" xml:space="preserve">
+    <value>Search results</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInBenefits" xml:space="preserve">
+    <value>Sign in to access current prices, trade terms, order history and saved addresses.</value>
+  </data>
+  <data name="SignInDetails" xml:space="preserve">
+    <value>Sign-in details</value>
+  </data>
+  <data name="SignInForPrice" xml:space="preserve">
+    <value>Sign in to see the current price</value>
+  </data>
+  <data name="SignInHeadingStart" xml:space="preserve">
+    <value>Your supplier for</value>
+  </data>
+  <data name="SignInInstead" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInIntroduction" xml:space="preserve">
+    <value>Sign in to see current prices, check availability or request a quote.</value>
+  </data>
+  <data name="SignInLink" xml:space="preserve">
+    <value>Sign in to your account</value>
+  </data>
+  <data name="SignInOrRequestQuote" xml:space="preserve">
+    <value>Sign in to see current prices or request a quote.</value>
+  </data>
+  <data name="SignInSubmit" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Sign in to your account</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Specifications" xml:space="preserve">
+    <value>Specifications</value>
+  </data>
+  <data name="SpecificationsLabel" xml:space="preserve">
+    <value>Product specifications</value>
+  </data>
+  <data name="SpeedDescription" xml:space="preserve">
+    <value>Get a quick response on WhatsApp and fast nationwide delivery.</value>
+  </data>
+  <data name="SpeedTitle" xml:space="preserve">
+    <value>Fast quotes and dispatch</value>
+  </data>
+  <data name="StockAndPriceNotice" xml:space="preserve">
+    <value>Sign in or contact us for pricing and availability</value>
+  </data>
+  <data name="StockAvailableForInquiry" xml:space="preserve">
+    <value>Contact us to check availability</value>
+  </data>
+  <data name="StreetAddress" xml:space="preserve">
+    <value>Full street address</value>
+  </data>
+  <data name="StreetAddressExample" xml:space="preserve">
+    <value>Street, building number and unit</value>
+  </data>
+  <data name="TechnicalCodeLabel" xml:space="preserve">
+    <value>Part number:</value>
+  </data>
+  <data name="Tehran" xml:space="preserve">
+    <value>Tehran</value>
+  </data>
+  <data name="ToggleNavigation" xml:space="preserve">
+    <value>Toggle navigation</value>
+  </data>
+  <data name="Unit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="UnitBranch" xml:space="preserve">
+    <value>length</value>
+  </data>
+  <data name="UnitKg" xml:space="preserve">
+    <value>kilogram</value>
+  </data>
+  <data name="UnitPiece" xml:space="preserve">
+    <value>piece</value>
+  </data>
+  <data name="UnitTonne" xml:space="preserve">
+    <value>tonne</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="UsernameEnglish" xml:space="preserve">
+    <value>Username (Latin characters)</value>
+  </data>
+  <data name="WhatsAppChat" xml:space="preserve">
+    <value>Chat on WhatsApp</value>
+  </data>
+  <data name="WhatsAppNumber" xml:space="preserve">
+    <value>0912 345 6789</value>
+  </data>
+  <data name="WhatsAppQuote" xml:space="preserve">
+    <value>Quick quote on WhatsApp</value>
+  </data>
+  <data name="WhyBrand" xml:space="preserve">
+    <value>Why SuperAction?</value>
+  </data>
+  <data name="WhyDescription" xml:space="preserve">
+    <value>A partner for mining and construction projects and industrial workshops</value>
+  </data>
+  <data name="YourAccountPrice" xml:space="preserve">
+    <value>Account price</value>
+  </data>
+  <data name="YourPrice" xml:space="preserve">
+    <value>Your price</value>
+  </data>
+  <data name="CloseMenu" xml:space="preserve">
+    <value>Close menu</value>
+  </data>
+  <data name="CustomerPanel" xml:space="preserve">
+    <value>Customer portal</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Dark theme</value>
+  </data>
+  <data name="DisplayTheme" xml:space="preserve">
+    <value>Display theme</value>
+  </data>
+  <data name="FeaturedCompressors" xml:space="preserve">
+    <value>Compressor parts</value>
+  </data>
+  <data name="FeaturedDrillBits" xml:space="preserve">
+    <value>Drill bits</value>
+  </data>
+  <data name="FeaturedDrillRods" xml:space="preserve">
+    <value>Drill rods and pipes</value>
+  </data>
+  <data name="FeaturedLoaders" xml:space="preserve">
+    <value>Loader and excavator parts</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Light theme</value>
+  </data>
+  <data name="MainMenu" xml:space="preserve">
+    <value>Main menu</value>
+  </data>
+  <data name="OpenMenu" xml:space="preserve">
+    <value>Open menu</value>
+  </data>
+  <data name="CompanyIntro" xml:space="preserve">
+    <value>CompanyIntro</value>
+  </data>
+  <data name="CertificatesAndAppreciations" xml:space="preserve">
+    <value>CertificatesAndAppreciations</value>
+  </data>
 </root>
