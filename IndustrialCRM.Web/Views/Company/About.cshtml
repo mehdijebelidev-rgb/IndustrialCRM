@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = T["CompanyAboutTitle"];
+    var services = new[]
+    {
+        (Icon: "bi-gear-wide-connected", Title: "CompanyPartsTitle", Description: "CompanyPartsDescription"),
+        (Icon: "bi-chat-square-text", Title: "CompanyAdviceTitle", Description: "CompanyAdviceDescription"),
+        (Icon: "bi-box-seam", Title: "CompanyFollowUpTitle", Description: "CompanyFollowUpDescription")
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/company-about.css" asp-append-version="true" />
+}
+
+<div class="company-about-page container-xl px-0">
+    <nav aria-label="@T["Breadcrumb"]" class="mb-4">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a class="link-dark" asp-controller="Home" asp-action="Index">@T["Home"]</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@T["CompanyAboutTitle"]</li>
+        </ol>
+    </nav>
+
+    <section class="company-about-hero" aria-labelledby="company-about-heading">
+        <div class="company-about-intro">
+            <h1 id="company-about-heading">@T["CompanyAboutHeading"]</h1>
+            <p>@T["CompanyAboutLead", T["Brand"].Value]</p>
+            <a class="btn sanayi-btn-gold" asp-controller="Categories" asp-action="Index">@T["BrowseCategories"]</a>
+        </div>
+        <img class="company-about-image" src="~/images/hero-banner.jpg" alt="@T["CompanyIndustryImageAlt"]" width="2172" height="724" />
+    </section>
+
+    <section class="company-about-story" aria-labelledby="company-story-heading">
+        <div>
+            <h2 id="company-story-heading">@T["CompanyStoryTitle"]</h2>
+            <p>@T["CompanyStoryDescription"]</p>
+            <p class="mb-0">@T["CompanyMissionDescription"]</p>
+        </div>
+        <aside class="company-about-commitment" aria-labelledby="company-commitment-heading">
+            <h2 id="company-commitment-heading">@T["CompanyCommitmentTitle"]</h2>
+            <ul>
+                <li>@T["CompanyCommitmentSelection"]</li>
+                <li>@T["CompanyCommitmentClarity"]</li>
+                <li>@T["CompanyCommitmentSupport"]</li>
+            </ul>
+            <a class="link-dark fw-semibold" asp-controller="Company" asp-action="Certificates">@T["CertificatesAndAppreciations"]</a>
+        </aside>
+    </section>
+
+    <section aria-labelledby="company-services-heading">
+        <h2 id="company-services-heading" class="mb-4">@T["CompanyServicesTitle"]</h2>
+        <div class="row g-4">
+            @foreach (var service in services)
+            {
+                <div class="col-12 col-md-4">
+                    <article class="company-about-service">
+                        <i class="bi @service.Icon" aria-hidden="true"></i>
+                        <h3>@T[service.Title]</h3>
+                        <p>@T[service.Description]</p>
+                    </article>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="company-about-contact" aria-labelledby="company-contact-heading">
+        <div>
+            <h2 id="company-contact-heading">@T["CompanyContactTitle"]</h2>
+            <p>@T["CompanyContactDescription"]</p>
+        </div>
+        <a class="btn sanayi-btn-gold" asp-controller="Home" asp-action="Index" asp-fragment="contact-us">@T["Contact"]</a>
+    </section>
+</div>

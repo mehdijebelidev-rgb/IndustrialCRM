@@ -760,9 +760,105 @@
     <value>Open menu</value>
   </data>
   <data name="CompanyIntro" xml:space="preserve">
-    <value>CompanyIntro</value>
+    <value>Company</value>
   </data>
   <data name="CertificatesAndAppreciations" xml:space="preserve">
-    <value>CertificatesAndAppreciations</value>
+    <value>Certificates and awards</value>
+  </data>
+  <data name="CompanyAboutTitle" xml:space="preserve">
+    <value>About the company</value>
+  </data>
+  <data name="CompanyAboutHeading" xml:space="preserve">
+    <value>Industrial parts, chosen with your operation in mind</value>
+  </data>
+  <data name="CompanyAboutLead" xml:space="preserve">
+    <value>{0} supplies parts and tools for mining and industrial operations.</value>
+  </data>
+  <data name="CompanyIndustryImageAlt" xml:space="preserve">
+    <value>An industrial workshop and production equipment</value>
+  </data>
+  <data name="CompanyStoryTitle" xml:space="preserve">
+    <value>From understanding the need to choosing the part</value>
+  </data>
+  <data name="CompanyStoryDescription" xml:space="preserve">
+    <value>Choosing a suitable part starts with understanding the equipment and its working conditions. Alongside drilling equipment, machinery parts and industrial tools, we review the technical requirements of each order to help customers make an informed choice.</value>
+  </data>
+  <data name="CompanyMissionDescription" xml:space="preserve">
+    <value>Our aim is to make enquiries, product selection and supply straightforward. Direct communication with customers and careful follow-up are central to that process.</value>
+  </data>
+  <data name="CompanyCommitmentTitle" xml:space="preserve">
+    <value>Our approach to working together</value>
+  </data>
+  <data name="CompanyCommitmentSelection" xml:space="preserve">
+    <value>Consider the compatibility of each part with its equipment and application</value>
+  </data>
+  <data name="CompanyCommitmentClarity" xml:space="preserve">
+    <value>Provide clear information about specifications and supply conditions</value>
+  </data>
+  <data name="CompanyCommitmentSupport" xml:space="preserve">
+    <value>Respond to enquiries and follow up on customer requests</value>
+  </data>
+  <data name="CompanyServicesTitle" xml:space="preserve">
+    <value>What we do</value>
+  </data>
+  <data name="CompanyPartsTitle" xml:space="preserve">
+    <value>Parts and tools supply</value>
+  </data>
+  <data name="CompanyPartsDescription" xml:space="preserve">
+    <value>Drilling parts, machinery supplies, fittings and tools for workshops and mines.</value>
+  </data>
+  <data name="CompanyAdviceTitle" xml:space="preserve">
+    <value>Product selection support</value>
+  </data>
+  <data name="CompanyAdviceDescription" xml:space="preserve">
+    <value>Reviewing part numbers, specifications and applications to match the requirements of your project.</value>
+  </data>
+  <data name="CompanyFollowUpTitle" xml:space="preserve">
+    <value>Order follow-up</value>
+  </data>
+  <data name="CompanyFollowUpDescription" xml:space="preserve">
+    <value>Coordination from the initial enquiry through specification checks and supply updates.</value>
+  </data>
+  <data name="CompanyContactTitle" xml:space="preserve">
+    <value>Talk to us about the parts you need</value>
+  </data>
+  <data name="CompanyContactDescription" xml:space="preserve">
+    <value>Send the part number or equipment specifications so we can review your enquiry.</value>
+  </data>
+  <data name="CompanyCertificatesLead" xml:space="preserve">
+    <value>Explore the company’s certificates, letters of appreciation and awards.</value>
+  </data>
+  <data name="CompanySampleDocumentsNote" xml:space="preserve">
+    <value>The certificates, letters of appreciation and awards on this page are examples.</value>
+  </data>
+  <data name="CompanyDocumentsList" xml:space="preserve">
+    <value>Sample certificates and awards</value>
+  </data>
+  <data name="CompanySampleDocument" xml:space="preserve">
+    <value>Sample document</value>
+  </data>
+  <data name="CompanyQualityCertificateTitle" xml:space="preserve">
+    <value>Sample quality certificate</value>
+  </data>
+  <data name="CompanyQualityCertificateDescription" xml:space="preserve">
+    <value>An example of a certificate covering the quality of the company’s products and services and its attention to customer needs.</value>
+  </data>
+  <data name="CompanyAppreciationTitle" xml:space="preserve">
+    <value>Sample letter of appreciation</value>
+  </data>
+  <data name="CompanyAppreciationDescription" xml:space="preserve">
+    <value>An example of appreciation for supplying the parts and tools needed by an industrial business.</value>
+  </data>
+  <data name="CompanyHonorTitle" xml:space="preserve">
+    <value>Sample award</value>
+  </data>
+  <data name="CompanyHonorDescription" xml:space="preserve">
+    <value>An example of an award recognising participation in a specialist industry and mining event.</value>
+  </data>
+  <data name="CompanyDocumentsContactTitle" xml:space="preserve">
+    <value>Have a question about company documents?</value>
+  </data>
+  <data name="CompanyDocumentsContactDescription" xml:space="preserve">
+    <value>Contact us for more information about company documents and previous collaborations.</value>
   </data>
 </root>

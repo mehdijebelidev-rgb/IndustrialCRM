@@ -1,0 +1,143 @@
+.company-about-page {
+    padding-block: 0.75rem 1.5rem;
+    color: #202328;
+}
+
+.company-about-page h1,
+.company-about-page h2,
+.company-about-page h3 {
+    font-weight: 800;
+    line-height: 1.55;
+}
+
+.company-about-page h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+}
+
+.company-about-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    overflow: hidden;
+    border-radius: 16px;
+    border-bottom: 4px solid var(--sanayi-gold);
+    background: var(--sanayi-bg);
+    color: #fff;
+}
+
+.company-about-intro {
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.company-about-intro h1 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+}
+
+.company-about-intro p {
+    margin-bottom: 1.75rem;
+    color: #d1d5db;
+    line-height: 2;
+}
+
+.company-about-image {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+    object-position: 70% center;
+}
+
+.company-about-story {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+
+.company-about-story p {
+    color: var(--crm-muted);
+    line-height: 2.1;
+}
+
+.company-about-commitment {
+    padding: 1.75rem;
+    border: 1px solid var(--crm-border);
+    border-inline-start: 4px solid var(--sanayi-gold);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.company-about-commitment ul {
+    padding-inline-start: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.company-about-commitment li {
+    margin-bottom: 0.65rem;
+}
+
+.company-about-service {
+    height: 100%;
+    padding: 1.75rem;
+    border: 1px solid var(--crm-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.company-about-service > i {
+    display: block;
+    margin-bottom: 1rem;
+    color: #905700;
+    font-size: 2rem;
+}
+
+.company-about-service h3 {
+    font-size: 1.1rem;
+}
+
+.company-about-service p {
+    margin-bottom: 0;
+    color: var(--crm-muted);
+}
+
+.company-about-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    border-radius: 12px;
+    background: #e8edf2;
+}
+
+.company-about-contact h2 {
+    margin-bottom: 0.5rem;
+}
+
+.company-about-contact p {
+    margin: 0;
+    color: var(--crm-muted);
+}
+
+.company-about-contact .btn {
+    flex-shrink: 0;
+}
+
+@media (max-width: 767.98px) {
+    .company-about-hero,
+    .company-about-story {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .company-about-image {
+        height: 230px;
+        min-height: 0;
+    }
+
+    .company-about-contact {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

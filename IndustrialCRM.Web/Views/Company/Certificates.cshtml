@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = T["CertificatesAndAppreciations"];
+    var documents = new[]
+    {
+        (Icon: "bi-patch-check", Title: "CompanyQualityCertificateTitle", Description: "CompanyQualityCertificateDescription"),
+        (Icon: "bi-award", Title: "CompanyAppreciationTitle", Description: "CompanyAppreciationDescription"),
+        (Icon: "bi-trophy", Title: "CompanyHonorTitle", Description: "CompanyHonorDescription")
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/company-certificates.css" asp-append-version="true" />
+}
+
+<div class="company-certificates-page container-xl px-0">
+    <nav aria-label="@T["Breadcrumb"]" class="mb-4">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a class="link-dark" asp-controller="Home" asp-action="Index">@T["Home"]</a></li>
+            <li class="breadcrumb-item"><a class="link-dark" asp-controller="Company" asp-action="About">@T["CompanyAboutTitle"]</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@T["CertificatesAndAppreciations"]</li>
+        </ol>
+    </nav>
+
+    <header class="company-certificates-header">
+        <h1>@T["CertificatesAndAppreciations"]</h1>
+        <p>@T["CompanyCertificatesLead"]</p>
+    </header>
+
+    <p class="company-certificates-note">@T["CompanySampleDocumentsNote"]</p>
+
+    <section class="row g-4" aria-label="@T["CompanyDocumentsList"]">
+        @foreach (var document in documents)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <figure class="company-certificate">
+                    <div class="company-certificate-preview" aria-hidden="true">
+                        <div class="company-certificate-paper">
+                            <span class="company-certificate-brand">@T["Brand"]</span>
+                            <i class="bi @document.Icon"></i>
+                            <span class="company-certificate-sample">@T["CompanySampleDocument"]</span>
+                        </div>
+                    </div>
+                    <figcaption>
+                        <h2>@T[document.Title]</h2>
+                        <p>@T[document.Description]</p>
+                    </figcaption>
+                </figure>
+            </div>
+        }
+    </section>
+
+    <section class="company-certificates-contact" aria-labelledby="company-documents-contact-heading">
+        <div>
+            <h2 id="company-documents-contact-heading">@T["CompanyDocumentsContactTitle"]</h2>
+            <p>@T["CompanyDocumentsContactDescription"]</p>
+        </div>
+        <a class="btn sanayi-btn-gold" asp-controller="Home" asp-action="Index" asp-fragment="contact-us">@T["Contact"]</a>
+    </section>
+</div>

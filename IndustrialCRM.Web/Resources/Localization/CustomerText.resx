@@ -763,6 +763,102 @@
     <value>معرفی شرکت</value>
   </data>
   <data name="CertificatesAndAppreciations" xml:space="preserve">
-    <value>گواهینامه ها و تقدیر نامه ها </value>
+    <value>گواهینامه‌ها و افتخارات</value>
+  </data>
+  <data name="CompanyAboutTitle" xml:space="preserve">
+    <value>درباره شرکت</value>
+  </data>
+  <data name="CompanyAboutHeading" xml:space="preserve">
+    <value>تأمین قطعات، همراه با شناخت نیاز صنعت</value>
+  </data>
+  <data name="CompanyAboutLead" xml:space="preserve">
+    <value>{0} در زمینه تأمین قطعات و ابزار موردنیاز معادن و مجموعه‌های صنعتی فعالیت می‌کند.</value>
+  </data>
+  <data name="CompanyIndustryImageAlt" xml:space="preserve">
+    <value>نمایی از سالن صنعتی و تجهیزات تولید</value>
+  </data>
+  <data name="CompanyStoryTitle" xml:space="preserve">
+    <value>از شناخت نیاز تا انتخاب قطعه</value>
+  </data>
+  <data name="CompanyStoryDescription" xml:space="preserve">
+    <value>انتخاب قطعه مناسب با شناخت دستگاه و شرایط کار آن آغاز می‌شود. در کنار عرضه تجهیزات حفاری، قطعات ماشین‌آلات و ابزار صنعتی، مشخصات فنی هر سفارش را بررسی می‌کنیم تا انتخاب برای مشتری روشن‌تر باشد.</value>
+  </data>
+  <data name="CompanyMissionDescription" xml:space="preserve">
+    <value>هدف ما ایجاد مسیری روشن برای استعلام، انتخاب و تأمین کالا است. ارتباط مستقیم با مشتری و پیگیری درخواست‌ها، بخش اصلی این مسیر را شکل می‌دهد.</value>
+  </data>
+  <data name="CompanyCommitmentTitle" xml:space="preserve">
+    <value>تعهد ما در همکاری</value>
+  </data>
+  <data name="CompanyCommitmentSelection" xml:space="preserve">
+    <value>توجه به سازگاری قطعه با دستگاه و کاربرد آن</value>
+  </data>
+  <data name="CompanyCommitmentClarity" xml:space="preserve">
+    <value>ارائه اطلاعات روشن درباره مشخصات و شرایط تأمین</value>
+  </data>
+  <data name="CompanyCommitmentSupport" xml:space="preserve">
+    <value>پاسخ‌گویی و پیگیری درخواست مشتری</value>
+  </data>
+  <data name="CompanyServicesTitle" xml:space="preserve">
+    <value>حوزه‌های فعالیت ما</value>
+  </data>
+  <data name="CompanyPartsTitle" xml:space="preserve">
+    <value>تأمین قطعات و ابزار</value>
+  </data>
+  <data name="CompanyPartsDescription" xml:space="preserve">
+    <value>قطعات حفاری، لوازم ماشین‌آلات، اتصالات و ابزار موردنیاز کارگاه‌ها و معادن.</value>
+  </data>
+  <data name="CompanyAdviceTitle" xml:space="preserve">
+    <value>راهنمایی در انتخاب</value>
+  </data>
+  <data name="CompanyAdviceDescription" xml:space="preserve">
+    <value>بررسی کد فنی، مشخصات و کاربرد کالا برای انتخاب متناسب با نیاز پروژه.</value>
+  </data>
+  <data name="CompanyFollowUpTitle" xml:space="preserve">
+    <value>پیگیری سفارش</value>
+  </data>
+  <data name="CompanyFollowUpDescription" xml:space="preserve">
+    <value>هماهنگی از مرحله استعلام تا تأیید مشخصات و اطلاع‌رسانی وضعیت تأمین کالا.</value>
+  </data>
+  <data name="CompanyContactTitle" xml:space="preserve">
+    <value>برای انتخاب قطعه با ما در ارتباط باشید</value>
+  </data>
+  <data name="CompanyContactDescription" xml:space="preserve">
+    <value>کد فنی یا مشخصات دستگاه را بفرستید تا درخواست شما بررسی شود.</value>
+  </data>
+  <data name="CompanyCertificatesLead" xml:space="preserve">
+    <value>گواهینامه‌ها، تقدیرنامه‌ها و افتخارات شرکت را در این بخش می‌توانید مشاهده کنید.</value>
+  </data>
+  <data name="CompanySampleDocumentsNote" xml:space="preserve">
+    <value>گواهینامه‌ها، تقدیرنامه‌ها و افتخارات این صفحه نمونه هستند.</value>
+  </data>
+  <data name="CompanyDocumentsList" xml:space="preserve">
+    <value>نمونه گواهینامه‌ها و افتخارات</value>
+  </data>
+  <data name="CompanySampleDocument" xml:space="preserve">
+    <value>سند نمونه</value>
+  </data>
+  <data name="CompanyQualityCertificateTitle" xml:space="preserve">
+    <value>نمونه گواهینامه کیفیت</value>
+  </data>
+  <data name="CompanyQualityCertificateDescription" xml:space="preserve">
+    <value>نمونه گواهینامه در زمینه کیفیت محصولات و خدمات شرکت و توجه به نیاز مشتری.</value>
+  </data>
+  <data name="CompanyAppreciationTitle" xml:space="preserve">
+    <value>نمونه تقدیرنامه همکاری</value>
+  </data>
+  <data name="CompanyAppreciationDescription" xml:space="preserve">
+    <value>نمونه تقدیر از همکاری در تأمین قطعات و ابزار موردنیاز یک مجموعه صنعتی.</value>
+  </data>
+  <data name="CompanyHonorTitle" xml:space="preserve">
+    <value>نمونه لوح افتخار</value>
+  </data>
+  <data name="CompanyHonorDescription" xml:space="preserve">
+    <value>نمونه لوح تقدیر از حضور و مشارکت شرکت در یک رویداد تخصصی صنعت و معدن.</value>
+  </data>
+  <data name="CompanyDocumentsContactTitle" xml:space="preserve">
+    <value>درباره مدارک شرکت پرسشی دارید؟</value>
+  </data>
+  <data name="CompanyDocumentsContactDescription" xml:space="preserve">
+    <value>برای دریافت اطلاعات بیشتر درباره مدارک و سوابق همکاری، با ما تماس بگیرید.</value>
   </data>
 </root>

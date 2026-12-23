@@ -1,0 +1,134 @@
+.company-certificates-page {
+    padding-block: 0.75rem 1.5rem;
+    color: #202328;
+}
+
+.company-certificates-header {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: 16px;
+    border-bottom: 4px solid var(--sanayi-gold);
+    background: var(--sanayi-bg);
+    color: #fff;
+}
+
+.company-certificates-header h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.company-certificates-header p {
+    max-width: 54rem;
+    margin: 0;
+    color: #d1d5db;
+    line-height: 2;
+}
+
+.company-certificates-note {
+    margin-block: 1.75rem;
+    color: var(--crm-muted);
+    font-size: 0.95rem;
+}
+
+.company-certificate {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--crm-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.company-certificate-preview {
+    display: grid;
+    place-items: center;
+    padding: 1.75rem;
+    border-bottom: 1px solid var(--crm-border);
+    background: #e8edf2;
+}
+
+.company-certificate-paper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 250px;
+    aspect-ratio: 0.77;
+    padding: 1.25rem;
+    border: 6px double #c2a15d;
+    outline: 1px solid #dfe3e8;
+    outline-offset: 6px;
+    background: #fff;
+    text-align: center;
+}
+
+.company-certificate-brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.company-certificate-paper > i {
+    color: #905700;
+    font-size: 4rem;
+    line-height: 1;
+}
+
+.company-certificate-sample {
+    padding-block: 0.5rem;
+    border-block: 1px solid #dfe3e8;
+    color: var(--crm-muted);
+    font-size: 0.9rem;
+}
+
+.company-certificate figcaption {
+    padding: 1.5rem;
+}
+
+.company-certificate h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.company-certificate p {
+    margin: 0;
+    color: var(--crm-muted);
+    line-height: 1.9;
+}
+
+.company-certificates-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    border-radius: 12px;
+    background: #e8edf2;
+}
+
+.company-certificates-contact h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.company-certificates-contact p {
+    margin: 0;
+    color: var(--crm-muted);
+}
+
+.company-certificates-contact .btn {
+    flex-shrink: 0;
+}
+
+@media (max-width: 575.98px) {
+    .company-certificates-contact {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
