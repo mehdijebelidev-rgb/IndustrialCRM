@@ -861,4 +861,13 @@
   <data name="CompanyDocumentsContactDescription" xml:space="preserve">
     <value>برای دریافت اطلاعات بیشتر درباره مدارک و سوابق همکاری، با ما تماس بگیرید.</value>
   </data>
+  <data name="CompanyContactPageTitle" xml:space="preserve">
+    <value>تماس با ما</value>
+  </data>
+  <data name="CompanyContactVisitTitle" xml:space="preserve">
+    <value>نشانی و ساعات کاری</value>
+  </data>
+  <data name="CompanyContactPrepareNote" xml:space="preserve">
+    <value>برای استعلام دقیق‌تر، نام کالا، کد فنی یا مدل دستگاه را آماده کنید.</value>
+  </data>
 </root>

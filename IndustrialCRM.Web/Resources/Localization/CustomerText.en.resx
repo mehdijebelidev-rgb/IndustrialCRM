@@ -861,4 +861,13 @@
   <data name="CompanyDocumentsContactDescription" xml:space="preserve">
     <value>Contact us for more information about company documents and previous collaborations.</value>
   </data>
+  <data name="CompanyContactPageTitle" xml:space="preserve">
+    <value>Contact us</value>
+  </data>
+  <data name="CompanyContactVisitTitle" xml:space="preserve">
+    <value>Location and business hours</value>
+  </data>
+  <data name="CompanyContactPrepareNote" xml:space="preserve">
+    <value>For a more precise quote, have the product name, part number or equipment model ready.</value>
+  </data>
 </root>

@@ -11,4 +11,7 @@ public sealed class CompanyController : Controller
 
     [HttpGet]
     public IActionResult Certificates() => View();
+
+    [HttpGet]
+    public IActionResult Contact() => View();
 }

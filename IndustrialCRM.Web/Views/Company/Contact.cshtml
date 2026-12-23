@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = T["CompanyContactPageTitle"];
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/company-contact.css" asp-append-version="true" />
+}
+
+<div class="company-contact-page container-xl px-0">
+    <nav aria-label="@T["Breadcrumb"]" class="mb-4">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a class="link-dark" asp-controller="Home" asp-action="Index">@T["Home"]</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@T["CompanyContactPageTitle"]</li>
+        </ol>
+    </nav>
+
+    <header class="company-contact-header">
+        <h1>@T["CompanyContactPageTitle"]</h1>
+        <p>@T["ContactIntroduction"]</p>
+    </header>
+
+    <div class="company-contact-grid">
+        <section class="company-contact-card" aria-labelledby="company-contact-sales-heading">
+            <h2 id="company-contact-sales-heading">@T["SalesSupport"]</h2>
+            <dl class="company-contact-details">
+                <div>
+                    <dt><i class="bi bi-telephone" aria-hidden="true"></i> @T["SalesPhone"]</dt>
+                    <dd><a class="company-contact-number" href="tel:+982122334455" aria-label="@T["CallByPhone"]"><bdi dir="ltr">@T["SalesPhoneNumber"]</bdi></a></dd>
+                </div>
+                <div>
+                    <dt><i class="bi bi-whatsapp" aria-hidden="true"></i> @T["WhatsAppQuote"]</dt>
+                    <dd><bdi dir="ltr">@T["WhatsAppNumber"]</bdi></dd>
+                </div>
+            </dl>
+            <p class="company-contact-help">@T["CompanyContactPrepareNote"]</p>
+            <a class="btn sanayi-btn-gold" href="https://wa.me/989123456789" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i> @T["WhatsAppChat"]
+            </a>
+        </section>
+
+        <section class="company-contact-card" aria-labelledby="company-contact-office-heading">
+            <h2 id="company-contact-office-heading">@T["CompanyContactVisitTitle"]</h2>
+            <dl class="company-contact-details">
+                <div>
+                    <dt><i class="bi bi-geo-alt" aria-hidden="true"></i> @T["HeadOffice"]</dt>
+                    <dd><address>@T["HeadOfficeAddress"]</address></dd>
+                </div>
+                <div>
+                    <dt><i class="bi bi-clock" aria-hidden="true"></i> @T["BusinessHours"]</dt>
+                    <dd>@T["BusinessHoursDetails"]</dd>
+                </div>
+            </dl>
+        </section>
+    </div>
+</div>
