@@ -1,13 +1,13 @@
 .company-contact-page {
     padding-block: 0.75rem 1.5rem;
-    color: #202328;
+    color: var(--sanayi-navy);
 }
 
 .company-contact-header {
     padding: clamp(1.5rem, 4vw, 3rem);
-    border-bottom: 4px solid var(--sanayi-gold);
+    border-bottom: 4px solid var(--sanayi-edge);
     border-radius: 16px;
-    background: var(--sanayi-bg);
+    background: var(--sanayi-navy);
     color: #fff;
 }
 
@@ -21,7 +21,7 @@
 .company-contact-header p {
     max-width: 52rem;
     margin: 0;
-    color: #d1d5db;
+    color: #c2d4e4;
     line-height: 2;
 }
 
@@ -60,7 +60,7 @@
 
 .company-contact-details dt i {
     margin-inline-end: 0.35rem;
-    color: #905700;
+    color: var(--sanayi-blue);
 }
 
 .company-contact-details dd,
@@ -79,7 +79,7 @@
 }
 
 .company-contact-number:hover {
-    color: #905700;
+    color: var(--sanayi-blue);
 }
 
 .company-contact-help {

@@ -25,7 +25,7 @@
 
     .crm-dashboard-link:hover {
         border-color: var(--crm-accent);
-        background: #f7fffe;
+        background: var(--sanayi-surface);
         color: var(--crm-text);
     }
 

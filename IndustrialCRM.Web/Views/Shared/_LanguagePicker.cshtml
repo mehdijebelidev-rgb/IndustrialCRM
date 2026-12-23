@@ -10,7 +10,7 @@
             aria-expanded="false" aria-label="@T["ChooseLanguage"] (@currentName)">
         <span class="bfz-lang-flag d-flex align-items-center justify-content-center rounded-1" aria-hidden="true">@languageCode</span>
     </button>
-    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+    <ul class="dropdown-menu dropdown-menu-end">
         @foreach (var (optionCulture, name) in CustomerCulture.Supported)
         {
             var selected = string.Equals(culture.Name, optionCulture, StringComparison.OrdinalIgnoreCase);

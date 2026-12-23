@@ -1,7 +1,7 @@
 .industrial-title, .industrial-tools, .industrial-search, .industrial-user { display: flex; align-items: center; }
 
 .industrial-title { gap: 13px; margin-bottom: 24px; }
-.industrial-title::before { content: ""; height: 29px; width: 5px; background: var(--industrial-gold); border-radius: 3px; }
+.industrial-title::before { content: ""; height: 29px; width: 5px; background: var(--industrial-accent); border-radius: 3px; }
 .industrial-title h1 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.5; }
 .industrial-title span { font-size: 13px; font-weight: 500; border-radius: 15px; padding: 3px 11px; background: var(--industrial-head); color: var(--industrial-muted); }
 .industrial-directory {
@@ -49,7 +49,7 @@
     color: var(--industrial-muted);
 }
 .industrial-user-icon svg { width: 20px; height: 20px; }
-.industrial-user-icon.is-admin { background: var(--industrial-warm); color: var(--industrial-bronze); }
+.industrial-user-icon.is-admin { background: var(--industrial-accent-bg); color: var(--industrial-accent); }
 .industrial-status {
     display: inline-flex;
     align-items: center;

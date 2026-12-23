@@ -74,13 +74,20 @@
 }
 
 :root {
-    --crm-accent: #087a70;
+    --sanayi-blue: #2b5b79;
+    --sanayi-navy: #10344d;
+    --sanayi-sky: #a4defb;
+    --sanayi-sky-hover: #d7f0ff;
+    --sanayi-edge: #6faccf;
+    --sanayi-line: #d6e5ef;
+    --sanayi-surface: #eff6fa;
+    --sanayi-highlight: #e8f2f8;
+    --sanayi-focus: 0 0 0 3px #8acbea61;
+    --crm-accent: var(--sanayi-blue);
     --crm-canvas: #f2f6fa;
-    --crm-border: #d7e0e9;
-    --crm-text: #142037;
+    --crm-border: var(--sanayi-line);
+    --crm-text: var(--sanayi-navy);
     --crm-muted: #526178;
-    --sanayi-bg: #111111;
-    --sanayi-gold: #facc15;
     --font-vazirmatn: 'Vazirmatn', Tahoma, sans-serif;
 }
 
@@ -95,19 +102,28 @@ body {
 }
 
 .sanayi-lang-btn {
-    background-color: #181818;
-    border: 1px solid #2f2f2f;
+    --bs-btn-active-bg: var(--sanayi-highlight);
+    --bs-btn-active-border-color: var(--sanayi-blue);
+    background-color: #fff;
+    border: 1px solid #abc3d2;
     border-radius: 8px;
-    color: #ffffff !important;
+    color: var(--sanayi-blue) !important;
     padding: 0.52rem 0.7rem;
     transition: border-color 0.2s ease;
 }
 
-    .sanayi-lang-btn:hover,
-    .sanayi-lang-btn:focus {
-        border-color: #525252;
-        box-shadow: none;
+    .sanayi-lang-btn:is(:hover, :focus-visible),
+    .sanayi-lang-btn[aria-expanded="true"] {
+        background-color: var(--sanayi-highlight);
+        border-color: var(--sanayi-blue);
     }
+
+.sanayi-lang-btn + .dropdown-menu {
+    --bs-dropdown-link-color: var(--sanayi-navy);
+    --bs-dropdown-link-active-bg: var(--sanayi-blue);
+    --bs-dropdown-link-hover-bg: var(--sanayi-highlight);
+    --bs-dropdown-border-color: var(--sanayi-line);
+}
 
 .bfz-lang-flag {
     width: 26px;
@@ -123,10 +139,12 @@ body {
     flex-shrink: 0;
 }
 
-.sanayi-btn-gold {
-    background-color: var(--sanayi-gold);
-    border: 1px solid var(--sanayi-gold);
-    color: #111111 !important;
+.sanayi-btn-primary {
+    --bs-btn-active-bg: var(--sanayi-navy);
+    --bs-btn-active-border-color: var(--sanayi-navy);
+    background-color: var(--sanayi-blue);
+    border: 1px solid var(--sanayi-blue);
+    color: #fff !important;
     font-size: 0.9rem;
     font-weight: 700;
     padding: 0.55rem 1.35rem;
@@ -134,11 +152,18 @@ body {
     transition: all 0.2s ease;
 }
 
-    .sanayi-btn-gold:hover {
-        background-color: #eab308;
-        border-color: #eab308;
-        color: #000000 !important;
+    .sanayi-btn-primary:is(:hover, :focus-visible) {
+        background-color: var(--sanayi-navy);
+        border-color: var(--sanayi-navy);
+        color: #fff !important;
     }
+
+.sanayi-btn-primary:focus-visible,
+.sanayi-lang-btn:focus-visible,
+.sanayi-btn-outline:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
 
 .crm-icon {
     flex: none;
@@ -187,8 +212,12 @@ body {
     gap: .5rem 1.5rem;
 }
 
-.text-sanayi-gold {
-    color: #facc15;
+.text-sanayi-brand {
+    color: var(--sanayi-blue);
+}
+
+.text-sanayi-light {
+    color: var(--sanayi-sky);
 }
 
 .sanayi-input {
@@ -200,8 +229,8 @@ body {
 }
 
     .sanayi-input:focus {
-        border-color: #111111;
-        box-shadow: 0 0 0 0.2rem rgba(250, 204, 21, 0.35);
+        border-color: var(--sanayi-blue);
+        box-shadow: var(--sanayi-focus);
     }
 
 .sanayi-auth-page,

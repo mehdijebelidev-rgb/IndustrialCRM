@@ -8,16 +8,16 @@
 
 .product-master-card {
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-top: 4px solid #facc15;
+    border: 1px solid var(--sanayi-line);
+    border-top: 4px solid var(--sanayi-blue);
     border-radius: 16px;
     box-shadow: 0 12px 32px rgba(17, 17, 17, 0.05);
     overflow: hidden;
 }
 
 .product-master-topbar {
-    background-color: #fafafa;
-    border-bottom: 1px solid #eceef2;
+    background-color: var(--sanayi-surface);
+    border-bottom: 1px solid var(--sanayi-line);
     padding: 0.85rem 1.75rem;
 }
 
@@ -27,7 +27,7 @@
 
 .product-master-divider {
     border: 0;
-    border-top: 1px solid #eceef2;
+    border-top: 1px solid var(--sanayi-line);
     opacity: 1;
     margin: 0;
 }
@@ -56,12 +56,12 @@
     }
 
         .product-breadcrumb-list a:hover {
-            color: #111111;
+            color: var(--sanayi-navy);
             text-decoration: underline;
         }
 
     .product-breadcrumb-list .active {
-        color: #111111;
+        color: var(--sanayi-navy);
         font-weight: 700;
     }
 
@@ -71,8 +71,8 @@
 
 .product-brand-tag {
     display: inline-block;
-    background-color: #111111;
-    color: #facc15;
+    background-color: var(--sanayi-navy);
+    color: var(--sanayi-sky);
     font-size: 0.78rem;
     font-weight: 700;
     padding: 0.22rem 0.65rem;
@@ -81,7 +81,7 @@
 }
 
 .product-details-title {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: clamp(1.45rem, 2.6vw, 2.05rem);
     font-weight: 900;
     line-height: 1.35;
@@ -110,8 +110,8 @@
 /* باکس قیمت و سفارش داخل کارت اصلی */
 .product-purchase-card {
     background-color: #fcfcfd;
-    border: 1px solid #e5e7eb;
-    border-right: 4px solid #facc15;
+    border: 1px solid var(--sanayi-line);
+    border-right: 4px solid var(--sanayi-blue);
     border-radius: 12px;
     padding: 1.3rem 1.45rem;
 }
@@ -123,8 +123,8 @@
 }
 
 .product-partner-badge {
-    background-color: #111111;
-    color: #facc15;
+    background-color: var(--sanayi-navy);
+    color: var(--sanayi-sky);
     font-size: 0.76rem;
     font-weight: 700;
     padding: 0.24rem 0.65rem;
@@ -139,7 +139,7 @@
 }
 
 .product-price-amount {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: clamp(1.5rem, 2.4vw, 1.95rem);
     font-weight: 900;
 }
@@ -152,7 +152,7 @@
 }
 
 .product-price-inquiry {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: 1.3rem;
     font-weight: 800;
 }
@@ -185,7 +185,7 @@
     }
 
     .product-stock-dot.is-inquiry {
-        background-color: #eab308;
+        background-color: var(--sanayi-navy);
     }
 
 .product-updated-date {
@@ -200,9 +200,9 @@
 }
 
 .product-btn-whatsapp {
-    background-color: #facc15;
-    color: #111111 !important;
-    border: 1px solid #eab308;
+    background-color: var(--sanayi-blue);
+    color: #fff !important;
+    border: 1px solid var(--sanayi-navy);
     border-radius: 10px;
     padding: 0.75rem 1.15rem;
     font-size: 0.95rem;
@@ -216,13 +216,13 @@
 }
 
     .product-btn-whatsapp:hover {
-        background-color: #eab308;
+        background-color: var(--sanayi-navy);
         transform: translateY(-1px);
     }
 
 .product-btn-call {
     background-color: #ffffff;
-    color: #111111 !important;
+    color: var(--sanayi-navy) !important;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
     padding: 0.75rem 1.15rem;
@@ -237,9 +237,9 @@
 }
 
     .product-btn-call:hover {
-        background-color: #111111;
-        border-color: #111111;
-        color: #facc15 !important;
+        background-color: var(--sanayi-navy);
+        border-color: var(--sanayi-navy);
+        color: var(--sanayi-sky) !important;
     }
 
 .product-purchase-note {
@@ -260,7 +260,7 @@
 }
 
 .product-device-chip {
-    background-color: #111111;
+    background-color: var(--sanayi-navy);
     color: #ffffff;
     font-size: 0.8rem;
     font-weight: 600;
@@ -271,7 +271,7 @@
 /* گالری تصاویر داخل کارت اصلی */
 .product-gallery-main {
     background-color: #f3f4f6;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--sanayi-line);
     border-radius: 12px;
     min-height: 340px;
     display: flex;
@@ -309,7 +309,7 @@
 .product-thumb-btn {
     height: 70px;
     background-color: #f3f4f6;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--sanayi-line);
     border-radius: 10px;
     padding: 0;
     overflow: hidden;
@@ -318,8 +318,8 @@
 }
 
     .product-thumb-btn.active {
-        border: 2px solid #111111;
-        box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+        border: 2px solid var(--sanayi-navy);
+        box-shadow: var(--sanayi-focus);
     }
 
 .product-thumb-img {
@@ -330,19 +330,19 @@
 
 /* کارت‌های داخلی مشخصات و توضیحات */
 .product-detail-card {
-    background-color: #fafafa;
-    border: 1px solid #eceef2;
+    background-color: var(--sanayi-surface);
+    border: 1px solid var(--sanayi-line);
     border-radius: 12px;
     padding: 1.25rem 1.4rem;
 }
 
 .product-detail-card-title {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: 1.05rem;
     font-weight: 800;
     margin: 0 0 0.9rem;
     padding-bottom: 0.55rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--sanayi-line);
 }
 
 .product-specs-table {
@@ -354,15 +354,15 @@
         color: #6b7280;
         font-size: 0.88rem;
         font-weight: 600;
-        border-color: #e5e7eb;
+        border-color: var(--sanayi-line);
         padding: 0.65rem 0.5rem;
     }
 
     .product-specs-table td {
-        color: #111111;
+        color: var(--sanayi-navy);
         font-size: 0.9rem;
         font-weight: 700;
-        border-color: #e5e7eb;
+        border-color: var(--sanayi-line);
         padding: 0.65rem 0.5rem;
         text-align: left;
     }
@@ -420,8 +420,8 @@
 }
 
 :where(html[dir="ltr"]) .product-purchase-card {
-    border-left: 4px solid #facc15;
-    border-right: 1px solid #e5e7eb;
+    border-left: 4px solid var(--sanayi-blue);
+    border-right: 1px solid var(--sanayi-line);
 }
 
 :where(html[dir="ltr"]) .product-price-unit,

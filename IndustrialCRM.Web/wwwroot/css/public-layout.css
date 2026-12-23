@@ -1,219 +1,4 @@
 /* =========================================
-   فونت محلی Vazirmatn (.ttf از مسیر /fonts/vazirmatn)
-   ========================================= */
-@font-face {
-    font-family: 'Vazirmatn';
-    src: url('/fonts/vazirmatn/Vazirmatn-Thin.ttf') format('truetype');
-    font-weight: 100;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Vazirmatn';
-    src: url('/fonts/vazirmatn/Vazirmatn-ExtraLight.ttf') format('truetype');
-    font-weight: 200;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Vazirmatn';
-    src: url('/fonts/vazirmatn/Vazirmatn-Light.ttf') format('truetype');
-    font-weight: 300;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Vazirmatn';
-    src: url('/fonts/vazirmatn/Vazirmatn-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Vazirmatn';
-    src: url('/fonts/vazirmatn/Vazirmatn-Medium.ttf') format('truetype');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Vazirmatn';
-    src: url('/fonts/vazirmatn/Vazirmatn-SemiBold.ttf') format('truetype');
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Vazirmatn';
-    src: url('/fonts/vazirmatn/Vazirmatn-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Vazirmatn';
-    src: url('/fonts/vazirmatn/Vazirmatn-ExtraBold.ttf') format('truetype');
-    font-weight: 800;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Vazirmatn';
-    src: url('/fonts/vazirmatn/Vazirmatn-Black.ttf') format('truetype');
-    font-weight: 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-:root {
-    --crm-accent: #087a70;
-    --crm-canvas: #f2f6fa;
-    --crm-border: #d7e0e9;
-    --crm-text: #142037;
-    --crm-muted: #526178;
-    --sanayi-bg: #111111;
-    --sanayi-gold: #facc15;
-    --font-vazirmatn: 'Vazirmatn', Tahoma, sans-serif;
-}
-
-body {
-    min-height: 100vh;
-    min-height: 100dvh;
-    margin: 0;
-    background: var(--crm-canvas);
-    color: var(--crm-text);
-    font-family: var(--font-vazirmatn);
-    line-height: 1.65;
-}
-
-.sanayi-lang-btn {
-    background-color: #181818;
-    border: 1px solid #2f2f2f;
-    border-radius: 8px;
-    color: #ffffff !important;
-    padding: 0.52rem 0.7rem;
-    transition: border-color 0.2s ease;
-}
-
-    .sanayi-lang-btn:hover,
-    .sanayi-lang-btn:focus {
-        border-color: #525252;
-        box-shadow: none;
-    }
-
-.bfz-lang-flag {
-    width: 26px;
-    height: 18px;
-    object-fit: cover;
-    display: block;
-}
-
-.bfz-lang-flag-sm {
-    width: 22px;
-    height: 15px;
-    object-fit: cover;
-    flex-shrink: 0;
-}
-
-.sanayi-btn-gold {
-    background-color: var(--sanayi-gold);
-    border: 1px solid var(--sanayi-gold);
-    color: #111111 !important;
-    font-size: 0.9rem;
-    font-weight: 700;
-    padding: 0.55rem 1.35rem;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-}
-
-    .sanayi-btn-gold:hover {
-        background-color: #eab308;
-        border-color: #eab308;
-        color: #000000 !important;
-    }
-
-.crm-icon {
-    flex: none;
-    width: 1.45rem;
-    height: 1.45rem;
-}
-
-.crm-page-title {
-    margin: 0 0 .75rem;
-    font-size: clamp(1.65rem, 3vw, 2.5rem);
-    font-weight: 750;
-    line-height: 1.45;
-}
-
-.crm-page-description {
-    margin: 0;
-    color: var(--crm-muted);
-    font-size: 1.125rem;
-}
-
-.crm-panel {
-    border: 1px solid var(--crm-border);
-    border-radius: .85rem;
-    background: #fff;
-    max-width: 40rem;
-    margin-top: 1.5rem;
-    padding: clamp(1rem, 3vw, 1.75rem);
-}
-
-.crm-empty-state {
-    display: flex;
-    align-items: center;
-    gap: .7rem;
-    color: var(--crm-muted);
-}
-
-    .crm-empty-state p,
-    .crm-account-details,
-    .crm-account-details dd {
-        margin: 0;
-    }
-
-.crm-account-details {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: .5rem 1.5rem;
-}
-
-.text-sanayi-gold {
-    color: #facc15;
-}
-
-.sanayi-input {
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    padding: 0.68rem 0.95rem;
-    font-size: 0.92rem;
-    background-color: #ffffff;
-}
-
-    .sanayi-input:focus {
-        border-color: #111111;
-        box-shadow: 0 0 0 0.2rem rgba(250, 204, 21, 0.35);
-    }
-
-.sanayi-auth-page,
-.sanayi-auth-page *:not(.bi) {
-    font-family: var(--font-vazirmatn) !important;
-}
-
-:where(html[dir="ltr"]) .localized-direction-icon {
-    transform: scaleX(-1);
-}
-
-/* =========================================
    استایل‌های هدر سوپر اکشن
    ========================================= */
 .sanayi-header,
@@ -222,8 +7,8 @@ body {
 }
 
 .sanayi-header {
-    background-color: var(--sanayi-bg);
-    border-bottom: 3px solid var(--sanayi-gold);
+    background-color: #fff;
+    border-bottom: 3px solid var(--sanayi-line);
     padding: 0.2rem 0 !important;
 }
 
@@ -239,8 +24,8 @@ body {
 
 /* دکمه همبرگری سمت راست در موبایل */
 .sanayi-toggler {
-    border: 1px solid #2f2f2f;
-    background-color: #181818;
+    border: 1px solid #abc3d2;
+    background-color: #fff;
     border-radius: 8px;
     padding: 0.35rem 0.6rem;
     line-height: 1;
@@ -250,7 +35,7 @@ body {
 }
 
     .sanayi-toggler:focus {
-        box-shadow: 0 0 0 0.2rem rgba(250, 204, 21, 0.25);
+        box-shadow: var(--sanayi-focus);
     }
 
 @media (max-width: 991.98px) {
@@ -272,7 +57,7 @@ body {
     .sanayi-actions-group {
         margin-top: 1rem;
         padding-top: 1rem;
-        border-top: 1px solid #262626;
+        border-top: 1px solid var(--sanayi-line);
     }
 }
 
@@ -305,21 +90,21 @@ body {
 }
 
 .sanayi-brand-title {
-    color: var(--sanayi-gold);
+    color: var(--sanayi-blue);
     font-size: 1.2rem;
     font-weight: 800;
     line-height: 1.25;
 }
 
 .sanayi-brand-subtitle {
-    color: #a3a3a3;
+    color: #516c7e;
     font-size: 0.78rem;
     font-weight: 400;
     margin-top: 2px;
 }
 
 .sanayi-header .navbar-nav .nav-link {
-    color: #e5e5e5 !important;
+    color: var(--sanayi-navy) !important;
     font-size: 0.95rem;
     font-weight: 500;
     padding: 0.5rem 0.6rem;
@@ -328,8 +113,11 @@ body {
 }
 
     .sanayi-header .navbar-nav .nav-link:hover,
-    .sanayi-header .navbar-nav .nav-link:focus {
-        color: var(--sanayi-gold) !important;
+    .sanayi-header .navbar-nav .nav-link:focus-visible,
+    .sanayi-header .navbar-nav .nav-link[aria-expanded="true"] {
+        color: #176897 !important;
+        background: #e8f3fa;
+        border-radius: 8px;
     }
 
 @media (min-width: 992px) {
@@ -345,9 +133,11 @@ body {
 }
 
 .sanayi-btn-outline {
-    background-color: #161616;
-    border: 1px solid #333333;
-    color: #ffffff !important;
+    --bs-btn-active-bg: var(--sanayi-highlight);
+    --bs-btn-active-border-color: var(--sanayi-blue);
+    background-color: #fff;
+    border: 1px solid #abc3d2;
+    color: var(--sanayi-blue) !important;
     font-size: 0.9rem;
     font-weight: 600;
     padding: 0.55rem 1.35rem;
@@ -355,9 +145,9 @@ body {
     transition: all 0.2s ease;
 }
 
-    .sanayi-btn-outline:hover {
-        background-color: #242424;
-        border-color: #525252;
+    .sanayi-btn-outline:is(:hover, :focus-visible) {
+        background-color: var(--sanayi-highlight);
+        border-color: var(--sanayi-blue);
     }
 
 .sanayi-dropdown {
@@ -383,10 +173,6 @@ body {
     transition: transform 180ms ease;
 }
 
-.sanayi-header .sanayi-dropdown > button[aria-expanded="true"] {
-    color: var(--sanayi-gold) !important;
-}
-
 .sanayi-dropdown > button[aria-expanded="true"]::after {
     transform: translateY(2px) rotate(225deg);
 }
@@ -397,10 +183,10 @@ body {
     margin: 0;
     padding: 0.5rem;
     border-radius: 14px;
-    background: #191a1c;
-    border: 1px solid #36373a;
-    border-top: 2px solid var(--sanayi-gold);
-    box-shadow: 0 16px 36px #0005, 0 4px 10px #0003;
+    background: #fff;
+    border: 1px solid var(--sanayi-line);
+    border-top: 2px solid var(--sanayi-blue);
+    box-shadow: 0 12px 30px #06233742;
 }
 
 .sanayi-dropdown > [aria-expanded="true"] + .sanayi-dropdown-menu {
@@ -422,7 +208,7 @@ body {
     gap: 0.85rem;
     padding: 0.55rem 0.65rem;
     border-radius: 9px;
-    color: #f3f4f6;
+    color: var(--sanayi-navy);
     font-size: 0.94rem;
     font-weight: 500;
     text-decoration: none;
@@ -434,8 +220,8 @@ body {
     height: 2.25rem;
     padding: 0.47rem;
     border-radius: 9px;
-    background: #312e22;
-    color: var(--sanayi-gold);
+    background: var(--sanayi-highlight);
+    color: var(--sanayi-blue);
     transition: background-color 150ms ease, color 150ms ease;
 }
 
@@ -451,21 +237,21 @@ body {
 }
 
 .sanayi-dropdown-item:is(:hover, :focus-visible) {
-    background: #2b2c2f;
-    color: var(--sanayi-gold);
+    background: var(--sanayi-highlight);
+    color: var(--sanayi-blue);
 }
 
 .sanayi-dropdown-item:is(:hover, :focus-visible) .crm-icon {
-    background: var(--sanayi-gold);
-    color: var(--sanayi-bg);
+    background: var(--sanayi-blue);
+    color: #fff;
 }
 
 .sanayi-dropdown-item:is(:hover, :focus-visible)::after {
-    color: var(--sanayi-gold);
+    color: var(--sanayi-blue);
 }
 
 .sanayi-header .navbar-nav :focus-visible {
-    outline: 2px solid var(--sanayi-gold);
+    outline: 2px solid var(--sanayi-blue);
     outline-offset: 1px;
 }
 

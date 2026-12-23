@@ -22,25 +22,25 @@
     justify-content: flex-start;
     gap: 0.85rem;
     padding: 0.75rem 1rem;
-    background-color: #111111;
-    color: #facc15;
-    border-bottom: 2px solid #facc15;
+    background-color: var(--sanayi-navy);
+    color: var(--sanayi-sky);
+    border-bottom: 2px solid var(--sanayi-sky);
 }
 
 .crm-sidebar.sanayi-sidebar,
 .offcanvas-lg.crm-sidebar.sanayi-sidebar {
-    --bs-offcanvas-bg: #111111;
+    --bs-offcanvas-bg: var(--sanayi-navy);
     --bs-offcanvas-color: #ffffff;
     --bs-offcanvas-width: 280px;
     width: 280px;
     min-height: 100vh;
-    background-color: #111111 !important;
+    background-color: var(--sanayi-navy) !important;
     color: #ffffff !important;
-    border-left: 1px solid #242424;
+    border-left: 1px solid var(--sanayi-blue);
 }
 
     .crm-sidebar.sanayi-sidebar .offcanvas-body {
-        background-color: #111111 !important;
+        background-color: var(--sanayi-navy) !important;
         overflow-y: auto;
         padding: 1rem;
     }
@@ -83,8 +83,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 1.1rem 1.25rem;
-    background-color: #111111 !important;
-    border-bottom: 1px solid #222222;
+    background-color: var(--sanayi-navy) !important;
+    border-bottom: 1px solid var(--sanayi-blue);
 }
 
 .sanayi-sidebar-brand {
@@ -97,8 +97,8 @@
 .sanayi-sidebar-logo-box {
     width: 42px;
     height: 42px;
-    background-color: #1c1c1c;
-    border: 1px solid #2e2e2e;
+    background-color: var(--sanayi-blue);
+    border: 1px solid #477694;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
@@ -114,7 +114,7 @@
     }
 
 .sanayi-sidebar-title {
-    color: #facc15 !important;
+    color: var(--sanayi-sky) !important;
     font-size: 1.05rem;
     font-weight: 800;
     line-height: 1.2;
@@ -151,20 +151,20 @@
 }
 
     .crm-nav-link.sanayi-nav-link:hover {
-        background-color: #1d1d1d !important;
-        color: #facc15 !important;
+        background-color: var(--sanayi-blue) !important;
+        color: var(--sanayi-sky) !important;
     }
 
     .crm-nav-link.sanayi-nav-link.active,
     .crm-nav-link.sanayi-nav-link[aria-current="page"] {
-        background-color: #facc15 !important;
-        color: #111111 !important;
+        background-color: var(--sanayi-sky) !important;
+        color: var(--sanayi-navy) !important;
         font-weight: 700;
     }
 
         .crm-nav-link.sanayi-nav-link.active .crm-icon,
         .crm-nav-link.sanayi-nav-link[aria-current="page"] .crm-icon {
-            color: #111111 !important;
+            color: var(--sanayi-navy) !important;
         }
 
 /* زیرمنوهای بازشونده سایدبار */
@@ -173,8 +173,8 @@
 }
 
     .sanayi-collapse-toggle.has-active {
-        color: #facc15 !important;
-        background-color: #1a1a1a;
+        color: var(--sanayi-sky) !important;
+        background-color: var(--sanayi-blue);
     }
 
 .sanayi-menu-bi {
@@ -195,7 +195,7 @@
 .sanayi-submenu {
     margin-top: 0.35rem;
     padding-right: 0.85rem;
-    border-right: 1px solid #2a2a2a;
+    border-right: 1px solid var(--sanayi-blue);
     gap: 0.25rem;
 }
 
@@ -205,7 +205,7 @@
 }
 
 .sanayi-sidebar-footer {
-    border-top: 1px solid #222222;
+    border-top: 1px solid var(--sanayi-blue);
     padding-top: 1rem;
     margin-top: 0.75rem;
     display: flex;
@@ -224,8 +224,8 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: #facc15;
-    color: #111111;
+    background-color: var(--sanayi-sky);
+    color: var(--sanayi-navy);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -253,18 +253,17 @@
 }
 
 .crm-admin-body {
-    --industrial-bg: #f4f5f7;
+    --industrial-bg: var(--crm-canvas);
     --industrial-panel: #fff;
-    --industrial-ink: #202328;
+    --industrial-ink: var(--sanayi-navy);
     --industrial-muted: #5c6570;
-    --industrial-border: #dfe3e8;
-    --industrial-head: #eceff2;
+    --industrial-border: var(--sanayi-line);
+    --industrial-head: var(--sanayi-surface);
     --industrial-alt: #fafbfc;
     --industrial-green: #116544;
     --industrial-badge: #e3f5ea;
-    --industrial-warm: #fff1cb;
-    --industrial-bronze: #905700;
-    --industrial-gold: #ffbf26;
+    --industrial-accent-bg: var(--sanayi-highlight);
+    --industrial-accent: var(--sanayi-blue);
     background: var(--industrial-bg);
     color: var(--industrial-ink);
 }
@@ -280,8 +279,8 @@
     --industrial-alt: #24272c;
     --industrial-green: #81e4b7;
     --industrial-badge: #193b32;
-    --industrial-warm: #47391e;
-    --industrial-bronze: #ffca54;
+    --industrial-accent-bg: var(--sanayi-navy);
+    --industrial-accent: var(--sanayi-sky);
 }
 
 .industrial-bar {
@@ -310,7 +309,7 @@
 }
 .industrial-mode button[aria-pressed="true"] {
     background: var(--industrial-panel);
-    color: var(--industrial-bronze);
+    color: var(--industrial-accent);
     box-shadow: 0 1px 5px #0002;
 }
 .industrial-main { padding: 42px 44px; }
@@ -326,21 +325,21 @@
 .crm-admin-body .crm-sidebar.sanayi-sidebar {
     width: 270px;
     --bs-offcanvas-width: 270px;
-    background: #111316 !important;
+    background: var(--sanayi-navy) !important;
     border: 0;
 }
-.crm-admin-body .crm-sidebar.sanayi-sidebar .offcanvas-body { background: #111316 !important; padding: 15px; }
+.crm-admin-body .crm-sidebar.sanayi-sidebar .offcanvas-body { background: var(--sanayi-navy) !important; padding: 15px; }
 .crm-admin-body .sanayi-sidebar-header {
     height: 83px;
     padding: 0 10px;
     margin-inline: 15px;
-    background: #111316 !important;
-    border-color: #2e3135;
+    background: var(--sanayi-navy) !important;
+    border-color: #477694;
 }
 .crm-admin-body .sanayi-sidebar-title { color: white !important; }
 .crm-admin-body .sanayi-sidebar-logo-box, .crm-admin-body .sanayi-avatar {
-    background: var(--industrial-gold);
-    color: #171717;
+    background: var(--sanayi-sky);
+    color: var(--sanayi-navy);
     border: 0;
 }
 .crm-admin-body .sanayi-sidebar-logo-box { width: 40px; height: 40px; }
@@ -348,18 +347,18 @@
 .crm-admin-body .crm-nav-link.sanayi-nav-link { min-height: 45px; padding: 0 14px; border-radius: 8px; }
 .crm-admin-body .sanayi-submenu { margin-top: 0; padding-right: 15px; border: 0; }
 .crm-admin-body .crm-nav-link.sanayi-sublink { min-height: 41px; padding: 0 13px; }
-.crm-admin-body .crm-nav-link.sanayi-nav-link.active { background: var(--industrial-gold) !important; }
-.crm-admin-body .sanayi-collapse-toggle.has-active { color: var(--industrial-gold) !important; background: transparent; }
+.crm-admin-body .crm-nav-link.sanayi-nav-link.active { background: var(--sanayi-sky) !important; }
+.crm-admin-body .sanayi-collapse-toggle.has-active { color: var(--sanayi-sky) !important; background: transparent; }
 .crm-admin-body .sanayi-sidebar-footer:has(.crm-account) {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
     padding: 16px 0 4px;
-    border-color: #2e3135;
+    border-color: #477694;
 }
 .crm-admin-body .crm-account { padding-inline: 0; }
-.crm-admin-body :focus-visible { outline: 2px solid var(--industrial-bronze); outline-offset: 3px; }
+.crm-admin-body :focus-visible { outline: 2px solid var(--industrial-accent); outline-offset: 3px; }
 
 @media (max-width: 767.98px) {
     .industrial-bar { height: 62px; padding-inline: 14px; }

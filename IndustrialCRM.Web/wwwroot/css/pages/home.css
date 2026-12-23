@@ -15,11 +15,11 @@ body.bfz-public-body main:has(.sanayi-home-page) {
     position: relative;
     width: 100%;
     min-height: clamp(500px, 78vh, 720px);
-    background-color: #0b0b0b;
+    background-color: var(--sanayi-navy);
     display: flex;
     align-items: center;
     overflow: hidden;
-    border-bottom: 3px solid #facc15;
+    border-bottom: 3px solid var(--sanayi-edge);
 }
 
 .min-vh-75 {
@@ -45,16 +45,16 @@ body.bfz-public-body main:has(.sanayi-home-page) {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: radial-gradient( circle at center, rgba(11, 11, 11, 0.72) 0%, rgba(11, 11, 11, 0.88) 100% );
+    background: radial-gradient(ellipse at 50% 49%, #061e31ed 0%, #0a2b44cd 43%, #0a304b91 100%);
 }
 
 .sanayi-hero-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background-color: rgba(250, 204, 21, 0.14);
-    border: 1px solid rgba(250, 204, 21, 0.45);
-    color: #facc15;
+    background-color: #65b5e523;
+    border: 1px solid #9bd5f675;
+    color: #c6ebff;
     padding: 0.45rem 1rem;
     border-radius: 999px;
     font-size: 0.85rem;
@@ -70,7 +70,7 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 }
 
 .sanayi-hero-desc {
-    color: #e4e4e7;
+    color: #f1f8fe;
     font-size: clamp(0.98rem, 1.4vw, 1.15rem);
     font-weight: 400;
     line-height: 1.85;
@@ -95,9 +95,9 @@ body.bfz-public-body main:has(.sanayi-home-page) {
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    background-color: #facc15;
-    color: #111111 !important;
-    border: 2px solid #facc15;
+    background-color: var(--sanayi-sky);
+    color: var(--sanayi-navy) !important;
+    border: 2px solid var(--sanayi-sky);
     border-radius: 10px;
     padding: 0.8rem 1.65rem;
     font-size: 0.98rem;
@@ -107,8 +107,8 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 }
 
     .sanayi-hero-btn-primary:hover {
-        background-color: #eab308;
-        border-color: #eab308;
+        background-color: var(--sanayi-sky-hover);
+        border-color: var(--sanayi-sky-hover);
         transform: translateY(-2px);
     }
 
@@ -117,9 +117,9 @@ body.bfz-public-body main:has(.sanayi-home-page) {
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    background-color: rgba(17, 17, 17, 0.78);
+    background-color: #0b294081;
     color: #ffffff !important;
-    border: 2px solid #52525b;
+    border: 2px solid #b1d6eb9c;
     border-radius: 10px;
     padding: 0.8rem 1.65rem;
     font-size: 0.98rem;
@@ -130,8 +130,9 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 }
 
     .sanayi-hero-btn-secondary:hover {
-        border-color: #facc15;
-        color: #facc15 !important;
+        border-color: var(--sanayi-sky);
+        background-color: var(--sanayi-blue);
+        color: #fff !important;
         transform: translateY(-2px);
     }
 
@@ -141,13 +142,13 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 }
 
 .sanayi-home-section-alt {
-    background-color: #f5f5f5;
-    border-top: 1px solid #e5e7eb;
-    border-bottom: 1px solid #e5e7eb;
+    background-color: var(--sanayi-surface);
+    border-top: 1px solid var(--sanayi-line);
+    border-bottom: 1px solid var(--sanayi-line);
 }
 
 .sanayi-home-section-title {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: clamp(1.35rem, 2.5vw, 1.85rem);
     font-weight: 800;
 }
@@ -158,8 +159,8 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 }
 
 .sanayi-feature-card {
-    background-color: #fafafa;
-    border: 1px solid #e5e7eb;
+    background-color: var(--sanayi-surface);
+    border: 1px solid var(--sanayi-line);
     border-radius: 14px;
     padding: 1.85rem 1.5rem;
     height: 100%;
@@ -168,15 +169,16 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 
     .sanayi-feature-card:hover {
         transform: translateY(-3px);
-        border-color: #facc15;
+        border-color: #69a5cc;
+        box-shadow: 0 8px 18px #204a6812;
     }
 
 .sanayi-feature-icon {
     width: 54px;
     height: 54px;
     border-radius: 12px;
-    background-color: #111111;
-    color: #facc15;
+    background-color: var(--sanayi-blue);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -185,7 +187,7 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 }
 
 .sanayi-feature-title {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: 1.1rem;
     font-weight: 800;
     margin-bottom: 0.5rem;
@@ -204,11 +206,11 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 }
 
 .sanayi-contact-info-box {
-    background-color: #111111;
+    background-color: var(--sanayi-navy);
     color: #ffffff;
     border-radius: 16px;
     padding: 2rem;
-    border-bottom: 4px solid #facc15;
+    border-bottom: 4px solid var(--sanayi-edge);
 }
 
 .sanayi-contact-title {
@@ -219,7 +221,7 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 }
 
 .sanayi-contact-lead {
-    color: #a3a3a3;
+    color: #c2d4e4;
     font-size: 0.92rem;
     line-height: 1.75;
 }
@@ -240,9 +242,9 @@ body.bfz-public-body main:has(.sanayi-home-page) {
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background-color: #1f1f1f;
-    border: 1px solid #2e2e2e;
-    color: #facc15;
+    background-color: var(--sanayi-blue);
+    border: 1px solid #477694;
+    color: var(--sanayi-sky);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -252,7 +254,7 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 
 .sanayi-contact-list li strong {
     display: block;
-    color: #facc15;
+    color: var(--sanayi-sky);
     font-size: 0.88rem;
     font-weight: 700;
     margin-bottom: 2px;
@@ -264,14 +266,25 @@ body.bfz-public-body main:has(.sanayi-home-page) {
 }
 
 .sanayi-contact-form-box {
-    background-color: #f9fafb;
-    border: 1px solid #e5e7eb;
+    background-color: var(--sanayi-surface);
+    border: 1px solid var(--sanayi-line);
     border-radius: 16px;
     padding: 2rem;
 }
 
+.sanayi-contact-form-box .sanayi-hero-btn-primary {
+    background-color: var(--sanayi-blue);
+    border-color: var(--sanayi-blue);
+    color: #fff !important;
+}
+
+.sanayi-contact-form-box .sanayi-hero-btn-primary:hover {
+    background-color: var(--sanayi-navy);
+    border-color: var(--sanayi-navy);
+}
+
 .sanayi-contact-form-title {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: 1.4rem;
     font-weight: 800;
     margin-bottom: 0.4rem;

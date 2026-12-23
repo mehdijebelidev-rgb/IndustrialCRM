@@ -1,6 +1,6 @@
 .company-about-page {
     padding-block: 0.75rem 1.5rem;
-    color: #202328;
+    color: var(--sanayi-navy);
 }
 
 .company-about-page h1,
@@ -20,8 +20,8 @@
     grid-template-columns: 1.1fr 1fr;
     overflow: hidden;
     border-radius: 16px;
-    border-bottom: 4px solid var(--sanayi-gold);
-    background: var(--sanayi-bg);
+    border-bottom: 4px solid var(--sanayi-edge);
+    background: var(--sanayi-navy);
     color: #fff;
 }
 
@@ -36,8 +36,21 @@
 
 .company-about-intro p {
     margin-bottom: 1.75rem;
-    color: #d1d5db;
+    color: #c2d4e4;
     line-height: 2;
+}
+
+.company-about-intro .sanayi-btn-primary {
+    --bs-btn-active-bg: var(--sanayi-sky-hover);
+    --bs-btn-active-border-color: var(--sanayi-sky-hover);
+    background-color: var(--sanayi-sky);
+    border-color: var(--sanayi-sky);
+    color: var(--sanayi-navy) !important;
+}
+
+.company-about-intro .sanayi-btn-primary:is(:hover, :focus-visible) {
+    background-color: var(--sanayi-sky-hover);
+    border-color: var(--sanayi-sky-hover);
 }
 
 .company-about-image {
@@ -63,7 +76,7 @@
 .company-about-commitment {
     padding: 1.75rem;
     border: 1px solid var(--crm-border);
-    border-inline-start: 4px solid var(--sanayi-gold);
+    border-inline-start: 4px solid var(--sanayi-blue);
     border-radius: 12px;
     background: #fff;
 }
@@ -88,7 +101,7 @@
 .company-about-service > i {
     display: block;
     margin-bottom: 1rem;
-    color: #905700;
+    color: var(--sanayi-blue);
     font-size: 2rem;
 }
 
@@ -109,7 +122,7 @@
     margin-top: 2.5rem;
     padding: 1.75rem;
     border-radius: 12px;
-    background: #e8edf2;
+    background: var(--sanayi-highlight);
 }
 
 .company-about-contact h2 {

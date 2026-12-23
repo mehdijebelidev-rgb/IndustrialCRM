@@ -14,9 +14,9 @@ body.bfz-public-body main:has(.products-index-page) {
 }
 
 .products-hero-section {
-    background-color: #0b0b0b;
+    background-color: var(--sanayi-navy);
     color: #ffffff;
-    border-bottom: 1px solid #1f1f1f;
+    border-bottom: 1px solid var(--sanayi-edge);
 }
 
 .products-hero-title {
@@ -28,7 +28,7 @@ body.bfz-public-body main:has(.products-index-page) {
 }
 
 .products-hero-subtitle {
-    color: #b3b3b3;
+    color: #c2d4e4;
     font-size: 1rem;
     font-weight: 400;
     margin-bottom: 1.75rem;
@@ -42,15 +42,15 @@ body.bfz-public-body main:has(.products-index-page) {
     display: flex;
     align-items: stretch;
     background-color: #ffffff;
-    border: 2px solid #facc15;
+    border: 2px solid var(--sanayi-sky);
     border-radius: 10px;
     overflow: hidden;
     min-height: 54px;
 }
 
 .products-search-submit {
-    background-color: #facc15;
-    color: #111111;
+    background-color: var(--sanayi-sky);
+    color: var(--sanayi-navy);
     border: none;
     padding: 0 1.75rem;
     font-size: 1rem;
@@ -61,7 +61,7 @@ body.bfz-public-body main:has(.products-index-page) {
 }
 
     .products-search-submit:hover {
-        background-color: #eab308;
+        background-color: var(--sanayi-sky-hover);
     }
 
 .products-search-input {
@@ -69,7 +69,7 @@ body.bfz-public-body main:has(.products-index-page) {
     min-width: 0;
     border: none;
     background-color: #ffffff;
-    color: #111111;
+    color: var(--sanayi-navy);
     padding: 0.75rem 1.1rem;
     font-size: 0.95rem;
     text-align: right;
@@ -95,29 +95,29 @@ body.bfz-public-body main:has(.products-index-page) {
 }
 
 .products-popular-link {
-    color: #facc15;
+    color: var(--sanayi-sky);
     text-decoration: underline;
     text-underline-offset: 4px;
     transition: color 0.2s ease;
 }
 
     .products-popular-link:hover {
-        color: #fde047;
+        color: var(--sanayi-sky-hover);
     }
 
 .products-catalog-section {
-    background-color: #f5f5f5;
+    background-color: var(--sanayi-surface);
 }
 
 .products-section-title {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: 1.4rem;
     font-weight: 800;
 }
 
 .products-info-card {
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--sanayi-line);
     border-radius: 12px;
     padding: 1.4rem 1.6rem;
     text-align: right;
@@ -125,7 +125,7 @@ body.bfz-public-body main:has(.products-index-page) {
 }
 
 .products-info-title {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: 1.05rem;
     font-weight: 800;
     margin: 0 0 0.5rem;

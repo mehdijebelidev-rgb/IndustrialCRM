@@ -18,7 +18,7 @@
 </head>
 <body class="bfz-public-body">
     <header class="sanayi-header sticky-top">
-        <nav class="navbar navbar-expand-lg navbar-dark">
+        <nav class="navbar navbar-expand-lg navbar-light">
             <div class="container-fluid px-3 px-xl-5">
                 <a class="navbar-brand d-flex align-items-center gap-3 me-0 ms-lg-3" asp-controller="Home" asp-action="Index">
                     <div class="sanayi-logo-box">
@@ -87,7 +87,7 @@
                         @if (isAuthenticated)
                         {
                             <form asp-controller="Login" asp-action="Logout" method="post" class="m-0">
-                                <button type="submit" class="btn sanayi-btn-gold d-inline-flex align-items-center gap-2">
+                                <button type="submit" class="btn sanayi-btn-primary d-inline-flex align-items-center gap-2">
                                     <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
                                     <span>@T["SignOut"]</span>
                                 </button>
@@ -96,7 +96,7 @@
                         else
                         {
                             <a asp-controller="Login" asp-action="Index" class="btn sanayi-btn-outline">@T["SignIn"]</a>
-                            <a asp-controller="Login" asp-action="Register" class="btn sanayi-btn-gold">@T["Register"]</a>
+                            <a asp-controller="Login" asp-action="Register" class="btn sanayi-btn-primary">@T["Register"]</a>
                         }
                         <partial name="_LanguagePicker" />
                     </div>

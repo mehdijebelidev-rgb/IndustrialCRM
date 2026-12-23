@@ -38,7 +38,7 @@
 
                     <div class="mb-3">
                         <label asp-for="Username" class="form-label fw-semibold small mb-1">
-                            <i class="bi bi-person-fill text-warning ms-1"></i>
+                            <i class="bi bi-person-fill text-sanayi-brand ms-1"></i>
                             @T["Username"]
                         </label>
                         <input asp-for="Username"
@@ -51,7 +51,7 @@
 
                     <div class="mb-4">
                         <label asp-for="Password" class="form-label fw-semibold small mb-1">
-                            <i class="bi bi-key-fill text-warning ms-1"></i>
+                            <i class="bi bi-key-fill text-sanayi-brand ms-1"></i>
                             @T["Password"]
                         </label>
                         <input asp-for="Password"
@@ -62,7 +62,7 @@
                         <span asp-validation-for="Password" class="text-danger small"></span>
                     </div>
 
-                    <button type="submit" class="sanayi-btn-gold w-100 py-2 fs-6 d-inline-flex align-items-center justify-content-center gap-2">
+                    <button type="submit" class="sanayi-btn-primary w-100 py-2 fs-6 d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="bi bi-box-arrow-in-left"></i>
                         <span>@T["SignInSubmit"]</span>
                     </button>
@@ -85,7 +85,7 @@
                     </div>
 
                     <h2 class="sanayi-login-info-title">
-                        @T["SignInHeadingStart"] <span class="text-sanayi-gold">@T["IndustrialParts"]</span> @T["HeroTitleEnd"]
+                        @T["SignInHeadingStart"] <span class="text-sanayi-light">@T["IndustrialParts"]</span> @T["HeroTitleEnd"]
                     </h2>
 
                     <p class="sanayi-login-info-desc">

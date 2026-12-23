@@ -1,13 +1,13 @@
 .company-certificates-page {
     padding-block: 0.75rem 1.5rem;
-    color: #202328;
+    color: var(--sanayi-navy);
 }
 
 .company-certificates-header {
     padding: clamp(1.5rem, 4vw, 3rem);
     border-radius: 16px;
-    border-bottom: 4px solid var(--sanayi-gold);
-    background: var(--sanayi-bg);
+    border-bottom: 4px solid var(--sanayi-edge);
+    background: var(--sanayi-navy);
     color: #fff;
 }
 
@@ -21,7 +21,7 @@
 .company-certificates-header p {
     max-width: 54rem;
     margin: 0;
-    color: #d1d5db;
+    color: #c2d4e4;
     line-height: 2;
 }
 
@@ -45,7 +45,7 @@
     place-items: center;
     padding: 1.75rem;
     border-bottom: 1px solid var(--crm-border);
-    background: #e8edf2;
+    background: var(--sanayi-highlight);
 }
 
 .company-certificate-paper {
@@ -58,8 +58,8 @@
     max-width: 250px;
     aspect-ratio: 0.77;
     padding: 1.25rem;
-    border: 6px double #c2a15d;
-    outline: 1px solid #dfe3e8;
+    border: 6px double var(--sanayi-edge);
+    outline: 1px solid var(--sanayi-line);
     outline-offset: 6px;
     background: #fff;
     text-align: center;
@@ -71,14 +71,14 @@
 }
 
 .company-certificate-paper > i {
-    color: #905700;
+    color: var(--sanayi-blue);
     font-size: 4rem;
     line-height: 1;
 }
 
 .company-certificate-sample {
     padding-block: 0.5rem;
-    border-block: 1px solid #dfe3e8;
+    border-block: 1px solid var(--sanayi-line);
     color: var(--crm-muted);
     font-size: 0.9rem;
 }
@@ -108,7 +108,7 @@
     margin-top: 2.5rem;
     padding: 1.75rem;
     border-radius: 12px;
-    background: #e8edf2;
+    background: var(--sanayi-highlight);
 }
 
 .company-certificates-contact h2 {

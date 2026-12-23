@@ -45,7 +45,7 @@
                         <div class="row g-3">
                             <div class="col-12">
                                 <label asp-for="CustomerType" class="form-label fw-bold small mb-1">
-                                    <i class="bi bi-briefcase text-warning ms-1"></i>
+                                    <i class="bi bi-briefcase text-sanayi-brand ms-1"></i>
                                     @T["CustomerType"]
                                 </label>
                                 <select asp-for="CustomerType"
@@ -89,7 +89,7 @@
                             <div class="col-12 d-none" id="legalFieldsBox">
                                 <div class="sanayi-legal-subbox">
                                     <div class="small fw-bold text-dark mb-2">
-                                        <i class="bi bi-building-fill-check text-warning ms-1"></i>
+                                        <i class="bi bi-building-fill-check text-sanayi-brand ms-1"></i>
                                         @T["CompanyRegistration"]
                                     </div>
                                     <div class="row g-2">
@@ -166,7 +166,7 @@
                         </div>
 
                         <div class="sanayi-auth-hint mt-3">
-                            <i class="bi bi-info-circle-fill text-warning"></i>
+                            <i class="bi bi-info-circle-fill text-sanayi-brand"></i>
                             <span>@T["AccountRoleAndAddresses"]</span>
                         </div>
                     </div>
@@ -184,7 +184,7 @@
                                 aria-expanded="@(initialAddressesCount > 0 ? "true" : "false")"
                                 aria-controls="addressAccordionCollapse">
                             <span class="d-inline-flex align-items-center gap-2">
-                                <i class="bi bi-geo-alt-fill text-warning fs-5"></i>
+                                <i class="bi bi-geo-alt-fill text-sanayi-brand fs-5"></i>
                                 <span class="fw-bold">@T["DeliveryAddresses"]</span>
                                 <span class="sanayi-optional-pill">@T["Optional"]</span>
                                 <span class="sanayi-address-counter" id="addressCountBadge">@T["AddressCount", initialAddressesCount]</span>
@@ -201,7 +201,7 @@
                                 <div class="col-12 col-lg-7">
                                     <div class="sanayi-address-builder p-3">
                                         <div class="small fw-bold text-dark mb-2">
-                                            <i class="bi bi-plus-square-dotted text-warning ms-1"></i>
+                                            <i class="bi bi-plus-square-dotted text-sanayi-brand ms-1"></i>
                                             @T["AddAnAddress"]
                                         </div>
                                         <div class="row g-2">
@@ -261,7 +261,7 @@
                                 <!-- لیست آدرس‌های فعلی -->
                                 <div class="col-12 col-lg-5">
                                     <div class="small fw-bold text-dark mb-2">
-                                        <i class="bi bi-list-ul text-warning ms-1"></i>
+                                        <i class="bi bi-list-ul text-sanayi-brand ms-1"></i>
                                         @T["AddressList"]
                                     </div>
                                     <div id="addedAddressesWrapper">
@@ -281,7 +281,7 @@
 
             <!-- دکمه ثبت نهایی و لینک ورود در یک ردیف جمع‌وجور در دسکتاپ -->
             <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 mt-4 pt-2 border-top">
-                <button type="submit" class="sanayi-btn-gold px-5 py-2 fs-6 d-inline-flex align-items-center justify-content-center gap-2 w-100 w-sm-auto">
+                <button type="submit" class="sanayi-btn-primary px-5 py-2 fs-6 d-inline-flex align-items-center justify-content-center gap-2 w-100 w-sm-auto">
                     <i class="bi bi-check-circle-fill"></i>
                     <span>@T["CompleteRegistration"]</span>
                 </button>
@@ -357,9 +357,9 @@
                         <div class="d-flex justify-content-between align-items-start gap-2">
                             <div>
                                 <div class="fw-bold text-dark small">
-                                    <i class="bi bi-geo-alt-fill text-warning ms-1"></i>
+                                    <i class="bi bi-geo-alt-fill text-sanayi-brand ms-1"></i>
                                     ${escapeHtml(titleText)}
-                                    ${index === 0 ? `<span class="badge bg-dark text-warning me-1">${escapeHtml(addressText.defaultLabel)}</span>` : ''}
+                                    ${index === 0 ? `<span class="badge text-white me-1">${escapeHtml(addressText.defaultLabel)}</span>` : ''}
                                 </div>
                                 <div class="text-muted smaller mt-1">
                                     ${locationParts ? escapeHtml(locationParts) + " - " : ""}${escapeHtml(addr.AddressLine)}

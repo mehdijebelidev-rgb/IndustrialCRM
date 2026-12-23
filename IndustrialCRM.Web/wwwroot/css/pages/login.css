@@ -4,8 +4,8 @@
 .sanayi-login-card {
     max-width: 980px;
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-top: 4px solid #facc15;
+    border: 1px solid var(--sanayi-line);
+    border-top: 4px solid var(--sanayi-blue);
     border-radius: 16px;
     box-shadow: 0 14px 36px rgba(17, 17, 17, 0.07);
     overflow: hidden;
@@ -22,8 +22,8 @@
     width: 50px;
     height: 50px;
     border-radius: 12px;
-    background-color: #111111;
-    color: #facc15;
+    background-color: var(--sanayi-navy);
+    color: var(--sanayi-sky);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -31,7 +31,7 @@
 }
 
 .sanayi-login-title {
-    color: #111111;
+    color: var(--sanayi-navy);
     font-size: 1.45rem;
     font-weight: 800;
     margin: 0 0 0.2rem;
@@ -44,19 +44,19 @@
 
 /* ستون چپ (توضیحات تیره) */
 .sanayi-login-info-col {
-    background-color: #111111;
+    background-color: var(--sanayi-navy);
     color: #ffffff;
     padding: 2.25rem 2rem;
-    border-right: 3px solid #facc15;
+    border-right: 3px solid var(--sanayi-edge);
 }
 
 .sanayi-login-brand-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    background-color: rgba(250, 204, 21, 0.14);
-    border: 1px solid rgba(250, 204, 21, 0.4);
-    color: #facc15;
+    background-color: #65b5e523;
+    border: 1px solid #9bd5f675;
+    color: var(--sanayi-sky);
     padding: 0.3rem 0.85rem;
     border-radius: 999px;
     font-size: 0.8rem;
@@ -72,7 +72,7 @@
 }
 
 .sanayi-login-info-desc {
-    color: #a3a3a3;
+    color: #c2d4e4;
     font-size: 0.88rem;
     line-height: 1.8;
     margin: 0;
@@ -94,9 +94,9 @@
     width: 36px;
     height: 36px;
     border-radius: 9px;
-    background-color: #1e1e1e;
-    border: 1px solid #2e2e2e;
-    color: #facc15;
+    background-color: var(--sanayi-blue);
+    border: 1px solid #477694;
+    color: var(--sanayi-sky);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -122,11 +122,11 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    background-color: #1a1a1a;
-    border: 1px solid #2f2f2f;
+    background-color: var(--sanayi-blue);
+    border: 1px solid #477694;
     border-radius: 10px;
     padding: 0.7rem 1rem;
-    color: #facc15 !important;
+    color: var(--sanayi-sky) !important;
     font-size: 0.88rem;
     font-weight: 700;
     text-decoration: none;
@@ -134,8 +134,8 @@
 }
 
     .sanayi-login-catalog-link:hover {
-        background-color: #262626;
-        border-color: #facc15;
+        background-color: var(--sanayi-navy);
+        border-color: var(--sanayi-sky);
     }
 
 @media (max-width: 991.98px) {
@@ -146,7 +146,7 @@
 
     .sanayi-login-info-col {
         border-right: 0;
-        border-top: 3px solid #facc15;
+        border-top: 3px solid var(--sanayi-edge);
     }
 }
 
@@ -156,7 +156,7 @@
 }
 
 :where(html[dir="ltr"]) .sanayi-login-info-col {
-    border-left: 3px solid #facc15;
+    border-left: 3px solid var(--sanayi-edge);
     border-right: 0;
 }
 
