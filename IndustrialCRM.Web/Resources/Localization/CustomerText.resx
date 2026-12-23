@@ -870,4 +870,34 @@
   <data name="CompanyContactPrepareNote" xml:space="preserve">
     <value>برای استعلام دقیق‌تر، نام کالا، کد فنی یا مدل دستگاه را آماده کنید.</value>
   </data>
+  <data name="Trading" xml:space="preserve">
+    <value>بازرگانی</value>
+  </data>
+  <data name="SteamBoiler" xml:space="preserve">
+    <value>دیگ بخار</value>
+  </data>
+  <data name="HotWaterBoiler" xml:space="preserve">
+    <value>دیگ آب گرم</value>
+  </data>
+  <data name="ThermalOilBoiler" xml:space="preserve">
+    <value>دیگ روغن داغ</value>
+  </data>
+  <data name="WaterSoftener" xml:space="preserve">
+    <value>سختی‌گیر آب</value>
+  </data>
+  <data name="SandFilter" xml:space="preserve">
+    <value>فیلتر شنی</value>
+  </data>
+  <data name="StorageTanks" xml:space="preserve">
+    <value>مخازن ذخیره</value>
+  </data>
+  <data name="IronAndSteel" xml:space="preserve">
+    <value>آهن‌آلات</value>
+  </data>
+  <data name="Cement" xml:space="preserve">
+    <value>سیمان</value>
+  </data>
+  <data name="Stone" xml:space="preserve">
+    <value>سنگ</value>
+  </data>
 </root>

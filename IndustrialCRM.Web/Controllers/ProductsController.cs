@@ -1,5 +1,6 @@
 using IndustrialCRM.ApplicationContract.Interfaces;
 using IndustrialCRM.Web.Localization;
+using IndustrialCRM.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 
@@ -22,10 +23,16 @@ public class ProductsController(IProductService products, IStringLocalizer<Custo
             return NotFound();
 
         var category = await products.FindCategoryAsync(slug, CatalogText.Language, cancellationToken);
-        if (category is null)
+        if (category is not null)
+            return await List(category.DisplayTitle(), category.Slug, null, cancellationToken);
+
+        // The public menu is available before its categories are populated.
+        var item = CatalogMenu.Products.Concat(CatalogMenu.Trading).FirstOrDefault(item => item.Slug == slug);
+        if (item is null)
             return NotFound();
 
-        return await List(category.DisplayTitle(), category.Slug, null, cancellationToken);
+        ViewData["Title"] = text[item.TitleKey].Value;
+        return View("Index", Array.Empty<IndustrialCRM.Domain.Entities.Product>());
     }
 
     [HttpGet]

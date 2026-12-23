@@ -870,4 +870,34 @@
   <data name="CompanyContactPrepareNote" xml:space="preserve">
     <value>For a more precise quote, have the product name, part number or equipment model ready.</value>
   </data>
+  <data name="Trading" xml:space="preserve">
+    <value>Trading</value>
+  </data>
+  <data name="SteamBoiler" xml:space="preserve">
+    <value>Steam boilers</value>
+  </data>
+  <data name="HotWaterBoiler" xml:space="preserve">
+    <value>Hot water boilers</value>
+  </data>
+  <data name="ThermalOilBoiler" xml:space="preserve">
+    <value>Thermal oil boilers</value>
+  </data>
+  <data name="WaterSoftener" xml:space="preserve">
+    <value>Water softeners</value>
+  </data>
+  <data name="SandFilter" xml:space="preserve">
+    <value>Sand filters</value>
+  </data>
+  <data name="StorageTanks" xml:space="preserve">
+    <value>Storage tanks</value>
+  </data>
+  <data name="IronAndSteel" xml:space="preserve">
+    <value>Iron and steel</value>
+  </data>
+  <data name="Cement" xml:space="preserve">
+    <value>Cement</value>
+  </data>
+  <data name="Stone" xml:space="preserve">
+    <value>Stone</value>
+  </data>
 </root>

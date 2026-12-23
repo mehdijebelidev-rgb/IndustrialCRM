@@ -340,7 +340,7 @@ body {
 
     .sanayi-header .navbar-nav {
         margin-inline: auto !important;
-        gap: 2.25rem !important;
+        gap: clamp(0.5rem, 2vw, 2rem);
     }
 }
 
@@ -360,73 +360,192 @@ body {
         border-color: #525252;
     }
 
-/* =========================================
-   دراپ‌داون معرفی شرکت (Hover در دسکتاپ)
-   ========================================= */
+.sanayi-dropdown {
+    position: relative;
+}
+
+.sanayi-dropdown > button.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: transparent;
+    border: 0;
+}
+
+.sanayi-dropdown > button::after,
+.sanayi-dropdown-item::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 180ms ease;
+}
+
+.sanayi-header .sanayi-dropdown > button[aria-expanded="true"] {
+    color: var(--sanayi-gold) !important;
+}
+
+.sanayi-dropdown > button[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
 .sanayi-dropdown-menu {
-    background-color: #161616;
-    border: 1px solid #2f2f2f;
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: 14px;
+    background: #191a1c;
+    border: 1px solid #36373a;
     border-top: 2px solid var(--sanayi-gold);
-    border-radius: 10px;
-    padding: 0.45rem;
-    min-width: 15.5rem;
-    margin-top: 0.35rem;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 16px 36px #0005, 0 4px 10px #0003;
+}
+
+.sanayi-dropdown > [aria-expanded="true"] + .sanayi-dropdown-menu {
+    display: grid;
+    gap: 0.18rem;
+    animation: sanayi-menu-in 160ms ease-out;
+}
+
+@keyframes sanayi-menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
 }
 
 .sanayi-dropdown-item {
-    color: #e5e5e5 !important;
-    font-size: 0.9rem;
-    font-weight: 500;
-    border-radius: 7px;
-    padding: 0.55rem 0.8rem;
     display: flex;
     align-items: center;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    gap: 0.85rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 9px;
+    color: #f3f4f6;
+    font-size: 0.94rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 150ms ease, background-color 150ms ease;
 }
 
-    .sanayi-dropdown-item:hover,
-    .sanayi-dropdown-item:focus {
-        background-color: #232323;
-        color: var(--sanayi-gold) !important;
-    }
+.sanayi-dropdown-item .crm-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.47rem;
+    border-radius: 9px;
+    background: #312e22;
+    color: var(--sanayi-gold);
+    transition: background-color 150ms ease, color 150ms ease;
+}
 
-    .sanayi-dropdown-item i {
-        color: var(--sanayi-gold);
-        font-size: 1rem;
-    }
+.sanayi-dropdown-item::after {
+    margin-inline-start: auto;
+    margin-inline-end: 0.35rem;
+    color: #94979c;
+    transform: rotate(135deg);
+}
+
+[dir="ltr"] .sanayi-dropdown-item::after {
+    transform: rotate(-45deg);
+}
+
+.sanayi-dropdown-item:is(:hover, :focus-visible) {
+    background: #2b2c2f;
+    color: var(--sanayi-gold);
+}
+
+.sanayi-dropdown-item:is(:hover, :focus-visible) .crm-icon {
+    background: var(--sanayi-gold);
+    color: var(--sanayi-bg);
+}
+
+.sanayi-dropdown-item:is(:hover, :focus-visible)::after {
+    color: var(--sanayi-gold);
+}
+
+.sanayi-header .navbar-nav :focus-visible {
+    outline: 2px solid var(--sanayi-gold);
+    outline-offset: 1px;
+}
 
 @media (min-width: 992px) {
-    .sanayi-header .sanayi-dropdown {
-        position: relative;
+    .sanayi-dropdown-menu {
+        position: absolute;
+        z-index: 1;
+        inset-inline-start: -0.5rem;
+        top: calc(100% + 0.65rem);
+        width: 18rem;
+        max-height: calc(100dvh - 6rem);
+        overflow-y: auto;
     }
 
-        .sanayi-header .sanayi-dropdown::after {
-            content: "";
-            position: absolute;
-            inset-inline: 0;
-            top: 100%;
-            height: 0.65rem;
-        }
+    /* Keep the pointer inside the dropdown as it crosses the gap. */
+    .sanayi-dropdown:has([aria-expanded="true"])::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        top: 100%;
+        height: 0.7rem;
+    }
+}
 
-        .sanayi-header .sanayi-dropdown:hover > .dropdown-menu,
-        .sanayi-header .sanayi-dropdown:focus-within > .dropdown-menu {
-            display: block;
-            margin-top: 0.45rem;
-        }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .sanayi-header .navbar-nav {
+        gap: 0.3rem;
+    }
 
-        .sanayi-header .sanayi-dropdown:hover > .nav-link,
-        .sanayi-header .sanayi-dropdown:focus-within > .nav-link {
-            color: var(--sanayi-gold) !important;
-        }
+    .sanayi-header .navbar-nav .nav-link {
+        padding-inline: 0.35rem;
+    }
+
+    .sanayi-header .sanayi-brand-subtitle {
+        max-width: 8rem;
+        white-space: normal;
+    }
 }
 
 @media (max-width: 991.98px) {
+    .sanayi-header .navbar-nav {
+        gap: 0.5rem;
+    }
+
+    .sanayi-header .navbar-collapse {
+        max-height: calc(100dvh - 7rem);
+        overflow-y: auto;
+    }
+
+    .sanayi-dropdown > button.nav-link {
+        width: 100%;
+        justify-content: space-between;
+        min-height: 44px;
+        padding-inline-end: 1rem;
+    }
+
     .sanayi-dropdown-menu {
-        background-color: #1b1b1b;
-        border-color: #2a2a2a;
+        margin-block: 0.3rem 0.5rem;
         box-shadow: none;
-        margin-top: 0.25rem;
-        margin-bottom: 0.5rem;
+    }
+
+    .sanayi-dropdown-item {
+        padding-block: 0.4rem;
+    }
+
+    .sanayi-header .navbar-brand {
+        min-width: 0;
+        max-width: calc(100% - 5.25rem);
+        white-space: normal;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sanayi-dropdown > [aria-expanded="true"] + .sanayi-dropdown-menu {
+        animation: none;
+    }
+
+    .sanayi-dropdown > button::after,
+    .sanayi-dropdown-item,
+    .sanayi-dropdown-item .crm-icon {
+        transition: none;
     }
 }
