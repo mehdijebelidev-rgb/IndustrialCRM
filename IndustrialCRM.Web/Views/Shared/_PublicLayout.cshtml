@@ -30,75 +30,92 @@
                     </div>
                 </a>
 
-                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#sanayiMainNav"
-                        aria-controls="sanayiMainNav" aria-expanded="false" aria-label="@T["ToggleNavigation"]">
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#sanayiMainNav"
+                        aria-controls="sanayiMainNav" aria-haspopup="dialog" aria-label="@T["ToggleNavigation"]">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="collapse navbar-collapse" id="sanayiMainNav">
-                    <ul class="navbar-nav mx-lg-auto my-2 my-lg-0">
-                        @foreach (var group in new[] { (Key: "Products", Items: CatalogMenu.Products), (Key: "Trading", Items: CatalogMenu.Trading) })
-                        {
+                <div class="offcanvas offcanvas-start" tabindex="-1" id="sanayiMainNav" aria-labelledby="sanayiMainNavTitle">
+                    <div class="offcanvas-header">
+                        <h2 class="offcanvas-title fs-5" id="sanayiMainNavTitle">@T["MainMenu"]</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="@T["CloseMenu"]"></button>
+                    </div>
+                    <div class="offcanvas-body align-items-lg-center">
+                        <ul class="navbar-nav mx-lg-auto">
+                            @foreach (var group in new[] { (Key: "Products", Icon: "package", Items: CatalogMenu.Products), (Key: "Trading", Icon: "trade", Items: CatalogMenu.Trading) })
+                            {
+                                <li class="nav-item sanayi-dropdown">
+                                    <button type="button" class="nav-link" id="@(group.Key)Dropdown"
+                                            aria-expanded="false" aria-controls="@(group.Key)Menu">
+                                        <partial name="_CrmIcon" model="group.Icon" />
+                                        @T[group.Key]
+                                    </button>
+                                    <ul class="sanayi-dropdown-menu" id="@(group.Key)Menu" aria-labelledby="@(group.Key)Dropdown">
+                                        @foreach (var item in group.Items)
+                                        {
+                                            <li>
+                                                <a class="sanayi-dropdown-item" asp-controller="Products" asp-action="Category" asp-route-slug="@item.Slug">
+                                                    <partial name="_CrmIcon" model="item.Icon" />
+                                                    <span>@T[item.TitleKey]</span>
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </li>
+                            }
+
                             <li class="nav-item sanayi-dropdown">
-                                <button type="button" class="nav-link" id="@(group.Key)Dropdown"
-                                        aria-expanded="false" aria-controls="@(group.Key)Menu">
-                                    @T[group.Key]
+                                <button type="button" class="nav-link" id="companyIntroDropdown"
+                                        aria-expanded="false" aria-controls="companyIntroMenu">
+                                    <partial name="_CrmIcon" model="@("factory")" />
+                                    @T["CompanyIntro"]
                                 </button>
-                                <ul class="sanayi-dropdown-menu" id="@(group.Key)Menu" aria-labelledby="@(group.Key)Dropdown">
-                                    @foreach (var item in group.Items)
-                                    {
-                                        <li>
-                                            <a class="sanayi-dropdown-item" asp-controller="Products" asp-action="Category" asp-route-slug="@item.Slug">
-                                                <partial name="_CrmIcon" model="item.Icon" />
-                                                <span>@T[item.TitleKey]</span>
-                                            </a>
-                                        </li>
-                                    }
+                                <ul class="sanayi-dropdown-menu" id="companyIntroMenu" aria-labelledby="companyIntroDropdown">
+                                    <li>
+                                        <a class="sanayi-dropdown-item" asp-controller="Company" asp-action="About">
+                                            <partial name="_CrmIcon" model="@("building")" />
+                                            <span>@T["About"]</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="sanayi-dropdown-item" asp-controller="Company" asp-action="Certificates">
+                                            <partial name="_CrmIcon" model="@("award")" />
+                                            <span>@T["CertificatesAndAppreciations"]</span>
+                                        </a>
+                                    </li>
                                 </ul>
                             </li>
-                        }
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Company" asp-action="Contact">
+                                    <partial name="_CrmIcon" model="@("phone")" />
+                                    @T["CompanyContactPageTitle"]
+                                </a>
+                            </li>
+                        </ul>
 
-                        <li class="nav-item sanayi-dropdown">
-                            <button type="button" class="nav-link" id="companyIntroDropdown"
-                                    aria-expanded="false" aria-controls="companyIntroMenu">
-                                @T["CompanyIntro"]
-                            </button>
-                            <ul class="sanayi-dropdown-menu" id="companyIntroMenu" aria-labelledby="companyIntroDropdown">
-                                <li>
-                                    <a class="sanayi-dropdown-item" asp-controller="Company" asp-action="About">
-                                        <partial name="_CrmIcon" model="@("building")" />
-                                        <span>@T["About"]</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="sanayi-dropdown-item" asp-controller="Company" asp-action="Certificates">
-                                        <partial name="_CrmIcon" model="@("award")" />
-                                        <span>@T["CertificatesAndAppreciations"]</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Company" asp-action="Contact">@T["Contact"]</a>
-                        </li>
-                    </ul>
-
-                    <div class="d-flex flex-wrap align-items-center gap-2 gap-xl-3 ms-lg-2 sanayi-actions-group">
-                        @if (isAuthenticated)
-                        {
-                            <form asp-controller="Login" asp-action="Logout" method="post" class="m-0">
-                                <button type="submit" class="btn sanayi-btn-primary d-inline-flex align-items-center gap-2">
-                                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                                    <span>@T["SignOut"]</span>
-                                </button>
-                            </form>
-                        }
-                        else
-                        {
-                            <a asp-controller="Login" asp-action="Index" class="btn sanayi-btn-outline">@T["SignIn"]</a>
-                            <a asp-controller="Login" asp-action="Register" class="btn sanayi-btn-primary">@T["Register"]</a>
-                        }
-                        <partial name="_LanguagePicker" />
+                        <div class="d-flex flex-wrap align-items-center gap-2 gap-xl-3 ms-lg-2 sanayi-actions-group">
+                            @if (isAuthenticated)
+                            {
+                                <form asp-controller="Login" asp-action="Logout" method="post" class="m-0">
+                                    <button type="submit" class="btn sanayi-btn-primary">
+                                        <partial name="_CrmIcon" model="@("logout")" />
+                                        <span>@T["SignOut"]</span>
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <a asp-controller="Login" asp-action="Index" class="btn sanayi-btn-outline">
+                                    <partial name="_CrmIcon" model="@("login")" />
+                                    @T["SignIn"]
+                                </a>
+                                <a asp-controller="Login" asp-action="Register" class="btn sanayi-btn-primary">
+                                    <partial name="_CrmIcon" model="@("register")" />
+                                    @T["Register"]
+                                </a>
+                            }
+                            <partial name="_LanguagePicker" />
+                        </div>
                     </div>
                 </div>
             </div>

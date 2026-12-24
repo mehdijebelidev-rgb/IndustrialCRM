@@ -1,8 +1,13 @@
 (() => {
     const nav = document.getElementById("sanayiMainNav");
+    const header = nav.closest("header");
     const desktop = window.matchMedia("(min-width: 992px)");
     let activeButton = null;
     let closeTimer;
+
+    new ResizeObserver(() => {
+        header.style.setProperty("--sanayi-header-height", `${header.getBoundingClientRect().height}px`);
+    }).observe(header);
 
     function setMenu(button) {
         clearTimeout(closeTimer);
@@ -59,6 +64,6 @@
             setMenu(null);
         }
     });
-    nav.addEventListener("hide.bs.collapse", () => setMenu(null));
+    nav.addEventListener("hide.bs.offcanvas", () => setMenu(null));
     desktop.addEventListener("change", () => setMenu(null));
 })();

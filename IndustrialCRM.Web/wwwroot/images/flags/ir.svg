@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 120">
+  <defs>
+    <pattern id="band" width="19.09" height="6" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#fff" stroke-width=".8" d="M.6 1h10.8M.6 5V3H4v2h3V3h4.4v2H9M13 1v4h5V1m-2.5 0v4"/>
+    </pattern>
+    <path id="half" d="M2-13C14-6 10 13-6 14 9 16 19-4 2-13ZM6-12C16-9 19 2 11 10 15 1 13-7 6-12ZM0-15Q2-12 5-15 4-11 0-13Z"/>
+  </defs>
+  <rect width="210" height="120" fill="#fff"/>
+  <path fill="#239f40" d="M0 0h210v40H0z"/>
+  <path fill="#da0000" d="M0 80h210v40H0z"/>
+  <rect width="210" height="6" transform="translate(0 34)" fill="url(#band)"/>
+  <rect width="210" height="6" transform="translate(0 80)" fill="url(#band)"/>
+  <g transform="translate(105 60)" fill="#da0000">
+    <use href="#half"/>
+    <use href="#half" transform="scale(-1 1)"/>
+    <path d="M0-12 2-10 1.5 13 0 16-1.5 13-2-10Z"/>
+  </g>
+</svg>

@@ -42,7 +42,7 @@
     .sanayi-header .container,
     .sanayi-header .container-fluid {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: flex-start;
         gap: 0.75rem;
@@ -103,12 +103,25 @@
     margin-top: 2px;
 }
 
+.sanayi-header .navbar-nav .nav-link,
+.sanayi-actions-group .btn:not(.sanayi-lang-btn) {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+}
+
+.sanayi-header .nav-link .crm-icon,
+.sanayi-actions-group .crm-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
 .sanayi-header .navbar-nav .nav-link {
     color: var(--sanayi-navy) !important;
     font-size: 0.95rem;
     font-weight: 500;
     padding: 0.5rem 0.6rem;
-    white-space: nowrap;
     transition: color 0.2s ease;
 }
 
@@ -116,19 +129,14 @@
     .sanayi-header .navbar-nav .nav-link:focus-visible,
     .sanayi-header .navbar-nav .nav-link[aria-expanded="true"] {
         color: #176897 !important;
-        background: #e8f3fa;
-        border-radius: 8px;
+        background: var(--sanayi-highlight);
+        border-radius: 0;
     }
 
 @media (min-width: 992px) {
-    .sanayi-header .navbar-collapse {
-        display: flex !important;
-        align-items: center;
-    }
-
     .sanayi-header .navbar-nav {
         margin-inline: auto !important;
-        gap: clamp(0.5rem, 2vw, 2rem);
+        gap: clamp(0.5rem, 1.4vw, 2rem);
     }
 }
 
@@ -155,44 +163,29 @@
 }
 
 .sanayi-dropdown > button.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
+    text-align: start;
     background: transparent;
     border: 0;
-}
-
-.sanayi-dropdown > button::after,
-.sanayi-dropdown-item::after {
-    content: "";
-    width: 0.45rem;
-    height: 0.45rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: translateY(-2px) rotate(45deg);
-    transition: transform 180ms ease;
-}
-
-.sanayi-dropdown > button[aria-expanded="true"]::after {
-    transform: translateY(2px) rotate(225deg);
 }
 
 .sanayi-dropdown-menu {
     display: none;
     list-style: none;
     margin: 0;
-    padding: 0.5rem;
-    border-radius: 14px;
+    padding: 0;
     background: #fff;
     border: 1px solid var(--sanayi-line);
     border-top: 2px solid var(--sanayi-blue);
-    box-shadow: 0 12px 30px #06233742;
+    box-shadow: 0 8px 22px #10344d1a;
 }
 
 .sanayi-dropdown > [aria-expanded="true"] + .sanayi-dropdown-menu {
-    display: grid;
-    gap: 0.18rem;
+    display: block;
     animation: sanayi-menu-in 160ms ease-out;
+}
+
+.sanayi-dropdown-menu > li + li {
+    border-top: 1px solid var(--sanayi-surface);
 }
 
 @keyframes sanayi-menu-in {
@@ -205,30 +198,33 @@
 .sanayi-dropdown-item {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
-    padding: 0.55rem 0.65rem;
-    border-radius: 9px;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    border-inline-start: 3px solid transparent;
     color: var(--sanayi-navy);
     font-size: 0.94rem;
     font-weight: 500;
     text-decoration: none;
-    transition: color 150ms ease, background-color 150ms ease;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
 .sanayi-dropdown-item .crm-icon {
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0.47rem;
-    border-radius: 9px;
-    background: var(--sanayi-highlight);
+    flex-shrink: 0;
+    width: 1.35rem;
+    height: 1.35rem;
     color: var(--sanayi-blue);
-    transition: background-color 150ms ease, color 150ms ease;
 }
 
 .sanayi-dropdown-item::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
     margin-inline-start: auto;
-    margin-inline-end: 0.35rem;
-    color: #94979c;
+    color: #7893a5;
     transform: rotate(135deg);
 }
 
@@ -237,13 +233,9 @@
 }
 
 .sanayi-dropdown-item:is(:hover, :focus-visible) {
+    border-inline-start-color: var(--sanayi-blue);
     background: var(--sanayi-highlight);
     color: var(--sanayi-blue);
-}
-
-.sanayi-dropdown-item:is(:hover, :focus-visible) .crm-icon {
-    background: var(--sanayi-blue);
-    color: #fff;
 }
 
 .sanayi-dropdown-item:is(:hover, :focus-visible)::after {
@@ -252,14 +244,14 @@
 
 .sanayi-header .navbar-nav :focus-visible {
     outline: 2px solid var(--sanayi-blue);
-    outline-offset: 1px;
+    outline-offset: -2px;
 }
 
 @media (min-width: 992px) {
     .sanayi-dropdown-menu {
         position: absolute;
         z-index: 1;
-        inset-inline-start: -0.5rem;
+        inset-inline-start: 0;
         top: calc(100% + 0.65rem);
         width: 18rem;
         max-height: calc(100dvh - 6rem);
@@ -276,13 +268,18 @@
     }
 }
 
-@media (min-width: 992px) and (max-width: 1199.98px) {
+@media (min-width: 992px) and (max-width: 1279.98px) {
     .sanayi-header .navbar-nav {
         gap: 0.3rem;
     }
 
     .sanayi-header .navbar-nav .nav-link {
+        gap: 0.3rem;
         padding-inline: 0.35rem;
+    }
+
+    .sanayi-actions-group .btn:not(.sanayi-lang-btn) {
+        padding-inline: 0.7rem;
     }
 
     .sanayi-header .sanayi-brand-subtitle {
@@ -296,25 +293,55 @@
         gap: 0.5rem;
     }
 
-    .sanayi-header .navbar-collapse {
-        max-height: calc(100dvh - 7rem);
-        overflow-y: auto;
+    .sanayi-header .offcanvas,
+    .sanayi-header .offcanvas-backdrop {
+        top: var(--sanayi-header-height, 0);
+        height: auto;
+        bottom: 0;
+    }
+
+    .sanayi-header .offcanvas {
+        --bs-offcanvas-width: min(21rem, 90vw);
+        --bs-offcanvas-color: var(--sanayi-navy);
+    }
+
+    .sanayi-header .offcanvas-header {
+        background: var(--sanayi-surface);
+        border-bottom: 1px solid var(--sanayi-line);
+    }
+
+    .sanayi-actions-group > .btn,
+    .sanayi-actions-group > form:not(.dropdown) {
+        flex: 1 0 auto;
+    }
+
+    .sanayi-actions-group > .dropdown {
+        margin-inline-start: auto !important;
+    }
+
+    .sanayi-actions-group .sanayi-btn-primary,
+    .sanayi-actions-group .sanayi-btn-outline {
+        justify-content: center;
+        padding-inline: 0.45rem;
+    }
+
+    .sanayi-actions-group form .sanayi-btn-primary {
+        width: 100%;
     }
 
     .sanayi-dropdown > button.nav-link {
         width: 100%;
-        justify-content: space-between;
         min-height: 44px;
-        padding-inline-end: 1rem;
     }
 
     .sanayi-dropdown-menu {
-        margin-block: 0.3rem 0.5rem;
+        margin-bottom: 0.5rem;
+        border-top: 0;
         box-shadow: none;
     }
 
     .sanayi-dropdown-item {
-        padding-block: 0.4rem;
+        padding: 0.55rem 0.75rem;
     }
 
     .sanayi-header .navbar-brand {
@@ -329,9 +356,7 @@
         animation: none;
     }
 
-    .sanayi-dropdown > button::after,
-    .sanayi-dropdown-item,
-    .sanayi-dropdown-item .crm-icon {
+    .sanayi-dropdown-item {
         transition: none;
     }
 }

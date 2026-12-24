@@ -125,18 +125,23 @@ body {
     --bs-dropdown-border-color: var(--sanayi-line);
 }
 
-.bfz-lang-flag {
-    width: 26px;
-    height: 18px;
-    object-fit: cover;
+.bfz-lang-flag,
+.bfz-lang-flag-sm {
     display: block;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 2px;
+    outline: 1px solid rgb(16 52 77 / 15%);
+}
+
+.bfz-lang-flag {
+    width: 30px;
+    height: 18px;
 }
 
 .bfz-lang-flag-sm {
-    width: 22px;
-    height: 15px;
-    object-fit: cover;
-    flex-shrink: 0;
+    width: 24px;
+    height: 14px;
 }
 
 .sanayi-btn-primary {
