@@ -6,10 +6,17 @@ using Microsoft.AspNetCore.Mvc;
 namespace IndustrialCRM.Web.Controllers;
 
 [Authorize(Roles = AppRoles.Administrator)]
-public class AdminController(IAccountDirectory accounts) : Controller
+public class AdminController(IAccountDirectory accounts, IProductService products) : Controller
 {
     [HttpGet]
     public IActionResult Index() => View();
+
+    [HttpGet]
+    public async Task<IActionResult> Pricing(CancellationToken cancellationToken)
+    {
+        var rows = await products.ListPricingAsync(cancellationToken);
+        return View(PricingViewModel.FromRows(rows));
+    }
 
     [HttpGet]
     public async Task<IActionResult> Customers(CancellationToken cancellationToken)

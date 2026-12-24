@@ -1,0 +1,132 @@
+@using System.Globalization
+@model PricingViewModel
+@{
+    ViewData["Title"] = "قیمت‌گذاری";
+    var tabs = new[]
+    {
+        (Id: "products", Title: "محصولات", Icon: "package", Rows: Model.Products),
+        (Id: "trading", Title: "بازرگانی", Icon: "trade", Rows: Model.Trading)
+    };
+    var persian = CultureInfo.GetCultureInfo("fa-IR");
+    var tehran = TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran");
+    static string Digits(string text) =>
+        string.Concat(text.Select(c => char.IsAsciiDigit(c) ? (char)('۰' + c - '0') : c));
+    string Amount(decimal price) => Digits(price.ToString("#,0.##", persian));
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/admin-pricing.css" asp-append-version="true" />
+}
+
+<h1 class="crm-page-title">@ViewData["Title"]</h1>
+<section class="pricing" aria-label="قیمت کالاها">
+    <div class="pricing-tabs" role="tablist" aria-label="گروه کالا">
+        @foreach (var tab in tabs)
+        {
+            var active = tab.Id == "products";
+            <button type="button" class="@(active ? "active" : "")" id="@(tab.Id)-tab"
+                    role="tab" data-bs-toggle="tab" data-bs-target="#@(tab.Id)-panel"
+                    aria-controls="@(tab.Id)-panel" aria-selected="@(active ? "true" : "false")">
+                <partial name="_CrmIcon" model="tab.Icon" />
+                @tab.Title
+                <span>@Digits(tab.Rows.Count.ToString())</span>
+            </button>
+        }
+    </div>
+    <div class="tab-content">
+        @foreach (var tab in tabs)
+        {
+            <div class="tab-pane @(tab.Id == "products" ? "active" : "")" role="tabpanel"
+                 id="@(tab.Id)-panel" aria-labelledby="@(tab.Id)-tab" tabindex="0">
+                @if (tab.Rows.Count == 0)
+                {
+                    <p class="pricing-empty">هنوز کالایی در بخش @tab.Title ثبت نشده است.</p>
+                }
+                else
+                {
+                    <div class="pricing-tools">
+                        <label class="pricing-search">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input type="search" placeholder="جست‌وجوی نام، کد یا دسته‌بندی کالا"
+                                   aria-label="جست‌وجو در @tab.Title" />
+                        </label>
+                        <span>قیمت‌ها به تومان</span>
+                    </div>
+                    <table class="pricing-table" aria-label="قیمت کالاهای @tab.Title">
+                        <thead>
+                            <tr>
+                                <th scope="col">نام و کد کالا</th>
+                                <th scope="col">دسته‌بندی</th>
+                                <th scope="col">قیمت فعلی</th>
+                                <th scope="col">آخرین تغییر قیمت</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in tab.Rows)
+                            {
+                                <tr>
+                                    <th scope="row">
+                                        @row.Title
+                                        <small><bdi dir="ltr">@row.Code</bdi></small>
+                                    </th>
+                                    <td>@row.CategoryTitle</td>
+                                    <td>
+                                        <span class="pricing-label">قیمت فعلی</span>
+                                        @if (row.Price is decimal price)
+                                        {
+                                            <strong>@Amount(price)</strong>
+                                            <small>هر @row.Unit</small>
+                                        }
+                                        else
+                                        {
+                                            <span class="pricing-muted">بدون قیمت</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="pricing-label">آخرین تغییر قیمت</span>
+                                        @if (row.LastChangedAt is DateTime changedAt)
+                                        {
+                                            var utc = DateTime.SpecifyKind(changedAt, DateTimeKind.Utc);
+                                            var local = TimeZoneInfo.ConvertTimeFromUtc(utc, tehran);
+                                            <time dir="ltr" datetime="@utc.ToString("O")">@Digits(local.ToString("yyyy/MM/dd HH:mm", persian))</time>
+                                            @if (row.PriceDifference is decimal difference && difference != 0)
+                                            {
+                                                <small class="@(difference > 0 ? "pricing-up" : "pricing-down")">
+                                                    @(difference > 0 ? "افزایش" : "کاهش") @Amount(Math.Abs(difference)) تومان
+                                                </small>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="pricing-muted">ثبت نشده</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <p class="pricing-empty" role="status" hidden>کالایی با این مشخصات پیدا نشد.</p>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".pricing-search input").forEach(input => {
+            const panel = input.closest(".tab-pane");
+            const empty = panel.querySelector(".pricing-empty");
+            const normalize = text => text.toLowerCase().replaceAll("ي", "ی").replaceAll("ك", "ک")
+                .replace(/[۰-۹]/g, digit => digit.charCodeAt(0) - 1776).replace(/[\s\u200c]+/g, "");
+            const rows = Array.from(panel.querySelectorAll("tbody tr"), row => ({
+                row, text: normalize(row.cells[0].textContent + row.cells[1].textContent)
+            }));
+            input.addEventListener("input", () => {
+                const query = normalize(input.value);
+                for (const { row, text } of rows) row.hidden = !text.includes(query);
+                empty.hidden = rows.some(({ row }) => !row.hidden);
+            });
+        });
+    </script>
+}

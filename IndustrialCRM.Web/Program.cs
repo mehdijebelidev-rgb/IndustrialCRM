@@ -2,13 +2,16 @@ using IndustrialCRM.Application.Services;
 using IndustrialCRM.ApplicationContract.Interfaces;
 using IndustrialCRM.Domain.Entities.User;
 using IndustrialCRM.Infrastructure.Persistence;
+using IndustrialCRM.Web;
 using IndustrialCRM.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("Crm")
+using var localSession = LocalDemoDatabase.TrackSession(builder.Environment, builder.Configuration);
+var demo = LocalDemoDatabase.Resolve(builder.Environment, builder.Configuration);
+var connectionString = demo?.ConnectionString ?? builder.Configuration.GetConnectionString("Crm")
     ?? $"Data Source={Path.Combine(builder.Environment.ContentRootPath, "industrialcrm.db")}";
 
 builder.Services.AddDbContext<CrmDbContext>(options => options.UseSqlite(connectionString));
@@ -46,6 +49,12 @@ await using (var scope = app.Services.CreateAsyncScope())
 {
     await scope.ServiceProvider.GetRequiredService<CrmDbContext>().Database.MigrateAsync();
     await IndustrialCRM.Web.DatabaseSeed.RunAsync(scope.ServiceProvider, app.Configuration, app.Environment);
+}
+
+if (demo is not null)
+{
+    demo.RememberAfterSeed();
+    app.Logger.LogInformation("Local demo database: {FileName}", Path.GetFileName(demo.PathName));
 }
 
 if (seedOnly)

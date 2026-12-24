@@ -1,14 +1,9 @@
 @echo off
 setlocal
 set "CRM_PROJECT=%~dp0..\IndustrialCRM.Web\IndustrialCRM.Web.csproj"
-set "CRM_DEMO_STATE=%~dp0.last-demo-db"
 
 if "%~1"=="" (
-    if exist "%CRM_DEMO_STATE%" (
-        powershell.exe -NoProfile -Command "$db = Get-Content -LiteralPath $env:CRM_DEMO_STATE -Raw; $env:ConnectionStrings__Crm = 'Data Source=' + $db.Trim(); & dotnet run --project $env:CRM_PROJECT --launch-profile http; exit $LASTEXITCODE"
-    ) else (
-        dotnet run --project "%CRM_PROJECT%" --launch-profile http
-    )
+    dotnet run --project "%CRM_PROJECT%" --launch-profile http
     exit /b
 )
 

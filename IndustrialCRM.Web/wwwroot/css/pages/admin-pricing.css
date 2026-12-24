@@ -1,0 +1,132 @@
+.pricing {
+    margin-top: 1.4rem;
+    background: var(--industrial-panel);
+    border: 1px solid var(--industrial-border);
+    border-radius: 15px;
+    overflow: hidden;
+    font-size: .94rem;
+}
+
+.pricing-tabs, .pricing-tabs button, .pricing-tools, .pricing-search {
+    display: flex;
+    align-items: center;
+}
+
+.pricing-tabs {
+    padding-inline: 1rem;
+    border-bottom: 1px solid var(--industrial-border);
+}
+
+.pricing-tabs button {
+    justify-content: center;
+    gap: .55rem;
+    padding: 1rem 1.25rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--industrial-muted);
+    font-weight: 600;
+}
+
+.pricing-tabs button.active {
+    color: var(--industrial-accent);
+    border-bottom-color: currentColor;
+}
+
+.pricing-tabs button:hover, .pricing-tabs .active span, .pricing-table tbody tr:hover {
+    background: var(--industrial-accent-bg);
+}
+
+.pricing-tabs .crm-icon { width: 1.25rem; height: 1.25rem; }
+.pricing-tabs span {
+    background: var(--industrial-head);
+    border-radius: 1rem;
+    padding: .08rem .55rem;
+    font-size: .8rem;
+}
+
+.pricing-tools {
+    justify-content: space-between;
+    gap: .75rem;
+    padding: 1.1rem 1.4rem;
+    color: var(--industrial-muted);
+    font-size: .88rem;
+}
+
+.pricing-search {
+    width: min(100%, 22rem);
+    gap: .7rem;
+    padding: .55rem .85rem;
+    border: 1px solid var(--industrial-border);
+    border-radius: .55rem;
+}
+
+.pricing-search:focus-within { border-color: var(--industrial-accent); }
+.pricing-search input {
+    min-width: 0;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: var(--industrial-ink);
+}
+
+.pricing-table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+}
+
+.pricing-table th, .pricing-table td {
+    padding: .95rem clamp(.8rem, 1.6vw, 1.5rem);
+    border-top: 1px solid var(--industrial-border);
+    text-align: start;
+}
+
+.pricing-table th { font-weight: 600; }
+.pricing-table thead {
+    background: var(--industrial-head);
+    font-size: .88rem;
+}
+
+.pricing-table tbody tr:nth-child(even):not(:hover) { background: var(--industrial-alt); }
+.pricing-table tbody th { overflow-wrap: anywhere; }
+.pricing-table strong { font-size: 1.05rem; }
+.pricing-table time { display: inline-block; white-space: nowrap; }
+.pricing-table small {
+    display: block;
+    margin-top: .2rem;
+    font-weight: 400;
+}
+
+.pricing-muted, .pricing-label, .pricing-table small, .pricing-empty, .pricing-search input::placeholder {
+    color: var(--industrial-muted);
+}
+
+.pricing-table .pricing-down { color: var(--industrial-green); }
+.pricing-table .pricing-up { color: #aa460c; }
+[data-admin-theme="dark"] .pricing-table .pricing-up { color: #ffc08c; }
+.pricing-empty { margin: 0; padding: 2rem 1rem; text-align: center; }
+.pricing-label { display: none; }
+
+@media (max-width: 767.98px) {
+    .pricing-tabs { padding: 0; }
+    .pricing-tabs button { flex: 1; padding: .85rem .25rem; gap: .35rem; }
+    .pricing-tools { flex-direction: column; align-items: start; padding: 1rem; }
+    .pricing-search { width: 100%; }
+    .pricing-table, .pricing-table tbody { display: block; }
+    .pricing-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .pricing-table tbody tr:not([hidden]) {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: .25rem .75rem;
+        padding: 1rem;
+        border-top: 1px solid var(--industrial-border);
+    }
+
+    .pricing-table th, .pricing-table td { border: 0; padding: 0; }
+    .pricing-table tbody th, .pricing-table td:first-of-type { grid-column: 1 / -1; }
+    .pricing-table td:first-of-type { color: var(--industrial-muted); font-size: .83rem; }
+    .pricing-table td:last-child { text-align: end; }
+    .pricing-table td { font-size: .87rem; overflow-wrap: anywhere; }
+    .pricing-label { display: block; margin: .55rem 0 .25rem; font-size: .78rem; }
+}

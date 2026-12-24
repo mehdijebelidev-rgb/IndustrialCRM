@@ -16,6 +16,7 @@ try {
     if ($SeedDemo) {
         $seedSettings = @{
             Seed__Demo = 'true'
+            Seed__NewDemo = 'true'
             Seed__AdminUsername = $AdminUsername
             Seed__AdminPassword = Read-Host 'Demo administrator password' -MaskInput
             Seed__DemoPassword = Read-Host 'Demo customer password' -MaskInput
