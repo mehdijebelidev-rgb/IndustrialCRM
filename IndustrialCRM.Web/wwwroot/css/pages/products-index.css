@@ -606,6 +606,120 @@
 @media (max-width: 575px) { .steel-track { --visible: 3; } }
 @media (max-width: 419px) { .steel-track { --visible: 2; } }
 
+.rebar-prices {
+    color: var(--sanayi-navy);
+    container-type: inline-size;
+}
+
+.rebar-toolbar,
+.rebar-toolbar h2,
+.rebar-source,
+.rebar-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.rebar-toolbar {
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.rebar-toolbar h2 {
+    font-weight: 850;
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.rebar-toolbar svg {
+    width: 30px;
+    color: var(--sanayi-blue);
+}
+
+.rebar-source {
+    margin-top: 0.25rem;
+    font-size: 0.82rem;
+    color: #536b7d;
+    row-gap: 0.2rem;
+}
+
+.rebar-prices a {
+    color: var(--sanayi-blue);
+    text-underline-offset: 3px;
+}
+
+.rebar-source span {
+    padding-inline-start: 0.65rem;
+    border-inline-start: 1px solid var(--sanayi-line);
+}
+
+.rebar-filters .form-select {
+    width: auto;
+    border-color: var(--sanayi-line);
+    font-size: 0.875rem;
+    color: var(--sanayi-navy);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rebar-list {
+    overflow: auto;
+    border: 1px solid var(--sanayi-line);
+    border-radius: 12px;
+}
+
+.rebar-list table {
+    width: 100%;
+    text-align: center;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.rebar-list thead {
+    background: var(--sanayi-navy);
+    color: white;
+}
+
+.rebar-list :is(th, td) {
+    padding: 0.85rem 1.1rem;
+}
+
+.rebar-list th:first-child {
+    text-align: start;
+    width: 38%;
+}
+
+.rebar-list tbody tr + tr {
+    border-top: 1px solid var(--sanayi-line);
+}
+
+.rebar-list small {
+    display: inline-block;
+    margin-inline-start: 0.6rem;
+    font-weight: 500;
+    color: #526a7c;
+}
+
+.rebar-list td:last-child {
+    background: var(--sanayi-surface);
+    color: var(--sanayi-blue);
+    font-weight: 850;
+}
+
+.rebar-list tbody tr:hover { background: var(--sanayi-highlight); }
+.rebar-list [role="status"] { text-align: center; margin: 1.5rem 0.5rem; }
+
+@container (max-width: 640px) {
+    .rebar-filters { width: 100%; gap: 0.4rem; flex-wrap: nowrap; }
+    .rebar-filters .form-select { flex: 1 1 auto; min-width: 0; font-size: 0.78rem; }
+    .rebar-list table { font-size: 0.79rem; }
+    .rebar-list :is(th, td) { padding: 0.65rem 0.25rem; }
+    .rebar-list th:first-child { width: 32%; padding-inline-start: 0.55rem; }
+    .rebar-list small { display: block; margin-inline-start: 0; }
+    .rebar-source { font-size: 0.75rem; }
+}
+
 .products-empty-state {
     background-color: var(--sanayi-surface);
     border: 1px dashed #d1d5db;

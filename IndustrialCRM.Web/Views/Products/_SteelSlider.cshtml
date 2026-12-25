@@ -1,6 +1,7 @@
 @model IReadOnlyList<IndustrialCRM.Domain.Entities.Product>
 @{
     var products = Model.ToLookup(product => product.Category.Slug);
+    var rebarSlug = (string?)ViewData["RebarSlug"];
     // Excluded groups must not reappear as custom cards when they have products.
     var categories = products.Select(group => group.First().Category)
         .Where(c => c.Slug is not ("steel-pipe" or "colored-sheet" or "gutter-profile")
@@ -12,7 +13,8 @@
     foreach (var item in CatalogMenu.SteelGroups)
     {
         var title = T[item.TitleKey].Value;
-        var category = categories.Find(c => c.Slug == item.Slug) ?? categories.Find(c => c.DisplayTitle() == title);
+        var slug = item.Slug == CatalogMenu.RebarSlug ? rebarSlug : item.Slug;
+        var category = categories.Find(c => c.Slug == slug) ?? categories.Find(c => c.DisplayTitle() == title);
         filters.Add((category?.Slug ?? item.Slug, category?.DisplayTitle() ?? title, item.Icon));
         if (category != null)
             categories.Remove(category);
@@ -29,7 +31,8 @@
             @foreach (var item in filters)
             {
                 <button type="button" class="steel-card" aria-pressed="false"
-                        data-filter="@item.Slug" data-count="@T["ItemCount", products[item.Slug].Count()]">
+                        data-filter="@item.Slug" data-count="@T["ItemCount", products[item.Slug].Count()]"
+                        aria-controls="@(item.Slug == rebarSlug ? "rebarPrices" : null)">
                     <partial name="_SteelIcon" model="item.Icon" />
                     <span>@item.Title</span>
                 </button>

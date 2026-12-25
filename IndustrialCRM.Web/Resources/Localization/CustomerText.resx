@@ -921,6 +921,60 @@
   <data name="Rebar" xml:space="preserve">
     <value>میلگرد</value>
   </data>
+  <data name="RebarPrices" xml:space="preserve">
+    <value>قیمت میلگرد</value>
+  </data>
+  <data name="RebarArchive" xml:space="preserve">
+    <value>آرشیو قیمت‌های {0}</value>
+  </data>
+  <data name="RebarAhan" xml:space="preserve">
+    <value>آهن‌صد</value>
+  </data>
+  <data name="RebarMarket" xml:space="preserve">
+    <value>بازار</value>
+  </data>
+  <data name="RebarPerKg" xml:space="preserve">
+    <value>تومان به ازای هر کیلوگرم</value>
+  </data>
+  <data name="RebarMill" xml:space="preserve">
+    <value>کارخانه</value>
+  </data>
+  <data name="AllMills" xml:space="preserve">
+    <value>همهٔ کارخانه‌ها</value>
+  </data>
+  <data name="AllSizes" xml:space="preserve">
+    <value>همهٔ سایزها</value>
+  </data>
+  <data name="RebarSize" xml:space="preserve">
+    <value>سایز</value>
+  </data>
+  <data name="RebarGrade" xml:space="preserve">
+    <value>آنالیز</value>
+  </data>
+  <data name="RebarItem" xml:space="preserve">
+    <value>نام محصول</value>
+  </data>
+  <data name="RebarPriceToman" xml:space="preserve">
+    <value>قیمت (تومان)</value>
+  </data>
+  <data name="RebarUpdated" xml:space="preserve">
+    <value>به‌روزرسانی</value>
+  </data>
+  <data name="ZagrosSteel" xml:space="preserve">
+    <value>صبا فولاد زاگرس</value>
+  </data>
+  <data name="EsfahanSteel" xml:space="preserve">
+    <value>ذوب آهن اصفهان</value>
+  </data>
+  <data name="HasanRood" xml:space="preserve">
+    <value>حسن رود گیلان</value>
+  </data>
+  <data name="RebarNoMatch" xml:space="preserve">
+    <value>برای این کارخانه و سایز قیمتی ثبت نشده است.</value>
+  </data>
+  <data name="RebarCount" xml:space="preserve">
+    <value>{0} ردیف قیمت</value>
+  </data>
   <data name="SteelBeam" xml:space="preserve">
     <value>تیرآهن</value>
   </data>

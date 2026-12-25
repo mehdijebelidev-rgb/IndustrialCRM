@@ -921,6 +921,60 @@
   <data name="Rebar" xml:space="preserve">
     <value>Rebar</value>
   </data>
+  <data name="RebarPrices" xml:space="preserve">
+    <value>Rebar prices</value>
+  </data>
+  <data name="RebarArchive" xml:space="preserve">
+    <value>Archived prices for {0}</value>
+  </data>
+  <data name="RebarAhan" xml:space="preserve">
+    <value>Ahan100</value>
+  </data>
+  <data name="RebarMarket" xml:space="preserve">
+    <value>Market</value>
+  </data>
+  <data name="RebarPerKg" xml:space="preserve">
+    <value>Tomans per kilogram</value>
+  </data>
+  <data name="RebarMill" xml:space="preserve">
+    <value>Mill</value>
+  </data>
+  <data name="AllMills" xml:space="preserve">
+    <value>All mills</value>
+  </data>
+  <data name="AllSizes" xml:space="preserve">
+    <value>All sizes</value>
+  </data>
+  <data name="RebarSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="RebarGrade" xml:space="preserve">
+    <value>Grade</value>
+  </data>
+  <data name="RebarItem" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="RebarPriceToman" xml:space="preserve">
+    <value>Price (tomans)</value>
+  </data>
+  <data name="RebarUpdated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="ZagrosSteel" xml:space="preserve">
+    <value>Saba Foolad Zagros</value>
+  </data>
+  <data name="EsfahanSteel" xml:space="preserve">
+    <value>Esfahan Steel</value>
+  </data>
+  <data name="HasanRood" xml:space="preserve">
+    <value>Hasan Rood Gilan</value>
+  </data>
+  <data name="RebarNoMatch" xml:space="preserve">
+    <value>No prices match this mill and size.</value>
+  </data>
+  <data name="RebarCount" xml:space="preserve">
+    <value>{0} prices</value>
+  </data>
   <data name="SteelBeam" xml:space="preserve">
     <value>Steel beam</value>
   </data>

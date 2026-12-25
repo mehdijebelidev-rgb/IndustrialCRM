@@ -1,3 +1,6 @@
+using IndustrialCRM.Domain.Entities;
+using IndustrialCRM.Web.Localization;
+
 namespace IndustrialCRM.Web.Models;
 
 public sealed record CatalogMenuItem(string Slug, string TitleKey, string Icon);
@@ -5,6 +8,14 @@ public sealed record CatalogMenuItem(string Slug, string TitleKey, string Icon);
 public static class CatalogMenu
 {
     public const string IronAndSteelSlug = "iron-and-steel";
+    public const string RebarSlug = "rebar";
+
+    public static string FindRebarSlug(IEnumerable<Product> products, string localizedTitle)
+    {
+        var groups = products.Select(p => p.Category).DistinctBy(c => c.Slug).ToArray();
+        return groups.Any(c => c.Slug == RebarSlug) ? RebarSlug
+            : groups.FirstOrDefault(c => c.Title.Trim() == "میلگرد" || c.DisplayTitle() == localizedTitle)?.Slug ?? RebarSlug;
+    }
 
     public static IReadOnlyList<CatalogMenuItem> Products { get; } =
     [
@@ -31,7 +42,7 @@ public static class CatalogMenu
         new("oiled-sheet", "OiledSheet", "roll"),
         new("steel-strip", "SteelStrip", "strip"),
         new("z-profile", "ZProfile", "z-profile"),
-        new("rebar", "Rebar", "rebar"),
+        new(RebarSlug, "Rebar", "rebar"),
         new("steel-beam", "SteelBeam", "beam"),
         new("scaffold-pipe", "ScaffoldPipe", "pipes")
     ];

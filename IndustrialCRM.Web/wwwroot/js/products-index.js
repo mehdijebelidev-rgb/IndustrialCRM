@@ -7,9 +7,32 @@
     const empty = catalog.querySelector(".products-empty-state");
     const track = catalog.querySelector(".steel-track");
     const clear = catalog.querySelector(".steel-clear");
+    const prices = catalog.querySelector("#rebarPrices");
+
+    function filterPrices() {
+        const mill = prices.querySelector('[name="mill"]').value;
+        const size = prices.querySelector('[name="size"]')?.value;
+        let visible = 0;
+        for (const row of prices.querySelectorAll("tbody tr")) {
+            const matches = (!mill || row.dataset.mill === mill) && (!size || row.dataset.size === size);
+            row.hidden = !matches;
+            if (!row.hidden) visible++;
+        }
+        prices.querySelector('[role="status"]').hidden = visible > 0;
+        count.textContent = prices.dataset.countTemplate.replace("#", visible.toLocaleString(document.documentElement.lang));
+    }
+
+    prices?.addEventListener("change", filterPrices);
 
     function applyFilter(selected) {
         const filter = selected?.dataset.filter ?? "all";
+        const showPrices = selected?.getAttribute("aria-controls") === "rebarPrices";
+        if (prices) {
+            prices.hidden = !showPrices;
+            if (!showPrices) {
+                for (const select of prices.querySelectorAll("select")) select.value = "";
+            }
+        }
         for (const button of buttons) {
             const active = button === selected;
             button.classList.toggle("active", active);
@@ -18,12 +41,13 @@
 
         let hasResults = false;
         for (const card of cards) {
-            const matches = filter === "all" || card.dataset.subcategory === filter;
+            const matches = !showPrices && (filter === "all" || card.dataset.subcategory === filter);
             card.classList.toggle("d-none", !matches);
             if (matches) hasResults = true;
         }
-        count.textContent = selected?.dataset.count ?? total;
-        empty.hidden = hasResults;
+        if (showPrices) filterPrices();
+        else count.textContent = selected?.dataset.count ?? total;
+        empty.hidden = hasResults || showPrices;
         if (clear) clear.hidden = filter === "all";
     }
 
