@@ -1,0 +1,49 @@
+@model string
+<svg width="38" height="36" viewBox="0 0 40 36" fill="none" stroke="currentColor"
+     stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    @switch (Model)
+    {
+        case "coil":
+            <g transform="rotate(-28 14 21)">
+                <ellipse cx="14" cy="21" rx="8" ry="13" />
+                <ellipse cx="14" cy="21" rx="5" ry="10" />
+                <ellipse cx="14" cy="21" rx="2.5" ry="6.5" />
+                <path d="M14 8h13a8 13 0 0 1 0 26H14" />
+            </g>
+            break;
+        case "plate":
+            <path d="m3 18 17-10 17 10-17 10zM3 18v3l17 10 17-10v-3M20 28v3" />
+            break;
+        case "corrugated":
+            <g transform="rotate(45 20 18)" stroke-width="1">
+                <path d="M5 10h3l2-3h4l2 3h3l2-3h4l2 3h3l2-3h3v18h-3l-2 3h-3l-2-3h-4l-2 3h-3l-2-3h-4l-2 3H5z" />
+                <path d="M8 10v18M10 7v18M14 7v18M16 10v18M19 10v18M21 7v18M25 7v18M27 10v18M30 10v18M32 7v18" />
+            </g>
+            break;
+        case "roll":
+            <circle cx="17" cy="17" r="15" />
+            <circle cx="17" cy="17" r="12" />
+            <circle cx="17" cy="17" r="8" />
+            <path d="M17 32h21" />
+            break;
+        case "strip":
+            <path d="M3 28 24 6h13L16 28zM3 28v2h13l21-22V6M16 28v2M23 18l9-10" />
+            break;
+        case "z-profile":
+            <path d="M6 20h7V3h8l12 11v2h-7v17h-8L6 22zM13 3l11 11h9M24 14v17h-6L6 20m12 11v2m-5-13 11 11" />
+            break;
+        case "rebar":
+            <g transform="rotate(-40 20 18)">
+                <ellipse cx="5" cy="18" rx="3" ry="6" />
+                <path d="M5 12h30a3 6 0 0 1 0 12H5M8 18h30M10 12l5 6-5 6m6-12 5 6-5 6m6-12 5 6-5 6m6-12 5 6-5 6" />
+            </g>
+            break;
+        case "beam":
+            <path d="M3 12h18v3h-7v14h7v3H3v-3h7V15H3zM3 12l15-9h18v3l-7 4v10h7v3l-15 9M21 12l15-9M21 15l8-5M21 29l15-9M14 29l15-9" />
+            break;
+        case "pipes":
+            <circle cx="7" cy="26" r="5" /><circle cx="17" cy="26" r="5" /><circle cx="12" cy="17" r="5" />
+            <path d="m4 22 3-2m2-7L25 3a5 5 0 0 1 7 6 5 5 0 0 1 4 11L20 30m-4-10L32 9m-11 14 15-10" />
+            break;
+    }
+</svg>

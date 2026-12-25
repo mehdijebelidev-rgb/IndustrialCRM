@@ -900,4 +900,43 @@
   <data name="Stone" xml:space="preserve">
     <value>سنگ</value>
   </data>
+  <data name="BlackSheet" xml:space="preserve">
+    <value>ورق سیاه</value>
+  </data>
+  <data name="ShedSheet" xml:space="preserve">
+    <value>ورق سوله</value>
+  </data>
+  <data name="CorrugatedSheet" xml:space="preserve">
+    <value>ورق کرکره</value>
+  </data>
+  <data name="OiledSheet" xml:space="preserve">
+    <value>ورق روغنی</value>
+  </data>
+  <data name="SteelStrip" xml:space="preserve">
+    <value>تسمه آهنی</value>
+  </data>
+  <data name="ZProfile" xml:space="preserve">
+    <value>پروفیل زد</value>
+  </data>
+  <data name="Rebar" xml:space="preserve">
+    <value>میلگرد</value>
+  </data>
+  <data name="SteelBeam" xml:space="preserve">
+    <value>تیرآهن</value>
+  </data>
+  <data name="ScaffoldPipe" xml:space="preserve">
+    <value>لوله داربستی</value>
+  </data>
+  <data name="SteelPlayback" xml:space="preserve">
+    <value>حرکت خودکار اسلایدر</value>
+  </data>
+  <data name="ClearFilter" xml:space="preserve">
+    <value>حذف فیلتر</value>
+  </data>
+  <data name="PreviousGroup" xml:space="preserve">
+    <value>گروه قبلی</value>
+  </data>
+  <data name="NextGroup" xml:space="preserve">
+    <value>گروه بعدی</value>
+  </data>
 </root>

@@ -900,4 +900,43 @@
   <data name="Stone" xml:space="preserve">
     <value>Stone</value>
   </data>
+  <data name="BlackSheet" xml:space="preserve">
+    <value>Hot-rolled sheet</value>
+  </data>
+  <data name="ShedSheet" xml:space="preserve">
+    <value>Roofing sheet</value>
+  </data>
+  <data name="CorrugatedSheet" xml:space="preserve">
+    <value>Corrugated sheet</value>
+  </data>
+  <data name="OiledSheet" xml:space="preserve">
+    <value>Cold-rolled sheet</value>
+  </data>
+  <data name="SteelStrip" xml:space="preserve">
+    <value>Steel strip</value>
+  </data>
+  <data name="ZProfile" xml:space="preserve">
+    <value>Z section</value>
+  </data>
+  <data name="Rebar" xml:space="preserve">
+    <value>Rebar</value>
+  </data>
+  <data name="SteelBeam" xml:space="preserve">
+    <value>Steel beam</value>
+  </data>
+  <data name="ScaffoldPipe" xml:space="preserve">
+    <value>Scaffold pipe</value>
+  </data>
+  <data name="SteelPlayback" xml:space="preserve">
+    <value>Automatic scrolling</value>
+  </data>
+  <data name="ClearFilter" xml:space="preserve">
+    <value>Clear filter</value>
+  </data>
+  <data name="PreviousGroup" xml:space="preserve">
+    <value>Previous group</value>
+  </data>
+  <data name="NextGroup" xml:space="preserve">
+    <value>Next group</value>
+  </data>
 </root>

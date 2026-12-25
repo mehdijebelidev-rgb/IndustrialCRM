@@ -1,8 +1,7 @@
 @model IReadOnlyList<IndustrialCRM.Domain.Entities.Product>
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
-    var subCategories = Model.Select(product => (product.Category.Slug, Title: product.Category.DisplayTitle()))
-        .Distinct().Prepend((Slug: "all", Title: T["AllItems"].Value)).ToArray();
+    var isSteel = ViewData["CategorySlug"] as string == CatalogMenu.IronAndSteelSlug;
 }
 
 @section Styles {
@@ -23,7 +22,18 @@
                         </h1>
                         <p class="products-page-count">
                             <i class="bi bi-layers ms-1"></i>
-                            <span>@T["ItemCount", Model.Count]</span>
+                            <span aria-live="polite">@T["ItemCount", Model.Count]</span>
+                            @if (isSteel)
+                            {
+                                <button type="button" class="steel-playback" aria-controls="steelTrack"
+                                        aria-label="@T["SteelPlayback"]" title="@T["SteelPlayback"]" aria-pressed="true" hidden>
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                        <path class="pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z" />
+                                        <path class="play-icon" d="M4 1.5 14 8 4 14.5Z" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="steel-clear" hidden>@T["ClearFilter"]</button>
+                            }
                         </p>
                     </div>
 
@@ -33,51 +43,58 @@
                     </a>
                 </div>
 
-                <!-- دکمه‌های فیلتر زیرگروه -->
-                <div class="products-filter-bar" role="tablist" aria-label="@T["FilterProducts"]">
-                    @for (var i = 0; i < subCategories.Length; i++)
-                    {
-                        var sub = subCategories[i];
-                        <button type="button"
-                                class="products-filter-btn @(i == 0 ? "active" : "")"
-                                data-filter="@sub.Slug">
-                            <i class="bi @(i == 0 ? "bi-funnel-fill" : "bi-tag")"></i>
-                            <span>@sub.Title</span>
-                        </button>
-                    }
-                </div>
+                @if (isSteel)
+                {
+                    <partial name="_SteelSlider" model="Model" />
+                }
+                else
+                {
+                    var subCategories = Model.GroupBy(product => product.Category.Slug)
+                        .Select(group => (Slug: group.Key, Title: group.First().Category.DisplayTitle(), Count: group.Count()))
+                        .Prepend((Slug: "all", Title: T["AllItems"].Value, Count: Model.Count));
+                    <div class="products-filter-bar" role="group" aria-label="@T["FilterProducts"]">
+                        @foreach (var sub in subCategories)
+                        {
+                            var all = sub.Slug == "all";
+                            <button type="button" class="products-filter-btn @(all ? "active" : "")"
+                                    aria-pressed="@(all ? "true" : "false")" data-filter="@sub.Slug" data-count="@T["ItemCount", sub.Count]">
+                                <i class="bi @(all ? "bi-funnel-fill" : "bi-tag")"></i>
+                                <span>@sub.Title</span>
+                            </button>
+                        }
+                    </div>
+                }
             </div>
 
             <!-- بدنه کارت: بنر قیمت و شبکه محصولات -->
             <div class="products-catalog-body">
-                <!-- نوار اطلاع‌رسانی قیمت روز -->
-                <div class="products-price-banner mb-4">
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-info-circle-fill fs-5 text-dark flex-shrink-0"></i>
-                        <span class="products-price-banner-text">
-                            @T["SignInOrRequestQuote"]
-                        </span>
-                    </div>
-                    @if (!isAuthenticated)
-                    {
-                        <a asp-controller="Login"
-                           asp-action="Index"
-                           asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
-                           class="products-price-banner-link">
-                            <i class="bi bi-box-arrow-in-left"></i>
-                            <span>@T["CustomerSignIn"]</span>
-                        </a>
-                    }
-                </div>
-
-                @if (Model.Count == 0)
+                @if (!isSteel)
                 {
-                    <div class="products-empty-state text-center py-5">
-                        <i class="bi bi-box2 fs-1 text-muted d-block mb-2"></i>
-                        <p class="mb-0 fw-semibold text-muted">@T["NoProducts"]</p>
+                    <div class="products-price-banner mb-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-info-circle-fill fs-5 text-dark flex-shrink-0"></i>
+                            <span class="products-price-banner-text">
+                                @T["SignInOrRequestQuote"]
+                            </span>
+                        </div>
+                        @if (!isAuthenticated)
+                        {
+                            <a asp-controller="Login"
+                               asp-action="Index"
+                               asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+                               class="products-price-banner-link">
+                                <i class="bi bi-box-arrow-in-left"></i>
+                                <span>@T["CustomerSignIn"]</span>
+                            </a>
+                        }
                     </div>
                 }
-                else
+
+                <div class="products-empty-state text-center py-5" hidden="@(Model.Count > 0)">
+                    <i class="bi bi-box2 fs-1 text-muted d-block mb-2"></i>
+                    <p class="mb-0 fw-semibold text-muted">@T["NoProducts"]</p>
+                </div>
+                @if (Model.Count > 0)
                 {
                     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="productsGrid">
                         @foreach (var item in Model)
@@ -150,28 +167,5 @@
 </div>
 
 @section Scripts {
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const filterButtons = document.querySelectorAll(".products-filter-btn[data-filter]");
-            const cards = document.querySelectorAll("#productsGrid .product-card-col");
-
-            filterButtons.forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    const filter = btn.getAttribute("data-filter");
-
-                    filterButtons.forEach(function (b) { b.classList.remove("active"); });
-                    btn.classList.add("active");
-
-                    cards.forEach(function (card) {
-                        const sub = card.getAttribute("data-subcategory");
-                        if (filter === "all" || filter === sub) {
-                            card.classList.remove("d-none");
-                        } else {
-                            card.classList.add("d-none");
-                        }
-                    });
-                });
-            });
-        });
-    </script>
+    <script src="~/js/products-index.js" asp-append-version="true"></script>
 }

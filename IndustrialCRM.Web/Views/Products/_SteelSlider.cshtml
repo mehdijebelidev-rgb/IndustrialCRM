@@ -1,0 +1,42 @@
+@model IReadOnlyList<IndustrialCRM.Domain.Entities.Product>
+@{
+    var products = Model.ToLookup(product => product.Category.Slug);
+    // Excluded groups must not reappear as custom cards when they have products.
+    var categories = products.Select(group => group.First().Category)
+        .Where(c => c.Slug is not ("steel-pipe" or "colored-sheet" or "gutter-profile")
+            && c.Title.Trim() is not ("لوله" or "ورق رنگی" or "پروفیل آبرو" or "پروفایل آبرو"))
+        .ToList();
+    var filters = new List<(string Slug, string Title, string Icon)>();
+
+    // Keep the menu available before the catalog is populated, including any custom groups.
+    foreach (var item in CatalogMenu.SteelGroups)
+    {
+        var title = T[item.TitleKey].Value;
+        var category = categories.Find(c => c.Slug == item.Slug) ?? categories.Find(c => c.DisplayTitle() == title);
+        filters.Add((category?.Slug ?? item.Slug, category?.DisplayTitle() ?? title, item.Icon));
+        if (category != null)
+            categories.Remove(category);
+    }
+    filters.AddRange(categories.Select(c => (c.Slug, c.DisplayTitle(), "plate")));
+}
+
+<div class="steel-slider" role="group" aria-label="@T["FilterProducts"]">
+    <button type="button" class="steel-arrow" data-step="-1" aria-label="@T["PreviousGroup"]" aria-controls="steelTrack">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" /></svg>
+    </button>
+    <div id="steelTrack" class="steel-track">
+        <div class="steel-rail">
+            @foreach (var item in filters)
+            {
+                <button type="button" class="steel-card" aria-pressed="false"
+                        data-filter="@item.Slug" data-count="@T["ItemCount", products[item.Slug].Count()]">
+                    <partial name="_SteelIcon" model="item.Icon" />
+                    <span>@item.Title</span>
+                </button>
+            }
+        </div>
+    </div>
+    <button type="button" class="steel-arrow" data-step="1" aria-label="@T["NextGroup"]" aria-controls="steelTrack">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6" /></svg>
+    </button>
+</div>

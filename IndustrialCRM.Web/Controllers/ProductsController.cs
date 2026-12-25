@@ -22,6 +22,7 @@ public class ProductsController(IProductService products, IStringLocalizer<Custo
         if (string.IsNullOrWhiteSpace(slug))
             return NotFound();
 
+        ViewData["CategorySlug"] = slug;
         var category = await products.FindCategoryAsync(slug, CatalogText.Language, cancellationToken);
         if (category is not null)
             return await List(category.DisplayTitle(), category.Slug, null, cancellationToken);
