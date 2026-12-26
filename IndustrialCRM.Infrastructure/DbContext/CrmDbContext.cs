@@ -17,9 +17,29 @@ public sealed class CrmDbContext(DbContextOptions<CrmDbContext> options)
     public DbSet<ProductAttribute> ProductAttributes => Set<ProductAttribute>();
     public DbSet<ProductPriceHistory> ProductPriceHistory => Set<ProductPriceHistory>();
 
+    public DbSet<Competitor> Competitors => Set<Competitor>();
+    public DbSet<CompetitorSource> CompetitorSources => Set<CompetitorSource>();
+    public DbSet<CompetitorProduct> CompetitorProducts => Set<CompetitorProduct>();
+    public DbSet<ProductCompetitorMap> ProductCompetitorMaps => Set<ProductCompetitorMap>();
+    public DbSet<CompetitorPriceHistory> CompetitorPriceHistory => Set<CompetitorPriceHistory>();
+    public DbSet<PriceSyncLog> PriceSyncLogs => Set<PriceSyncLog>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.Entity<CompetitorSource>().HasIndex(x => x.Url).IsUnique();
+        builder.Entity<CompetitorProduct>().HasIndex(x => new { x.SourceId, x.ExternalKey }).IsUnique();
+        builder.Entity<CompetitorProduct>().HasOne(x => x.Map).WithOne(x => x.CompetitorProduct)
+            .HasForeignKey<ProductCompetitorMap>(x => x.CompetitorProductId);
+        builder.Entity<CompetitorPriceHistory>().HasIndex(x => new { x.CompetitorProductId, x.Id });
+        builder.Entity<PriceSyncLog>().HasIndex(x => new { x.SourceId, x.AtUtc });
+        builder.Entity<Competitor>().HasData(new { Id = 1, Name = "آهن صد", Enabled = true });
+        builder.Entity<CompetitorSource>().HasData(new
+        {
+            Id = 1, CompetitorId = 1, Url = "https://ahan100.com/rebar/ribbed-rebar/",
+            CategorySlug = "rebar", Enabled = true, IntervalMinutes = 15
+        });
 
         builder.Entity<User>().ToTable("Users");
         builder.Entity<User>().HasOne(user => user.Customer).WithMany(customer => customer.Users)

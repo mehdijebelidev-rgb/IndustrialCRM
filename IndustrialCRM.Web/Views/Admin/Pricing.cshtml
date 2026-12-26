@@ -2,6 +2,7 @@
 @model PricingViewModel
 @{
     ViewData["Title"] = "قیمت‌گذاری";
+    var activeTab = Context.Request.Query["tab"] == "trading" ? "trading" : "products";
     var tabs = new[]
     {
         (Id: "products", Title: "محصولات", Icon: "package", Rows: Model.Products),
@@ -18,12 +19,19 @@
     <link rel="stylesheet" href="~/css/pages/admin-pricing.css" asp-append-version="true" />
 }
 
-<h1 class="crm-page-title">@ViewData["Title"]</h1>
+<div class="quote-heading">
+    <h1 class="crm-page-title">@ViewData["Title"]</h1>
+    <a class="quote-action" asp-controller="Competitors" asp-action="Index">منابع قیمت</a>
+    <a class="quote-action" asp-controller="Competitors" asp-action="Mapping">تطبیق محصولات</a>
+</div>
+@if (TempData["Notice"] is string notice) { <p class="quote-notice" role="status">@notice</p> }
+<form method="post" asp-action="SavePricing" id="price-editor">
+<input type="hidden" name="tab" value="@activeTab" />
 <section class="pricing" aria-label="قیمت کالاها">
     <div class="pricing-tabs" role="tablist" aria-label="گروه کالا">
         @foreach (var tab in tabs)
         {
-            var active = tab.Id == "products";
+            var active = tab.Id == activeTab;
             <button type="button" class="@(active ? "active" : "")" id="@(tab.Id)-tab"
                     role="tab" data-bs-toggle="tab" data-bs-target="#@(tab.Id)-panel"
                     aria-controls="@(tab.Id)-panel" aria-selected="@(active ? "true" : "false")">
@@ -36,7 +44,7 @@
     <div class="tab-content">
         @foreach (var tab in tabs)
         {
-            <div class="tab-pane @(tab.Id == "products" ? "active" : "")" role="tabpanel"
+            <div class="tab-pane @(tab.Id == activeTab ? "active" : "")" role="tabpanel"
                  id="@(tab.Id)-panel" aria-labelledby="@(tab.Id)-tab" tabindex="0">
                 @if (tab.Rows.Count == 0)
                 {
@@ -52,19 +60,22 @@
                         </label>
                         <span>قیمت‌ها به تومان</span>
                     </div>
+                    <div class="quote-scroll">
                     <table class="pricing-table" aria-label="قیمت کالاهای @tab.Title">
                         <thead>
                             <tr>
                                 <th scope="col">نام و کد کالا</th>
                                 <th scope="col">دسته‌بندی</th>
                                 <th scope="col">قیمت فعلی</th>
+                                <th scope="col">رقیب و بازار</th>
                                 <th scope="col">آخرین تغییر قیمت</th>
+                                <th scope="col">قیمت جدید</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var row in tab.Rows)
                             {
-                                <tr>
+                                <tr data-id="@row.Id" data-version="@(row.PriceUpdatedAt?.Ticks ?? 0)">
                                     <th scope="row">
                                         @row.Title
                                         <small><bdi dir="ltr">@row.Code</bdi></small>
@@ -81,6 +92,32 @@
                                         {
                                             <span class="pricing-muted">بدون قیمت</span>
                                         }
+                                    </td>
+                                    <td>
+                                        <span class="pricing-label">رقیب و بازار</span>
+                                        @if (Model.Offers.TryGetValue(row.Id, out var offers))
+                                        {
+                                            @foreach (var offer in offers)
+                                            {
+                                                var q = offer.Quote;
+                                                <div class="quote-offer">
+                                                    <a href="@offer.Url" target="_blank" rel="noopener noreferrer">@offer.Name ↗</a>
+                                                    <strong>@(q.Price.HasValue ? Amount(q.Price.Value) : "تماس بگیرید")</strong>
+                                                    <small>@offer.Title</small>
+                                                    <small>بازار @(q.MarketPrice is decimal market ? Amount(market) : "—") · هر @q.Unit · @(q.IncludesVat ? "با مالیات" : "بدون مالیات")</small>
+                                                    <small>اعلام <bdi dir="ltr">@Digits(PriceDisplay.Local(q.PublishedUtc))</bdi></small>
+                                                    <small>دریافت <bdi dir="ltr">@Digits(PriceDisplay.Local(offer.CheckedUtc))</bdi></small>
+                                                    @if (offer.Warning != null) { <small class="pricing-up">@offer.Warning</small> }
+                                                    else if (offer.Comparable && row.Price.HasValue)
+                                                    {
+                                                        var delta = row.Price.Value - q.Price!.Value;
+                                                        <small class="@(delta > 0 ? "pricing-up" : "pricing-down")">@(delta == 0 ? "برابر" : $"{Amount(Math.Abs(delta))} تومان {(delta > 0 ? "بالاتر" : "پایین‌تر")}")</small>
+                                                    }
+                                                    else if (!offer.Comparable && q.Price.HasValue) { <small>شرایط مقایسه تأیید نشده</small> }
+                                                </div>
+                                            }
+                                        }
+                                        else { <span class="pricing-muted">—</span> }
                                     </td>
                                     <td>
                                         <span class="pricing-label">آخرین تغییر قیمت</span>
@@ -101,18 +138,34 @@
                                             <span class="pricing-muted">ثبت نشده</span>
                                         }
                                     </td>
+                                    <td>
+                                        <span class="pricing-label">قیمت جدید</span>
+                                        <input class="sale-price" dir="ltr" inputmode="decimal" autocomplete="off" maxlength="24"
+                                               aria-label="قیمت جدید @row.Title" placeholder="تومان" />
+                                        @if (!row.IsActive)
+                                        {
+                                            <label class="quote-check"><input class="publish" type="checkbox" /> فعال‌سازی با ثبت قیمت</label>
+                                        }
+                                    </td>
                                 </tr>
                             }
                         </tbody>
                     </table>
+                    </div>
                     <p class="pricing-empty" role="status" hidden>کالایی با این مشخصات پیدا نشد.</p>
                 }
             </div>
         }
     </div>
 </section>
+<div class="quote-save">
+    <span role="status">فقط قیمت‌های واردشده در هر دو تب ذخیره می‌شوند.</span>
+    <button class="quote-action primary" disabled>ذخیره تغییرات قیمت</button>
+</div>
+</form>
 
 @section Scripts {
+    <script src="~/js/price-editor.js" asp-append-version="true"></script>
     <script>
         document.querySelectorAll(".pricing-search input").forEach(input => {
             const panel = input.closest(".tab-pane");

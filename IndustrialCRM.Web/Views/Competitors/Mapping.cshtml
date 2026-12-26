@@ -1,0 +1,115 @@
+@using IndustrialCRM.Application.Services
+@model MappingPanel
+@{
+    ViewData["Title"] = "تطبیق محصولات";
+    var source = Model.Sources.Single(x => x.Id == Model.SourceId);
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/admin-pricing.css" asp-append-version="true" />
+}
+<div class="quote-heading">
+    <h1 class="crm-page-title">@ViewData["Title"]</h1>
+    <a asp-action="Index" class="quote-action">منابع و گزارش دریافت</a>
+    <a asp-controller="Admin" asp-action="Pricing" asp-route-tab="trading" class="quote-action">قیمت‌گذاری بازرگانی</a>
+</div>
+@if (TempData["Notice"] is string notice) { <p class="quote-notice" role="status">@notice</p> }
+<section class="pricing">
+    <div class="pricing-tools">
+        <form method="get">
+            <select name="sourceId" aria-label="منبع" onchange="this.form.submit()">
+                @foreach (var s in Model.Sources)
+                {
+                    <option selected="@(s.Id == Model.SourceId)" value="@s.Id">@s.Competitor.Name · میلگرد آجدار</option>
+                }
+            </select>
+        </form>
+        <label class="pricing-search"><i class="bi bi-search"></i>
+            <input id="filter" type="search" placeholder="کارخانه، سایز، آنالیز یا کد کالا" aria-label="جست‌وجو" />
+        </label>
+        <select id="state" aria-label="وضعیت">
+            <option value="">همه وضعیت‌ها</option>
+            @foreach (var state in new[] {"متصل", "پیشنهادی", "بدون اتصال", "نیازمند بررسی", "نادیده گرفته شده", "غایب"})
+            {
+                <option>@state</option>
+            }
+        </select>
+        <span id="total" role="status"></span>
+        <form method="post" asp-action="Auto">
+            <input type="hidden" name="sourceId" value="@Model.SourceId" />
+            <button class="quote-action">تطبیق خودکار</button>
+        </form>
+    </div>
+    <datalist id="catalog">
+        @foreach (var p in Model.Catalog)
+        {
+            <option value="@p.Code">@p.Title · @p.Brand · @p.Unit</option>
+        }
+    </datalist>
+    <table class="pricing-table quote-mapping">
+        <thead><tr><th>محصول رقیب</th><th>وضعیت</th><th>کالای ما و شرایط مقایسه</th><th>عملیات</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.Rows)
+        {
+            var valid = RebarMatching.Valid(item);
+            var absent = item.LastSeenUtc != source.LastSuccessUtc;
+            var quote = item.Quotes.FirstOrDefault();
+            var suggestions = Model.Catalog.Where(p => RebarMatching.Suggested(item, p)).Take(2).ToList();
+            var pick = item.Map?.Product ?? (suggestions.Count == 1 ? suggestions[0] : null);
+            var status = absent ? "غایب" : item.Ignored ? "نادیده گرفته شده" : valid ? "متصل" :
+                item.Map != null || item.NeedsReview ? "نیازمند بررسی" : pick != null ? "پیشنهادی" : "بدون اتصال";
+            var formId = "link-" + item.Id;
+            <tr data-status="@status" data-key="@item.Mill @item.Title @item.Grade @pick?.Code @pick?.Title">
+                <th scope="row">@item.Title <bdi>@item.Grade</bdi>
+                    <small>@item.Mill</small>
+                    <small>@(quote?.Price is decimal price ? $"{price:N0} تومان / کیلوگرم" : "تماس بگیرید") · @(quote?.IncludesVat == true ? "با مالیات" : "بدون مالیات")</small>
+                </th>
+                <td><span class="quote-tag @(valid && !absent ? "pricing-down" : "")">@status</span>
+                    @if (valid) { <small>@(item.Map!.Automatic ? "خودکار" : "دستی")</small> }
+                </td>
+                <td>
+                    @if (!item.Ignored && !absent)
+                    {
+                        <input form="@formId" list="catalog" name="code" value="@pick?.Code" dir="ltr"
+                               placeholder="کد کالا" aria-label="کد کالای متناظر @item.Title @item.Grade" />
+                        <small class="selection">@pick?.Title</small>
+                        <label class="quote-check"><input form="@formId" type="checkbox" name="terms" value="true"
+                            checked="@(valid && item.Map!.TermsConfirmed)" /> مالیات، واحد و تحویل یکسان است</label>
+                    }
+                    else { <small>@pick?.Title</small> }
+                </td>
+                <td>
+                    <form id="@formId" asp-action="Change" method="post" class="quote-buttons">
+                        <input type="hidden" name="sourceId" value="@Model.SourceId" />
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <input type="hidden" name="identity" value="@RebarMatching.Identity(item)" />
+                        @if (item.Ignored)
+                        {
+                            <button name="operation" value="restore">بازگردانی</button>
+                        }
+                        else
+                        {
+                            @if (!absent)
+                            {
+                                <button name="operation" value="link" class="quote-action primary">@(valid ? "ذخیره" : "تأیید اتصال")</button>
+                                @if (item.Map == null)
+                                {
+                                    <button name="operation" value="create" data-ask="کالای غیرفعال و بدون قیمت در بازرگانی ایجاد و متصل شود؟">ساخت کالا</button>
+                                }
+                            }
+                            @if (item.Map != null)
+                            {
+                                <button name="operation" value="unlink" data-ask="اتصال این کالا حذف شود؟">قطع اتصال</button>
+                            }
+                            <button name="operation" value="ignore" data-ask="این ردیف از مقایسه خارج و اتصال آن حذف شود؟">نادیده گرفتن</button>
+                        }
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <p class="pricing-empty" hidden>ردیفی یافت نشد. <a asp-action="Index">بررسی منبع و دریافت قیمت</a></p>
+</section>
+@section Scripts {
+<script src="~/js/competitor-mapping.js" asp-append-version="true"></script>
+}

@@ -24,7 +24,7 @@ public sealed class ProductService(CrmDbContext db) : IProductService
             .ThenBy(product => product.Category.Title)
             .ThenBy(product => product.Code)
             .Select(product => new ProductPricingRow(
-                product.Code, product.Title, product.Unit, product.Category.Title, product.Category.Slug,
+                product.Id, product.IsActive, product.Code, product.Title, product.Unit, product.Category.Title, product.Category.Slug,
                 product.Category.Parent == null ? null : product.Category.Parent.Slug,
                 product.Price, product.PriceUpdatedAt,
                 product.PriceHistory

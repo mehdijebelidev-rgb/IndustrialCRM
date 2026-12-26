@@ -16,6 +16,7 @@ public sealed record CategorySummary(Category Category, int Count);
 public sealed record PriceChange(DateTime ChangedAt, decimal? OldPrice, decimal? NewPrice);
 
 public sealed record ProductPricingRow(
+    int Id, bool IsActive,
     string Code, string Title, string Unit, string CategoryTitle, string CategorySlug, string? ParentSlug,
     decimal? Price, DateTime? PriceUpdatedAt, PriceChange? LastChange)
 {

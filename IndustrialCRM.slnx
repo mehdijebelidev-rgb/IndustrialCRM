@@ -3,5 +3,6 @@
   <Project Path="IndustrialCRM.ApplicationContract/IndustrialCRM.ApplicationContract.csproj" />
   <Project Path="IndustrialCRM.Domain/IndustrialCRM.Domain.csproj" />
   <Project Path="IndustrialCRM.Infrastructure/IndustrialCRM.Infrastructure.csproj" />
+  <Project Path="IndustrialCRM.Tests/IndustrialCRM.Tests.csproj" />
   <Project Path="IndustrialCRM.Web/IndustrialCRM.Web.csproj" />
 </Solution>

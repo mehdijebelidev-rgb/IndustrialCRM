@@ -1,0 +1,56 @@
+@model SourcePanel
+@{
+    ViewData["Title"] = "رقبا و منابع قیمت";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/admin-pricing.css" asp-append-version="true" />
+}
+<div class="quote-heading">
+    <h1 class="crm-page-title">@ViewData["Title"]</h1>
+    <a class="quote-action" asp-controller="Admin" asp-action="Pricing" asp-route-tab="trading">قیمت‌گذاری بازرگانی</a>
+</div>
+@if (TempData["Notice"] is string notice) { <p class="quote-notice" role="status">@notice</p> }
+@foreach (var source in Model.Sources)
+{
+    var enabled = source.Enabled && source.Competitor.Enabled;
+    <section class="pricing quote-card">
+        <div class="quote-heading">
+            <h2>@source.Competitor.Name <span class="quote-tag">میلگرد آجدار</span></h2>
+            <a href="@source.Url" target="_blank" rel="noopener noreferrer" dir="ltr">@source.Url ↗</a>
+        </div>
+        <form class="quote-controls" asp-action="Settings" method="post">
+            <input type="hidden" name="id" value="@source.Id" />
+            <label>نام رقیب<input name="name" required maxlength="60" value="@source.Competitor.Name" /></label>
+            <label>فاصله دریافت (دقیقه)<input name="minutes" type="number" min="5" max="1440" required value="@source.IntervalMinutes" /></label>
+            <label><input type="checkbox" name="siteEnabled" value="true" checked="@source.Competitor.Enabled" /> رقیب فعال</label>
+            <label><input type="checkbox" name="enabled" value="true" checked="@source.Enabled" /> منبع فعال</label>
+            <button class="quote-action">ذخیره تنظیمات</button>
+        </form>
+        <div class="quote-heading">
+            <span class="pricing-muted">آخرین دریافت موفق <bdi dir="ltr">@PriceDisplay.Local(source.LastSuccessUtc)</bdi></span>
+            <form asp-action="Refresh" method="post">
+                <input type="hidden" name="id" value="@source.Id" />
+                <button class="quote-action primary" disabled="@(!enabled)">دریافت اکنون</button>
+                <a class="quote-action" asp-action="Mapping" asp-route-sourceId="@source.Id">تطبیق محصولات</a>
+            </form>
+        </div>
+    </section>
+}
+<section class="pricing">
+    <h2 class="quote-title">گزارش دریافت قیمت</h2>
+    <table class="pricing-table">
+        <thead><tr><th>منبع</th><th>زمان تهران</th><th>تعداد ردیف</th><th>نتیجه</th></tr></thead>
+        <tbody>
+        @foreach (var log in Model.Logs)
+        {
+            <tr>
+                <th scope="row">@log.Source.Competitor.Name</th>
+                <td><bdi dir="ltr">@PriceDisplay.Local(log.AtUtc)</bdi></td>
+                <td>@log.Count ردیف</td>
+                <td class="@(log.Error == null ? "pricing-down" : "pricing-up")">@(log.Error ?? "موفق")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (Model.Logs.Count == 0) { <p class="pricing-empty">هنوز دریافتی ثبت نشده است.</p> }
+</section>

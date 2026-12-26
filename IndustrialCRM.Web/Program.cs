@@ -9,6 +9,17 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddHttpClient<ICompetitorScraper, IndustrialCRM.Infrastructure.CompetitorScrapers.Ahan100Scraper>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(25);
+    client.MaxResponseContentBufferSize = 5_000_000;
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("IndustrialCRM/1.0");
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+builder.Services.AddScoped<MappingService>();
+builder.Services.AddScoped<CompetitorSync>();
+builder.Services.AddScoped<PricingService>();
+if (builder.Configuration.GetValue("Competitors:WorkerEnabled", true))
+    builder.Services.AddHostedService<IndustrialCRM.Web.BackgroundServices.CompetitorPriceWorker>();
 using var localSession = LocalDemoDatabase.TrackSession(builder.Environment, builder.Configuration);
 var demo = LocalDemoDatabase.Resolve(builder.Environment, builder.Configuration);
 var connectionString = demo?.ConnectionString ?? builder.Configuration.GetConnectionString("Crm")

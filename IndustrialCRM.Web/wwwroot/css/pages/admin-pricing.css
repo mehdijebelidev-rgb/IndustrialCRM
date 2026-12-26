@@ -130,3 +130,68 @@
     .pricing-table td { font-size: .87rem; overflow-wrap: anywhere; }
     .pricing-label { display: block; margin: .55rem 0 .25rem; font-size: .78rem; }
 }
+
+.quote-heading, .quote-save, .quote-controls, .quote-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+.quote-heading > :first-child { margin: 0; margin-inline-end: auto; }
+.quote-heading a { overflow-wrap: anywhere; }
+.quote-card, .quote-title { padding: 1.3rem; }
+.quote-card h2, .quote-title { font-size: 1.06rem; font-weight: 700; margin: 0; }
+.quote-controls { padding-block: 1.3rem; gap: 1.25rem; align-items: end; }
+.quote-controls label { display: block; font-size: .88rem; }
+.quote-controls input:not([type=checkbox]) { display: block; margin-top: .5rem; }
+.pricing input:not([type=search],[type=checkbox],[type=hidden]), .pricing select {
+    background: var(--industrial-panel);
+    border: 1px solid var(--industrial-border);
+    color: var(--industrial-ink);
+    border-radius: .5rem;
+    padding: .5rem .65rem;
+    max-width: 100%;
+    font-size: .9rem;
+}
+.pricing input[type=checkbox] { accent-color: var(--industrial-accent); vertical-align: middle; }
+.pricing input:focus-visible, .pricing select:focus-visible { outline: 2px solid var(--industrial-accent); }
+.quote-action, .quote-buttons button {
+    display: inline-block;
+    font: inherit;
+    font-size: .87rem;
+    font-weight: 600;
+    color: var(--industrial-accent);
+    background: var(--industrial-panel);
+    border: 1px solid var(--industrial-border);
+    border-radius: .55rem;
+    padding: .55rem .85rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.quote-action.primary { background: var(--sanayi-blue); color: white; border-color: transparent; }
+.quote-action:disabled { opacity: .58; }
+.quote-action:hover:not(:disabled), .quote-buttons button:hover { border-color: var(--industrial-accent); }
+.quote-tag { display: inline-block; font-size: .78rem; padding: .24rem .55rem; background: var(--industrial-accent-bg); border-radius: .45rem; }
+.quote-notice { margin: 1rem 0; padding: 1rem; border-inline-start: 3px solid var(--industrial-accent); background: var(--industrial-accent-bg); }
+.quote-save { justify-content: space-between; padding: 1rem; background: var(--industrial-panel); border: 1px solid var(--industrial-border); border-radius: .9rem; margin-block: .8rem; font-size: .87rem; position: sticky; bottom: .4rem; z-index: 1; }
+.quote-check { display: block; font-size: .78rem; margin-top: .55rem; color: var(--industrial-muted); }
+.quote-buttons { gap: .45rem; }
+.quote-buttons button { padding: .4rem .6rem; font-size: .8rem; }
+.quote-scroll { overflow-x: auto; }
+.sale-price { width: 9rem; text-align: center; }
+.quote-offer { font-size: .9rem; }
+.quote-offer a { margin-inline-end: .4rem; color: var(--industrial-accent); }
+.quote-offer + .quote-offer { border-top: 1px solid var(--industrial-border); margin-top: .55rem; padding-top: .55rem; }
+.pricing-tools { flex-wrap: wrap; }
+@media (min-width:768px) {
+    .quote-mapping th:first-child { width: 26%; }
+    .quote-mapping td:nth-child(3) { width: 30%; }
+    .quote-scroll .pricing-table th, .quote-scroll .pricing-table td { padding-inline: .8rem; }
+    .quote-offer { min-width: 13rem; }
+}
+@media (max-width:767.98px) {
+    .quote-mapping tbody tr:not([hidden]), .quote-scroll tbody tr:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: .65rem; }
+    .quote-mapping td:last-child, .quote-scroll td:last-child { text-align: start; }
+    .quote-controls { align-items: start; flex-direction: column; }
+    .quote-save { position: static; }
+}

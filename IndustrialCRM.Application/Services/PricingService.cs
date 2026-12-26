@@ -1,0 +1,75 @@
+using System.Globalization;
+using IndustrialCRM.Domain.Entities;
+using IndustrialCRM.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace IndustrialCRM.Application.Services;
+
+public sealed record CompetitorOffer(string Name, string Url, string Title, CompetitorPriceHistory Quote,
+    DateTime CheckedUtc, string? Warning, bool Comparable);
+
+public sealed record PriceInput(int Id, long Version, string Amount, bool Publish);
+
+public sealed class PricingService(CrmDbContext db)
+{
+    public async Task<Dictionary<int, List<CompetitorOffer>>> Offers(CancellationToken ct)
+    {
+        var items = await db.CompetitorProducts.AsNoTrackingWithIdentityResolution()
+            .Where(i => i.Map != null && !i.Ignored && !i.NeedsReview && i.Source.Enabled && i.Source.Competitor.Enabled)
+            .Include(i => i.Source).ThenInclude(s => s.Competitor)
+            .Include(i => i.Map!).ThenInclude(m => m.Product).ThenInclude(p => p.Category)
+            .Include(i => i.Map!).ThenInclude(m => m.Product).ThenInclude(p => p.Attributes)
+            .Include(i => i.Quotes.OrderByDescending(q => q.Id).Take(1))
+            .AsSplitQuery().ToListAsync(ct);
+        var now = DateTime.UtcNow;
+        return items.Where(i => RebarMatching.Valid(i) && i.Quotes.Count != 0)
+            .GroupBy(i => i.Map!.ProductId).ToDictionary(g => g.Key, g => g.Select(i =>
+            {
+                var source = i.Source;
+                var q = i.Quotes.Single();
+                var warning = i.LastSeenUtc != source.LastSuccessUtc ? "در آخرین دریافت دیده نشد" :
+                    source.LastAttemptUtc > source.LastSuccessUtc ? "خطای دریافت" :
+                    i.LastSeenUtc < now.AddMinutes(-2 * source.IntervalMinutes) ? "دریافت قدیمی" :
+                    q.PublishedUtc < now.AddHours(-24) ? "اعلام بیش از ۲۴ ساعت پیش" :
+                    q.PublishedUtc > now.AddMinutes(5) ? "زمان اعلام نامعتبر" : null;
+                return new CompetitorOffer(source.Competitor.Name, source.Url + "#" + i.ExternalKey,
+                    $"{i.Title} {i.Grade}", q, i.LastSeenUtc, warning,
+                    warning == null && q.Price.HasValue && i.Map!.TermsConfirmed &&
+                    RebarMatching.Kg(i.Map.Product.Unit) && RebarMatching.Kg(q.Unit));
+            }).OrderByDescending(o => o.Comparable).ThenBy(o => o.Quote.Price).ToList());
+    }
+
+    public async Task<string> Save(List<PriceInput> changes, string actor, CancellationToken ct)
+    {
+        var ids = changes.Select(c => c.Id).Distinct().ToArray();
+        if (changes.Count == 0 || ids.Length != changes.Count) return "ردیف‌های انتخاب‌شده معتبر نیستند.";
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        var products = await db.Products.Where(p => ids.Contains(p.Id) && !p.IsDeleted && !p.Category.IsDeleted &&
+            (p.Category.Parent == null || !p.Category.Parent.IsDeleted)).ToDictionaryAsync(p => p.Id, ct);
+        var now = DateTime.UtcNow;
+        var count = 0;
+        foreach (var change in changes)
+        {
+            if (!products.TryGetValue(change.Id, out var p) || (p.PriceUpdatedAt?.Ticks ?? 0) != change.Version)
+                return "اطلاعات یکی از کالاها تغییر کرده است. قیمت‌ها ذخیره نشدند. دوباره بررسی کنید.";
+            var input = string.Concat((change.Amount ?? "").Trim().Select(c => char.IsDigit(c)
+                ? (char)('0' + CharUnicodeInfo.GetDecimalDigitValue(c)) : c)).Replace('٫', '.').Replace('٬', ',');
+            if (!System.Text.RegularExpressions.Regex.IsMatch(input, @"^(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2})?$") ||
+                !decimal.TryParse(input.Replace(",", ""), NumberStyles.AllowDecimalPoint,
+                    CultureInfo.InvariantCulture, out var amount) || amount <= 0 || amount > 9999999999999999m)
+                return $"قیمت {p.Code} معتبر نیست. هیچ تغییری ذخیره نشد.";
+            if (change.Publish) p.IsActive = true;
+            if (p.Price == amount) continue;
+            db.ProductPriceHistory.Add(new()
+            {
+                ProductId = p.Id, OldPrice = p.Price, NewPrice = amount, ChangedAt = now, ChangedBy = actor
+            });
+            p.Price = amount;
+            p.PriceUpdatedAt = now;
+            count++;
+        }
+        await db.SaveChangesAsync(ct);
+        await tx.CommitAsync(ct);
+        return $"تغییرات ذخیره شد. تعداد قیمت‌های تغییرکرده {count}";
+    }
+}
