@@ -924,11 +924,8 @@
   <data name="RebarPrices" xml:space="preserve">
     <value>Rebar prices</value>
   </data>
-  <data name="RebarArchive" xml:space="preserve">
-    <value>Archived prices for {0}</value>
-  </data>
-  <data name="RebarAhan" xml:space="preserve">
-    <value>Ahan100</value>
+  <data name="RebarOurPrice" xml:space="preserve">
+    <value>Our price</value>
   </data>
   <data name="RebarMarket" xml:space="preserve">
     <value>Market</value>
@@ -953,21 +950,6 @@
   </data>
   <data name="RebarItem" xml:space="preserve">
     <value>Product</value>
-  </data>
-  <data name="RebarPriceToman" xml:space="preserve">
-    <value>Price (tomans)</value>
-  </data>
-  <data name="RebarUpdated" xml:space="preserve">
-    <value>Updated</value>
-  </data>
-  <data name="ZagrosSteel" xml:space="preserve">
-    <value>Saba Foolad Zagros</value>
-  </data>
-  <data name="EsfahanSteel" xml:space="preserve">
-    <value>Esfahan Steel</value>
-  </data>
-  <data name="HasanRood" xml:space="preserve">
-    <value>Hasan Rood Gilan</value>
   </data>
   <data name="RebarNoMatch" xml:space="preserve">
     <value>No prices match this mill and size.</value>

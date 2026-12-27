@@ -1,4 +1,5 @@
 using System.Globalization;
+using IndustrialCRM.Application.Helpers;
 using IndustrialCRM.Domain.Entities;
 using IndustrialCRM.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -9,13 +10,40 @@ public sealed record CompetitorOffer(string Name, string Url, string Title, Comp
     DateTime CheckedUtc, string? Warning, bool Comparable);
 
 public sealed record PriceInput(int Id, long Version, string Amount, bool Publish);
+public sealed record RebarPriceRow(Product Product, int? Size, string? Grade, decimal? MarketPrice);
 
 public sealed class PricingService(CrmDbContext db)
 {
-    public async Task<Dictionary<int, List<CompetitorOffer>>> Offers(CancellationToken ct)
+    public async Task<IReadOnlyList<RebarPriceRow>> RebarPrices(IReadOnlyList<Product> products, CancellationToken ct)
     {
-        var items = await db.CompetitorProducts.AsNoTrackingWithIdentityResolution()
-            .Where(i => i.Map != null && !i.Ignored && !i.NeedsReview && i.Source.Enabled && i.Source.Competitor.Enabled)
+        if (products.Count == 0) return [];
+
+        var ids = products.Select(p => p.Id).ToArray();
+        var attributes = (await db.ProductAttributes
+            .Where(a => ids.Contains(a.ProductId) && !a.IsDeleted)
+            .OrderBy(a => a.SortOrder).ThenBy(a => a.Id)
+            .Select(a => new { a.ProductId, a.Name, a.Value }).ToListAsync(ct))
+            .ToLookup(a => a.ProductId);
+        var offers = await Offers(ct, ids);
+        return products.Select(product =>
+        {
+            var fields = attributes[product.Id];
+            var size = fields.FirstOrDefault(a => TextHelper.Normalize(a.Name) is "سایز" or "قطر" or "size")?.Value;
+            var grade = fields.FirstOrDefault(a => TextHelper.Normalize(a.Name) is "آنالیز" or "گرید" or "grade")?.Value;
+            var market = offers.GetValueOrDefault(product.Id)?
+                .Where(o => o.Comparable && o.Quote.MarketPrice.HasValue)
+                .OrderByDescending(o => o.Quote.PublishedUtc).FirstOrDefault()?.Quote.MarketPrice;
+            return new RebarPriceRow(product, int.TryParse(TextHelper.Normalize(size), out var n) ? n : null, grade, market);
+        }).OrderBy(row => row.Size ?? int.MaxValue).ThenBy(row => row.Product.Brand).ThenBy(row => row.Product.Code).ToList();
+    }
+
+    public async Task<Dictionary<int, List<CompetitorOffer>>> Offers(CancellationToken ct, int[]? productIds = null)
+    {
+        var query = db.CompetitorProducts.AsNoTrackingWithIdentityResolution()
+            .Where(i => i.Map != null && !i.Ignored && !i.NeedsReview && i.Source.Enabled && i.Source.Competitor.Enabled);
+        if (productIds != null)
+            query = query.Where(i => productIds.Contains(i.Map!.ProductId));
+        var items = await query
             .Include(i => i.Source).ThenInclude(s => s.Competitor)
             .Include(i => i.Map!).ThenInclude(m => m.Product).ThenInclude(p => p.Category)
             .Include(i => i.Map!).ThenInclude(m => m.Product).ThenInclude(p => p.Attributes)

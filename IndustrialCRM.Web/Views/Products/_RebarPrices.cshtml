@@ -1,16 +1,15 @@
 @using System.Globalization
-@model IReadOnlyList<IndustrialCRM.Domain.Entities.Product>
+@using IndustrialCRM.Application.Services
+@model IReadOnlyList<RebarPriceRow>
 @{
-    var archive = User.Identity?.IsAuthenticated != true || Model.Count == 0;
     var culture = CultureInfo.CurrentCulture;
     string Local(string text) => culture.TwoLetterISOLanguageName == "fa"
         ? string.Concat(text.Select(c => char.IsAsciiDigit(c) ? (char)('۰' + c - '0') : c))
         : text;
     string Amount(decimal price) => Local(price.ToString("#,0.##", culture));
-    var mills = archive
-        ? RebarArchive.Rows.Select(row => T[row.MillKey].Value)
-        : Model.Select(p => p.Brand ?? "");
-    var tehran = TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran");
+    var mills = Model.Select(row => row.Product.Brand).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().Order();
+    var sizes = Model.Select(row => row.Size).OfType<int>().Distinct().Order();
+    var perKg = Model.Count > 0 && Model.All(row => RebarMatching.Kg(row.Product.Unit));
 }
 
 <section id="rebarPrices" class="rebar-prices" hidden aria-labelledby="rebarHeading"
@@ -21,33 +20,26 @@
                 <partial name="_SteelIcon" model="@("rebar")" />
                 @T["RebarPrices"]
             </h2>
-            @if (archive)
+            @if (Model.Count > 0)
             {
-                <div class="rebar-source">
-                    <a href="@RebarArchive.Source" target="_blank" rel="noopener noreferrer">@T["RebarAhan"]</a>
-                    <span>@T["RebarArchive", Local(RebarArchive.PublishedOn.ToString("yyyy/MM/dd", culture))]</span>
-                    <span>@T["RebarPerKg"]</span>
-                </div>
+                <div class="rebar-source">@T[perKg ? "RebarPerKg" : "MoneyUnit"]</div>
             }
         </div>
-        <div class="rebar-filters">
+        <div class="rebar-filters" hidden="@(Model.Count == 0)">
             <select class="form-select" aria-label="@T["RebarMill"]" name="mill">
                 <option value="">@T["AllMills"]</option>
-                @foreach (var mill in mills.Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().Order())
+                @foreach (var mill in mills)
                 {
                     <option value="@mill">@mill</option>
                 }
             </select>
-            @if (archive)
-            {
-                <select class="form-select" aria-label="@T["RebarSize"]" name="size">
-                    <option value="">@T["AllSizes"]</option>
-                    @foreach (var size in RebarArchive.Rows.Select(r => r.Size).Distinct().Order())
-                    {
-                        <option value="@size">@T["RebarSize"] @Local(size.ToString())</option>
-                    }
-                </select>
-            }
+            <select class="form-select" aria-label="@T["RebarSize"]" name="size">
+                <option value="">@T["AllSizes"]</option>
+                @foreach (var size in sizes)
+                {
+                    <option value="@size">@T["RebarSize"] @Local(size.ToString())</option>
+                }
+            </select>
         </div>
     </div>
     <div class="rebar-list">
@@ -55,51 +47,35 @@
             <thead>
                 <tr>
                     <th scope="col">@T["RebarItem"]</th>
-                    <th scope="col">@T[archive ? "RebarGrade" : "Unit"]</th>
-                    <th scope="col">@T[archive ? "RebarMarket" : "RebarUpdated"]</th>
-                    <th scope="col">@T[archive ? "RebarAhan" : "RebarPriceToman"]</th>
+                    <th scope="col">@T["RebarGrade"]</th>
+                    <th scope="col">@T["RebarMarket"]</th>
+                    <th scope="col">@T["RebarOurPrice"]</th>
                 </tr>
             </thead>
             <tbody>
-                @if (archive)
+                @foreach (var row in Model)
                 {
-                    @foreach (var row in RebarArchive.Rows.OrderBy(r => r.Size).ThenBy(r => r.AhanPrice))
-                    {
-                        <tr data-mill="@T[row.MillKey]" data-size="@row.Size">
-                            <th scope="row">@T["Rebar"] @Local(row.Size.ToString()) <small>@T[row.MillKey]</small></th>
-                            <td><bdi>@row.Grade</bdi></td>
-                            <td>@Amount(row.MarketPrice)</td>
-                            <td>@Amount(row.AhanPrice)</td>
-                        </tr>
-                    }
-                }
-                else
-                {
-                    @foreach (var item in Model.OrderBy(p => p.Brand).ThenBy(p => p.Code))
-                    {
-                        <tr data-mill="@item.Brand">
-                            <th scope="row">
-                                <a asp-controller="Products" asp-action="Details" asp-route-code="@item.Code">@item.DisplayTitle()</a>
+                    var item = row.Product;
+                    var title = item.DisplayTitle();
+                    <tr data-mill="@item.Brand" data-size="@row.Size">
+                        <th scope="row">
+                            <a asp-controller="Products" asp-action="Details" asp-route-code="@item.Code">@title</a>
+                            @if (!string.IsNullOrWhiteSpace(item.Brand) && !title.Contains(item.Brand))
+                            {
                                 <small>@item.Brand</small>
-                            </th>
-                            <td>@item.DisplayUnit()</td>
-                            <td>
-                                @if (item.PriceUpdatedAt is DateTime time)
-                                {
-                                    var utc = DateTime.SpecifyKind(time, DateTimeKind.Utc);
-                                    <time dir="ltr" datetime="@utc.ToString("O")">@Local(TimeZoneInfo.ConvertTimeFromUtc(utc, tehran).ToString("yyyy/MM/dd", culture))</time>
-                                }
-                                else
-                                {
-                                    <span>—</span>
-                                }
-                            </td>
-                            <td>@(item.Price is decimal price ? Amount(price) : T["PriceInquiry"].Value)</td>
-                        </tr>
-                    }
+                            }
+                            @if (!perKg)
+                            {
+                                <small>@item.DisplayUnit()</small>
+                            }
+                        </th>
+                        <td><bdi>@(row.Grade ?? "—")</bdi></td>
+                        <td>@(row.MarketPrice is decimal market ? Amount(market) : "—")</td>
+                        <td>@(item.Price is decimal price ? Amount(price) : T["CallForQuote"].Value)</td>
+                    </tr>
                 }
             </tbody>
         </table>
-        <p role="status" hidden>@T["RebarNoMatch"]</p>
+        <p role="status" hidden>@T[Model.Count == 0 ? "NoProducts" : "RebarNoMatch"]</p>
     </div>
 </section>

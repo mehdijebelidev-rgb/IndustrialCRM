@@ -97,7 +97,7 @@
                 @if (isSteel)
                 {
                     var rebar = Model.Where(p => p.Category.Slug == (string?)ViewData["RebarSlug"]).ToArray();
-                    <partial name="_RebarPrices" model="rebar" />
+                    @await Component.InvokeAsync("RebarPrices", new { products = rebar })
                 }
                 <div class="products-empty-state text-center py-5" hidden="@(Model.Count > 0)">
                     <i class="bi bi-box2 fs-1 text-muted d-block mb-2"></i>

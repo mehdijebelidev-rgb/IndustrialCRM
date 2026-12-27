@@ -125,6 +125,43 @@ public sealed class CompetitorTests
     }
 
     [Fact]
+    public async Task RebarTableUsesPublishedCatalogPricesAndSeparateMarketQuotes()
+    {
+        await using var db = await Database();
+        var product = await db.Products.Include(p => p.Category).SingleAsync();
+        product.Category.Parent = new() { Slug = "iron-and-steel", Title = "آهن و فولاد" };
+        product.Price = 122000m;
+        db.Products.AddRange(
+            new Product { Code = "INACTIVE", Category = product.Category, IsActive = false, Price = 1 },
+            new Product { Code = "DELETED", Category = product.Category, IsDeleted = true, Price = 2 });
+        await db.SaveChangesAsync();
+        await Sync(db, new Reader());
+        var item = await db.CompetitorProducts.SingleAsync();
+        await new MappingService(db).Change(item.Id, RebarMatching.Identity(item), "link", "X", true, "admin", default);
+
+        var catalog = new ProductService(db);
+        var pricing = new PricingService(db);
+        var products = await catalog.ListAsync("iron-and-steel", null, "fa-IR", default);
+        var row = Assert.Single(await pricing.RebarPrices(products, default));
+        Assert.Equal("X", row.Product.Code);
+        Assert.Equal(8, row.Size);
+        Assert.Equal("A2", row.Grade);
+        Assert.Equal(122000m, row.Product.Price);
+        Assert.Equal(118900m, row.MarketPrice);
+
+        await db.CompetitorSources.ExecuteUpdateAsync(s => s.SetProperty(x => x.Enabled, false));
+        await db.Products.ExecuteUpdateAsync(p => p.SetProperty(x => x.Price, (decimal?)null));
+        products = await catalog.ListAsync("iron-and-steel", null, "fa-IR", default);
+        row = Assert.Single(await pricing.RebarPrices(products, default));
+        Assert.Null(row.MarketPrice);
+        Assert.Null(row.Product.Price);
+
+        await db.Products.ExecuteUpdateAsync(p => p.SetProperty(x => x.IsActive, false));
+        products = await catalog.ListAsync("iron-and-steel", null, "fa-IR", default);
+        Assert.Empty(await pricing.RebarPrices(products, default));
+    }
+
+    [Fact]
     public async Task StaleOrInvalidEditsCannotOverwriteSalePrice()
     {
         await using var db = await Database();

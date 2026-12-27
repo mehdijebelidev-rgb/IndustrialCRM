@@ -924,11 +924,8 @@
   <data name="RebarPrices" xml:space="preserve">
     <value>قیمت میلگرد</value>
   </data>
-  <data name="RebarArchive" xml:space="preserve">
-    <value>آرشیو قیمت‌های {0}</value>
-  </data>
-  <data name="RebarAhan" xml:space="preserve">
-    <value>آهن‌صد</value>
+  <data name="RebarOurPrice" xml:space="preserve">
+    <value>قیمت خودمان</value>
   </data>
   <data name="RebarMarket" xml:space="preserve">
     <value>بازار</value>
@@ -953,21 +950,6 @@
   </data>
   <data name="RebarItem" xml:space="preserve">
     <value>نام محصول</value>
-  </data>
-  <data name="RebarPriceToman" xml:space="preserve">
-    <value>قیمت (تومان)</value>
-  </data>
-  <data name="RebarUpdated" xml:space="preserve">
-    <value>به‌روزرسانی</value>
-  </data>
-  <data name="ZagrosSteel" xml:space="preserve">
-    <value>صبا فولاد زاگرس</value>
-  </data>
-  <data name="EsfahanSteel" xml:space="preserve">
-    <value>ذوب آهن اصفهان</value>
-  </data>
-  <data name="HasanRood" xml:space="preserve">
-    <value>حسن رود گیلان</value>
   </data>
   <data name="RebarNoMatch" xml:space="preserve">
     <value>برای این کارخانه و سایز قیمتی ثبت نشده است.</value>
