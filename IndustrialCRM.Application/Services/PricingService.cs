@@ -10,7 +10,10 @@ public sealed record CompetitorOffer(string Name, string Url, string Title, Comp
     DateTime CheckedUtc, string? Warning, bool Comparable);
 
 public sealed record PriceInput(int Id, long Version, string Amount, bool Publish);
-public sealed record RebarPriceRow(Product Product, int? Size, string? Grade, decimal? MarketPrice);
+public sealed record RebarPriceRow(Product Product, int? Size, string? Grade, decimal? MarketPrice)
+{
+    public string? SizeLabel { get; init; } = Size?.ToString(CultureInfo.InvariantCulture);
+}
 
 public sealed class PricingService(CrmDbContext db)
 {
@@ -28,12 +31,15 @@ public sealed class PricingService(CrmDbContext db)
         return products.Select(product =>
         {
             var fields = attributes[product.Id];
-            var size = fields.FirstOrDefault(a => TextHelper.Normalize(a.Name) is "سایز" or "قطر" or "size")?.Value;
+            var size = fields.FirstOrDefault(a => TextHelper.Normalize(a.Name) is "سایز" or "قطر" or "size" or "ابعاد" or "ضخامت" or "thickness" or "dimensions")?.Value;
             var grade = fields.FirstOrDefault(a => TextHelper.Normalize(a.Name) is "آنالیز" or "گرید" or "grade")?.Value;
             var market = offers.GetValueOrDefault(product.Id)?
                 .Where(o => o.Comparable && o.Quote.MarketPrice.HasValue)
                 .OrderByDescending(o => o.Quote.PublishedUtc).FirstOrDefault()?.Quote.MarketPrice;
-            return new RebarPriceRow(product, int.TryParse(TextHelper.Normalize(size), out var n) ? n : null, grade, market);
+            return new RebarPriceRow(product, int.TryParse(TextHelper.Normalize(size), out var n) ? n : null, grade?.Trim(), market)
+            {
+                SizeLabel = size?.Trim()
+            };
         }).OrderBy(row => row.Size ?? int.MaxValue).ThenBy(row => row.Product.Brand).ThenBy(row => row.Product.Code).ToList();
     }
 
@@ -67,6 +73,16 @@ public sealed class PricingService(CrmDbContext db)
             }).OrderByDescending(o => o.Comparable).ThenBy(o => o.Quote.Price).ToList());
     }
 
+    public static bool TryAmount(string? raw, out decimal amount)
+    {
+        var input = string.Concat((raw ?? "").Trim().Select(c => char.IsDigit(c)
+            ? (char)('0' + CharUnicodeInfo.GetDecimalDigitValue(c)) : c)).Replace('٫', '.').Replace('٬', ',');
+        amount = 0;
+        return System.Text.RegularExpressions.Regex.IsMatch(input, @"^(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2})?$") &&
+            decimal.TryParse(input.Replace(",", ""), NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture, out amount) && amount > 0 && amount <= 9999999999999999m;
+    }
+
     public async Task<string> Save(List<PriceInput> changes, string actor, CancellationToken ct)
     {
         var ids = changes.Select(c => c.Id).Distinct().ToArray();
@@ -80,11 +96,7 @@ public sealed class PricingService(CrmDbContext db)
         {
             if (!products.TryGetValue(change.Id, out var p) || (p.PriceUpdatedAt?.Ticks ?? 0) != change.Version)
                 return "اطلاعات یکی از کالاها تغییر کرده است. قیمت‌ها ذخیره نشدند. دوباره بررسی کنید.";
-            var input = string.Concat((change.Amount ?? "").Trim().Select(c => char.IsDigit(c)
-                ? (char)('0' + CharUnicodeInfo.GetDecimalDigitValue(c)) : c)).Replace('٫', '.').Replace('٬', ',');
-            if (!System.Text.RegularExpressions.Regex.IsMatch(input, @"^(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2})?$") ||
-                !decimal.TryParse(input.Replace(",", ""), NumberStyles.AllowDecimalPoint,
-                    CultureInfo.InvariantCulture, out var amount) || amount <= 0 || amount > 9999999999999999m)
+            if (!TryAmount(change.Amount, out var amount))
                 return $"قیمت {p.Code} معتبر نیست. هیچ تغییری ذخیره نشد.";
             if (change.Publish) p.IsActive = true;
             if (p.Price == amount) continue;

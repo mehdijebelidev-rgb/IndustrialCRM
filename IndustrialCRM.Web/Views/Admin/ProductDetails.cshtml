@@ -1,0 +1,100 @@
+@model IndustrialCRM.Domain.Entities.Product
+@{
+    ViewData["Title"] = "جزئیات کالا";
+    var tab = (string)ViewData["Tab"]!;
+    var sectionTitle = tab == "trading" ? "بازرگانی" : "محصولات";
+    var category = Model.Category;
+    var symbol = CatalogMenu.SteelGroups.FirstOrDefault(g => g.Slug == category.Slug)?.Icon;
+    var categoryVisible = category.IsActive && !category.IsDeleted &&
+        (category.Parent is null || (category.Parent.IsActive && !category.Parent.IsDeleted));
+    var tehran = TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran");
+    string LocalDate(DateTime utc) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), tehran)
+        .ToString("yyyy/MM/dd  HH:mm", System.Globalization.CultureInfo.GetCultureInfo("fa-IR"));
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/admin-products.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/product-details-admin.css" asp-append-version="true" />
+}
+<div class="goods product-view">
+    <nav class="pd-nav" aria-label="مسیر کالا">
+        <a asp-action="Products" asp-route-tab="@tab">→ بازگشت به @sectionTitle</a>
+        <span>جزئیات کالا</span>
+    </nav>
+    @if (TempData["Notice"] is string notice) { <p class="goods-notice" role="status">@notice</p> }
+    <header class="pd-hero">
+        <div class="pd-icon" aria-hidden="true">
+            @if (symbol != null) { <partial name="~/Views/Products/_SteelIcon.cshtml" model="symbol" /> }
+            else { <partial name="_CrmIcon" model="@("package")" /> }
+        </div>
+        <div class="pd-identity">
+            <div class="pd-path">@sectionTitle <span>/</span>
+                @if (category.Parent != null) { @category.Parent.Title <span>/</span> }
+                @category.Title
+            </div>
+            <h1>@Model.Title</h1>
+            <div class="pd-code">کد کالا <bdi dir="ltr">@Model.Code</bdi></div>
+        </div>
+        <span class="pd-badge @(Model.IsActive ? "is-on" : "")">@(Model.IsActive ? "فعال" : "غیرفعال")</span>
+    </header>
+    <div class="pd-layout">
+        <div class="pd-stack">
+            <section class="goods-panel pd-panel">
+                <h2><partial name="_CrmIcon" model="@("package")" /> مشخصات کالا</h2>
+                <dl class="pd-facts">
+                    <div><dt>برند / کارخانه</dt><dd>@(Model.Brand ?? "—")</dd></div>
+                    <div><dt>واحد فروش</dt><dd>@Model.Unit</dd></div>
+                    @foreach (var a in Model.Attributes)
+                    {
+                        <div><dt>@a.Name</dt><dd><bdi>@a.Value</bdi></dd></div>
+                    }
+                </dl>
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <h3>توضیحات</h3><p class="pd-description">@Model.Description</p>
+                }
+            </section>
+            <footer class="pd-meta">
+                <span>تاریخ ثبت <bdi dir="ltr">@LocalDate(Model.CreatedAt)</bdi></span>
+                <button type="button" class="goods-danger" data-delete="@Model.Id" data-title="@Model.Title">حذف کالا</button>
+            </footer>
+        </div>
+        <aside class="pd-stack" aria-label="مدیریت کالا">
+            <section class="goods-panel pd-panel">
+                <form method="post" asp-action="SetProductActive" class="pd-toggle">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="active" value="@(!Model.IsActive ? "true" : "false")" />
+                    <h2>وضعیت کالا</h2>
+                    <button type="submit" role="switch" aria-checked="@(Model.IsActive ? "true" : "false")"
+                            aria-label="فعال بودن کالا" title="@(Model.IsActive ? "غیرفعال کردن کالا" : "فعال کردن کالا")">
+                        <span aria-hidden="true"></span>@(Model.IsActive ? "فعال" : "غیرفعال")
+                    </button>
+                </form>
+                <p class="pd-hint">
+                    @if (!Model.IsActive) { <text>این کالا در سایت نمایش داده نمی‌شود.</text> }
+                    else if (!categoryVisible) { <text>کالا فعال است اما دسته‌بندی آن در سایت نمایش داده نمی‌شود.</text> }
+                    else { <text>مشتریان می‌توانند این کالا را در سایت ببینند.</text> }
+                </p>
+                @if (Model.IsActive && categoryVisible)
+                {
+                    <a class="pd-link" asp-controller="Products" asp-action="Details" asp-route-code="@Model.Code">مشاهده در سایت <span>↖</span></a>
+                }
+            </section>
+            <section class="goods-panel pd-panel pd-price">
+                <h2>قیمت فروش</h2>
+                @if (Model.Price is decimal price)
+                {
+                    <strong>@price.ToString("#,0.##") <small>تومان / @Model.Unit</small></strong>
+                }
+                else { <strong>تماس بگیرید</strong> }
+                @if (Model.PriceUpdatedAt is DateTime date)
+                {
+                    <p class="pd-hint">آخرین تغییر <bdi dir="ltr">@LocalDate(date)</bdi></p>
+                }
+                <a class="pd-link" asp-action="Pricing" asp-route-tab="@tab">قیمت‌گذاری <span>←</span></a>
+            </section>
+        </aside>
+    </div>
+    <partial name="_DeleteProduct" model="tab" />
+</div>
+@section Scripts { <script src="~/js/admin-products.js" asp-append-version="true"></script> }
+

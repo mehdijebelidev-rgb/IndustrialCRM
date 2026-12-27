@@ -1,3 +1,4 @@
+@using IndustrialCRM.Application.Helpers
 @using System.Globalization
 @using IndustrialCRM.Application.Services
 @model IReadOnlyList<RebarPriceRow>
@@ -7,75 +8,78 @@
         ? string.Concat(text.Select(c => char.IsAsciiDigit(c) ? (char)('۰' + c - '0') : c))
         : text;
     string Amount(decimal price) => Local(price.ToString("#,0.##", culture));
-    var mills = Model.Select(row => row.Product.Brand).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().Order();
-    var sizes = Model.Select(row => row.Size).OfType<int>().Distinct().Order();
+    string Mill(RebarPriceRow row) => TextHelper.Normalize(row.Product.Brand);
+    var groups = Model.GroupBy(Mill).OrderBy(g => g.Key.Length == 0).ThenBy(g => g.Key).ToList();
+    var sizes = Model.Select(r => r.SizeLabel).Where(s => !string.IsNullOrWhiteSpace(s)).Distinct();
+    var grades = Model.Select(r => r.Grade).Where(g => !string.IsNullOrWhiteSpace(g)).Distinct().Order();
     var perKg = Model.Count > 0 && Model.All(row => RebarMatching.Kg(row.Product.Unit));
 }
 
-<section id="rebarPrices" class="rebar-prices" hidden aria-labelledby="rebarHeading"
-         data-count-template="@T["RebarCount", "#"]">
-    <div class="rebar-toolbar">
-        <div>
-            <h2 id="rebarHeading">
-                <partial name="_SteelIcon" model="@("rebar")" />
-                @T["RebarPrices"]
-            </h2>
-            @if (Model.Count > 0)
+<section id="steelPrices" aria-label="@T["FilterProducts"]" data-count-template="@T["RebarCount", "#"]">
+    <div class="mill-tools">
+        <label class="mill-query">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" name="query" placeholder="@T["RebarSearch"]" aria-label="@T["RebarSearch"]" />
+        </label>
+        <select name="mill" aria-label="@T["RebarMill"]">
+            <option value="">@T["AllMills"]</option>
+            @foreach (var group in groups.Where(g => g.Key.Length > 0))
             {
-                <div class="rebar-source">@T[perKg ? "RebarPerKg" : "MoneyUnit"]</div>
+                <option value="@group.Key">@group.First().Product.Brand</option>
             }
-        </div>
-        <div class="rebar-filters" hidden="@(Model.Count == 0)">
-            <select class="form-select" aria-label="@T["RebarMill"]" name="mill">
-                <option value="">@T["AllMills"]</option>
-                @foreach (var mill in mills)
-                {
-                    <option value="@mill">@mill</option>
-                }
-            </select>
-            <select class="form-select" aria-label="@T["RebarSize"]" name="size">
-                <option value="">@T["AllSizes"]</option>
-                @foreach (var size in sizes)
-                {
-                    <option value="@size">@T["RebarSize"] @Local(size.ToString())</option>
-                }
-            </select>
-        </div>
+        </select>
+        <select name="size" aria-label="@T["RebarSize"]">
+            <option value="">@T["AllSizes"]</option>
+            @foreach (var size in sizes)
+            {
+                <option value="@size">@T["RebarSize"] @Local(size!)</option>
+            }
+        </select>
+        <select name="grade" aria-label="@T["RebarGrade"]">
+            <option value="">@T["AllGrades"]</option>
+            @foreach (var grade in grades)
+            {
+                <option value="@grade">@grade</option>
+            }
+        </select>
+        <button type="button" class="mill-reset" hidden>@T["ClearFilter"]</button>
     </div>
-    <div class="rebar-list">
-        <table aria-labelledby="rebarHeading">
-            <thead>
-                <tr>
-                    <th scope="col">@T["RebarItem"]</th>
-                    <th scope="col">@T["RebarGrade"]</th>
-                    <th scope="col">@T["RebarMarket"]</th>
-                    <th scope="col">@T["RebarOurPrice"]</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var row in Model)
-                {
-                    var item = row.Product;
-                    var title = item.DisplayTitle();
-                    <tr data-mill="@item.Brand" data-size="@row.Size">
-                        <th scope="row">
-                            <a asp-controller="Products" asp-action="Details" asp-route-code="@item.Code">@title</a>
-                            @if (!string.IsNullOrWhiteSpace(item.Brand) && !title.Contains(item.Brand))
-                            {
-                                <small>@item.Brand</small>
-                            }
-                            @if (!perKg)
-                            {
-                                <small>@item.DisplayUnit()</small>
-                            }
-                        </th>
-                        <td><bdi>@(row.Grade ?? "—")</bdi></td>
-                        <td>@(row.MarketPrice is decimal market ? Amount(market) : "—")</td>
-                        <td>@(item.Price is decimal price ? Amount(price) : T["CallForQuote"].Value)</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-        <p role="status" hidden>@T[Model.Count == 0 ? "NoProducts" : "RebarNoMatch"]</p>
-    </div>
+    @foreach (var group in groups)
+    {
+        var name = group.Key.Length == 0 ? T["UnknownMill"].Value : group.First().Product.Brand;
+        <article class="mill-card" data-mill="@group.Key">
+            <header>
+                <span class="mill-symbol" aria-hidden="true">
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                        <path d="M2 21V10l7-4v5l7-4v5h1l1-9h3l1 18H2Z M5 16h3m2 0h3m2 0h3"/>
+                    </svg>
+                </span>
+                <h2>@name</h2>
+                <span class="mill-count">@T["RebarCount", Local(group.Count().ToString())]</span>
+                <small>@T[perKg ? "RebarPerKg" : "MoneyUnit"]</small>
+            </header>
+            <div class="mill-columns" aria-hidden="true">
+                <span>@T["RebarItem"]</span><span>@T["RebarSize"]</span><span>@T["RebarGrade"]</span>
+                <span>@T["RebarMarket"]</span><span>@T["RebarOurPrice"]</span>
+            </div>
+            @foreach (var row in group.OrderBy(r => r.Product.Category.SortOrder).ThenBy(r => r.Grade).ThenBy(r => r.Size))
+            {
+                var item = row.Product;
+                var title = item.DisplayTitle();
+                <a class="mill-row" asp-controller="Products" asp-action="Details" asp-route-code="@item.Code"
+                   data-category="@item.Category.Slug" data-size="@row.SizeLabel" data-grade="@row.Grade"
+                   data-search="@name @item.Category.DisplayTitle() @title @item.Code @row.Grade">
+                    <span class="mill-title">@title
+                        @if (!perKg) { <small>@item.DisplayUnit()</small> }
+                    </span>
+                    <span><small>@T["RebarSize"]</small><bdi>@(row.SizeLabel is { Length: > 0 } size ? Local(size) : "—")</bdi></span>
+                    <span><small>@T["RebarGrade"]</small><bdi class="mill-grade">@(!string.IsNullOrWhiteSpace(row.Grade) ? row.Grade : "—")</bdi></span>
+                    <span class="mill-market"><small>@T["RebarMarket"]</small>@(row.MarketPrice is decimal market ? Amount(market) : "—")</span>
+                    <span class="mill-price"><small>@T["RebarOurPrice"]</small>@(item.Price is decimal price ? Amount(price) : T["CallForQuote"].Value)</span>
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </a>
+            }
+        </article>
+    }
+    <p role="status" hidden>@T[Model.Count == 0 ? "NoProducts" : "RebarNoMatch"]</p>
 </section>

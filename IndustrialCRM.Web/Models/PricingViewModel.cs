@@ -11,10 +11,7 @@ public sealed record PricingViewModel(
 
     public static PricingViewModel FromRows(IEnumerable<ProductPricingRow> rows)
     {
-        var trading = CatalogMenu.Trading.Select(item => item.Slug).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        trading.Add(CatalogMenu.RebarSlug);
-        var groups = rows.ToLookup(row => trading.Contains(row.CategorySlug) ||
-            (row.ParentSlug is not null && trading.Contains(row.ParentSlug)));
+        var groups = rows.ToLookup(row => CatalogMenu.IsTrading(row.CategorySlug, row.ParentSlug));
         return new PricingViewModel(groups[false].ToList(), groups[true].ToList());
     }
 }

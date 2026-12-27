@@ -1,0 +1,70 @@
+.goods { color:var(--industrial-ink); font-size:.92rem; overflow-wrap:anywhere; }
+.goods [hidden] { display:none !important; }
+.goods a { text-decoration:none; color:var(--industrial-accent); font-weight:650; }
+.goods a:hover { text-decoration:underline; }
+.goods-heading,.goods-tools,.goods-actions,.goods-tabs,.goods-tabs a,.goods-tools label,.goods-check {
+    display:flex; align-items:center; gap:.75rem; flex-wrap:wrap;
+}
+.goods-heading { justify-content:space-between; margin:1rem 0 1.4rem; }
+.goods-heading h1 { margin:0; }
+.goods button,.goods .goods-primary {
+    border:0; border-radius:10px; padding:.64rem 1rem; font-weight:650;
+    background:var(--industrial-head); color:var(--industrial-ink);
+}
+.goods .goods-primary { background:#135d97; color:white; }
+.goods .goods-danger { color:#b02738; background:#fff0f1; }
+.goods button:hover,.goods .goods-primary:hover { filter:brightness(.93); text-decoration:none; }
+.goods-panel,.goods dialog {
+    border:1px solid var(--industrial-border); background:var(--industrial-panel); color:inherit;
+    border-radius:18px; overflow:hidden; box-shadow:0 6px 24px #172f5109;
+}
+.goods-tabs { padding-inline:1.2rem; border-bottom:1px solid var(--industrial-border); }
+.goods-tabs a { padding:1rem; border-bottom:3px solid transparent; color:var(--industrial-muted); }
+.goods-tabs a[aria-current] { border-color:currentColor; color:var(--industrial-accent); }
+.goods-tabs span,.goods-status { padding:.2rem .65rem; border-radius:20px; font-size:.8rem; background:var(--industrial-head); }
+.goods-tabs svg { width:20px; height:20px; }
+.goods-tools { padding:1.2rem; }
+.goods input:not([type=checkbox]),.goods select,.goods textarea,.goods-tools label {
+    background:var(--industrial-panel); color:inherit; border:1px solid var(--industrial-border);
+    border-radius:10px; padding:.68rem .85rem; min-width:0;
+}
+.goods-tools label { flex:1 1 16rem; padding-block:0; flex-wrap:nowrap; }
+.goods-tools label input[type=search] { flex:1; border:none; padding-inline:0; }
+.goods-tools a { margin-inline-start:auto; }
+.goods-grid {
+    display:grid; grid-template-columns: minmax(0,1.7fr) 1fr 1fr 1fr .75fr 9rem;
+    gap:1rem; align-items:center; padding:1rem 1.3rem;
+}
+.goods-head { font-size:.83rem; background:var(--industrial-head); color:var(--industrial-muted); }
+.goods-row { border-top:1px solid var(--industrial-border); }
+.goods-row:hover { background:var(--industrial-alt); }
+.goods-row small,.goods dt { display:block; font-size:.82rem; color:var(--industrial-muted); margin-top:.3rem; }
+.goods-row a strong { color:var(--industrial-ink); }
+.goods-row button { padding:.4rem .6rem; }
+.goods-status { justify-self:start; }
+.goods-row[data-state=active] .goods-status,.goods-notice { color:var(--industrial-green); background:var(--industrial-badge); }
+.goods-notice,#goods-empty { padding:1rem; text-align:center; border-radius:10px; }
+.goods-form { padding:clamp(1rem,3vw,2rem); display:grid; gap:1.4rem; }
+.goods h2 { font-size:1.09rem; font-weight:800; margin:0; }
+.goods-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1.2rem; }
+.goods-fields dd { margin:.4rem 0; font-weight:700; }
+.goods-form label:not(.goods-check) { display:grid; gap:.55rem; }
+.goods-check input { width:18px; height:18px; }
+.goods .validation-summary-valid { display:none; }
+.goods .validation-summary-errors { color:#c43946; }
+.goods dialog { max-width:min(92vw,450px); padding:1.6rem; margin:auto; }
+.goods dialog::backdrop { background:#0b1c3280; }
+.goods dialog p { line-height:2; margin-block:1.2rem; }
+.goods dialog .goods-actions { justify-content:end; }
+@media(max-width:1150px) {
+    .goods-grid { grid-template-columns:1fr 1fr; gap:.8rem; }
+    .goods-head { display:none; }
+    .goods-row > a { grid-column:1/-1; }
+    .goods-row .goods-actions { grid-column:1/-1; justify-content:end; }
+}
+@media(max-width:560px) {
+    .goods-tabs { padding:0 .4rem; gap:.2rem; }
+    .goods-tabs a { flex:1; justify-content:center; padding:.9rem .2rem; gap:.35rem; font-size:.84rem; }
+    .goods-tabs svg { display:none; }
+    .goods-tools { padding:.8rem; }
+}

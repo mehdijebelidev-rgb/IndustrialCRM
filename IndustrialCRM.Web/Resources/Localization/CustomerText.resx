@@ -925,7 +925,12 @@
     <value>قیمت میلگرد</value>
   </data>
   <data name="RebarOurPrice" xml:space="preserve">
-    <value>قیمت خودمان</value>
+    <value>قیمت</value>
+  </data>
+  <data name="AllGrades" xml:space="preserve"><value>همه گریدها</value></data>
+  <data name="UnknownMill" xml:space="preserve"><value>کارخانه نامشخص</value></data>
+  <data name="RebarSearch" xml:space="preserve">
+    <value>جست‌وجوی کارخانه، سایز، گرید یا محصول</value>
   </data>
   <data name="RebarMarket" xml:space="preserve">
     <value>بازار</value>
@@ -946,16 +951,16 @@
     <value>سایز</value>
   </data>
   <data name="RebarGrade" xml:space="preserve">
-    <value>آنالیز</value>
+    <value>گرید</value>
   </data>
   <data name="RebarItem" xml:space="preserve">
     <value>نام محصول</value>
   </data>
   <data name="RebarNoMatch" xml:space="preserve">
-    <value>برای این کارخانه و سایز قیمتی ثبت نشده است.</value>
+    <value>کالایی با این مشخصات پیدا نشد.</value>
   </data>
   <data name="RebarCount" xml:space="preserve">
-    <value>{0} ردیف قیمت</value>
+    <value>{0} کالا</value>
   </data>
   <data name="SteelBeam" xml:space="preserve">
     <value>تیرآهن</value>

@@ -7,48 +7,77 @@
     const empty = catalog.querySelector(".products-empty-state");
     const track = catalog.querySelector(".steel-track");
     const clear = catalog.querySelector(".steel-clear");
-    const prices = catalog.querySelector("#rebarPrices");
+    const prices = catalog.querySelector("#steelPrices");
+    const fields = prices?.querySelectorAll("input, select");
+    const reset = prices?.querySelector(".mill-reset");
+    let category = "all";
 
-    function filterPrices() {
-        const mill = prices.querySelector('[name="mill"]').value;
-        const size = prices.querySelector('[name="size"]')?.value;
-        let visible = 0;
-        for (const row of prices.querySelectorAll("tbody tr")) {
-            const matches = (!mill || row.dataset.mill === mill) && (!size || row.dataset.size === size);
-            row.hidden = !matches;
-            if (!row.hidden) visible++;
-        }
-        prices.querySelector('[role="status"]').hidden = visible > 0;
-        count.textContent = prices.dataset.countTemplate.replace("#", visible.toLocaleString(document.documentElement.lang));
+    function normalize(value) {
+        return value.toLowerCase().replace(/[۰-۹٠-٩]/g, digit => digit.charCodeAt(0) % 16)
+            .replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").trim();
     }
 
-    prices?.addEventListener("change", filterPrices);
+    const mills = Array.from(prices?.querySelectorAll(".mill-card") ?? [], card => ({
+        card, badge: card.querySelector(".mill-count"),
+        rows: Array.from(card.querySelectorAll(".mill-row"), row => ({
+            row, text: normalize(row.dataset.search), size: normalize(row.dataset.size || "")
+        }))
+    }));
+
+    function filterPrices() {
+        const { query, mill, size, grade } = Object.fromEntries(Array.from(fields, f => [f.name, f.value]));
+        const terms = normalize(query).match(/[a-z]+\d+|\d+(?:[.٫]\d+)?|[^\s\d]+/g) ?? [];
+        const label = n => prices.dataset.countTemplate.replace("#", n.toLocaleString(document.documentElement.lang));
+        let visible = 0;
+        for (const group of mills) {
+            let hits = 0;
+            for (const entry of group.rows) {
+                const { row, text } = entry;
+                const data = row.dataset;
+                row.hidden = (category !== "all" && data.category !== category)
+                    || (!!mill && group.card.dataset.mill !== mill)
+                    || (!!size && data.size !== size) || (!!grade && data.grade !== grade)
+                    || !terms.every(term => /^\d/.test(term)
+                        ? entry.size.replace("٫", ".") === term.replace("٫", ".")
+                        : text.includes(term));
+                if (!row.hidden) hits++;
+            }
+            group.card.hidden = !hits;
+            group.badge.textContent = label(hits);
+            visible += hits;
+        }
+        reset.hidden = !Array.from(fields).some(field => field.value);
+        prices.querySelector('[role="status"]').hidden = visible > 0;
+        count.textContent = label(visible);
+    }
+
+    prices?.addEventListener("input", filterPrices);
+    reset?.addEventListener("click", () => {
+        for (const field of fields) field.value = "";
+        filterPrices();
+        fields[0].focus();
+    });
 
     function applyFilter(selected) {
-        const filter = selected?.dataset.filter ?? "all";
-        const showPrices = selected?.getAttribute("aria-controls") === "rebarPrices";
-        if (prices) {
-            prices.hidden = !showPrices;
-            if (!showPrices) {
-                for (const select of prices.querySelectorAll("select")) select.value = "";
-            }
-        }
+        category = selected?.dataset.filter ?? "all";
         for (const button of buttons) {
             const active = button === selected;
             button.classList.toggle("active", active);
             button.setAttribute("aria-pressed", String(active));
         }
-
+        if (prices) {
+            clear.hidden = category === "all";
+            filterPrices();
+            return;
+        }
         let hasResults = false;
         for (const card of cards) {
-            const matches = !showPrices && (filter === "all" || card.dataset.subcategory === filter);
+            const matches = category === "all" || card.dataset.subcategory === category;
             card.classList.toggle("d-none", !matches);
             if (matches) hasResults = true;
         }
-        if (showPrices) filterPrices();
-        else count.textContent = selected?.dataset.count ?? total;
-        empty.hidden = hasResults || showPrices;
-        if (clear) clear.hidden = filter === "all";
+        count.textContent = selected?.dataset.count ?? total;
+        empty.hidden = hasResults;
     }
 
     for (const button of buttons) {
@@ -59,6 +88,8 @@
     }
 
     if (!track) return;
+    const rebar = track.querySelector('[data-default="true"]');
+    if (rebar && prices) applyFilter(rebar);
     clear.addEventListener("click", () => applyFilter(null));
     const slider = track.closest(".steel-slider");
     const rail = track.querySelector(".steel-rail");

@@ -10,6 +10,12 @@ public static class CatalogMenu
     public const string IronAndSteelSlug = "iron-and-steel";
     public const string RebarSlug = "rebar";
 
+    public static bool IsTrading(string slug, string? parent) =>
+        string.Equals(slug, RebarSlug, StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(parent, RebarSlug, StringComparison.OrdinalIgnoreCase) ||
+        Trading.Any(t => t.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase) ||
+                         t.Slug.Equals(parent, StringComparison.OrdinalIgnoreCase));
+
     public static string FindRebarSlug(IEnumerable<Product> products, string localizedTitle)
     {
         var groups = products.Select(p => p.Category).DistinctBy(c => c.Slug).ToArray();

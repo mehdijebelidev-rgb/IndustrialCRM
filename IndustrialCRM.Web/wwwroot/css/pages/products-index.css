@@ -606,118 +606,71 @@
 @media (max-width: 575px) { .steel-track { --visible: 3; } }
 @media (max-width: 419px) { .steel-track { --visible: 2; } }
 
-.rebar-prices {
-    color: var(--sanayi-navy);
-    container-type: inline-size;
+#steelPrices { container-type:inline-size; color:#152e47; }
+#steelPrices [hidden] { display:none !important; }
+.mill-tools, .mill-card header, .mill-query { display:flex; align-items:center; gap:.75rem; }
+.mill-tools { flex-wrap:wrap; margin-bottom:1.4rem; }
+.mill-query, .mill-tools select {
+    min-width:0; height:46px; border:1px solid #d5e0ea; border-radius:12px;
+    background:white; padding-inline:.9rem; color:#304960; font-size:.875rem;
 }
-
-.rebar-toolbar,
-.rebar-toolbar h2,
-.rebar-source,
-.rebar-filters {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.65rem;
+.mill-query { flex:2 1 17rem; background:#f6f9fc; color:#53728e; }
+.mill-query input { width:100%; min-width:0; background:none; border:none; outline:none; color:#132e47; }
+.mill-query:focus-within, .mill-tools select:focus-visible, .mill-row:focus-visible {
+    outline:2px solid #2577cc; outline-offset:2px;
 }
-
-.rebar-toolbar {
-    justify-content: space-between;
-    margin-bottom: 1rem;
+.mill-tools select { flex:1 1 8rem; cursor:pointer; }
+.mill-reset { background:none; border:none; font-size:.82rem; color:#135baf; font-weight:700; }
+.mill-card {
+    border:1px solid #dce5ef; border-radius:18px; overflow:hidden; background:white;
+    box-shadow:0 6px 20px #1838550a; margin-bottom:1.4rem;
 }
-
-.rebar-toolbar h2 {
-    font-weight: 850;
-    font-size: 1.15rem;
-    margin: 0;
+.mill-card header {
+    padding:1rem 1.3rem; background:linear-gradient(115deg,#183d62,#0e2945); color:white;
 }
-
-.rebar-toolbar svg {
-    width: 30px;
-    color: var(--sanayi-blue);
+.mill-symbol { display:grid; place-items:center; width:40px; height:40px; color:#8ee4dc; background:#ffffff14; border-radius:12px; }
+.mill-card h2 { color:inherit; font-size:1.04rem; font-weight:800; margin:0; }
+.mill-count { border-radius:20px; background:#ffffff17; padding:.3rem .7rem; font-size:.76rem; white-space:nowrap; }
+.mill-card header small { margin-inline-start:auto; color:#d5e5f4; font-size:.78rem; }
+.mill-columns, .mill-row {
+    display:grid; grid-template-columns: minmax(0,2.4fr) 1fr 1fr 1.25fr 1.35fr 1rem;
+    align-items:center; text-align:center; gap:.65rem; padding:.8rem 1.35rem;
 }
-
-.rebar-source {
-    margin-top: 0.25rem;
-    font-size: 0.82rem;
-    color: #536b7d;
-    row-gap: 0.2rem;
+.mill-columns { background:#f5f8fc; color:#536b82; font-weight:650; font-size:.8rem; }
+.mill-columns :first-child, .mill-title { text-align:start; }
+.mill-row {
+    min-height:70px; border-top:1px solid #e8eef4; font-size:.92rem; color:inherit;
+    text-decoration:none; font-weight:650; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
 }
-
-.rebar-prices a {
-    color: var(--sanayi-blue);
-    text-underline-offset: 3px;
+.mill-row:hover, .mill-row:focus-visible { background:#f1f8ff; color:#15599b; outline-offset:-3px; }
+.mill-row i, .mill-market { color:#58718a; }
+[dir="ltr"] .mill-row i { transform:rotate(180deg); }
+.mill-grade { display:inline-block; padding:.3rem .8rem; background:#e9f1ff; color:#1e57a3; border-radius:8px; font:700 .88rem system-ui; }
+.mill-price { color:#007466; font-weight:850; }
+.mill-row small { display:block; font-size:.74rem; color:#586e83; font-weight:500; }
+#steelPrices [role="status"] { text-align:center; padding:2rem 0; color:#52697e; }
+@container (min-width: 701px) {
+    .mill-row span:not(.mill-title) small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 }
-
-.rebar-source span {
-    padding-inline-start: 0.65rem;
-    border-inline-start: 1px solid var(--sanayi-line);
+@container (max-width: 700px) {
+    .mill-query { flex-basis:100%; }
+    .mill-tools { gap:.5rem; }
+    .mill-tools select { flex:1 1 28%; padding-inline:.3rem; font-size:.78rem; }
+    .mill-card header { flex-wrap:wrap; padding:.85rem; gap:.55rem; }
+    .mill-card h2 { flex:1; font-size:.94rem; }
+    .mill-card header small { width:100%; }
+    .mill-columns { display:none; }
+    .mill-row { grid-template-columns:1fr 1fr 1.35fr 1.5fr; padding:1rem; text-align:start; gap:.8rem; font-size:.86rem; }
+    .mill-title { grid-column:1/-1; padding-inline-end:1rem; }
+    .mill-row i { grid-row:1; grid-column:-2/-1; justify-self:end; }
+    .mill-row .mill-title { grid-row:1; }
+    .mill-row small { margin-bottom:.25rem; }
+    .mill-grade { padding:.22rem .55rem; }
 }
-
-.rebar-filters .form-select {
-    width: auto;
-    border-color: var(--sanayi-line);
-    font-size: 0.875rem;
-    color: var(--sanayi-navy);
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.rebar-list {
-    overflow: auto;
-    border: 1px solid var(--sanayi-line);
-    border-radius: 12px;
-}
-
-.rebar-list table {
-    width: 100%;
-    text-align: center;
-    font-size: 0.92rem;
-    font-variant-numeric: tabular-nums;
-}
-
-.rebar-list thead {
-    background: var(--sanayi-navy);
-    color: white;
-}
-
-.rebar-list :is(th, td) {
-    padding: 0.85rem 1.1rem;
-}
-
-.rebar-list th:first-child {
-    text-align: start;
-    width: 38%;
-}
-
-.rebar-list tbody tr + tr {
-    border-top: 1px solid var(--sanayi-line);
-}
-
-.rebar-list small {
-    display: inline-block;
-    margin-inline-start: 0.6rem;
-    font-weight: 500;
-    color: #526a7c;
-}
-
-.rebar-list td:last-child {
-    background: var(--sanayi-surface);
-    color: var(--sanayi-blue);
-    font-weight: 850;
-}
-
-.rebar-list tbody tr:hover { background: var(--sanayi-highlight); }
-.rebar-list [role="status"] { text-align: center; margin: 1.5rem 0.5rem; }
-
-@container (max-width: 640px) {
-    .rebar-filters { width: 100%; gap: 0.4rem; flex-wrap: nowrap; }
-    .rebar-filters .form-select { flex: 1 1 auto; min-width: 0; font-size: 0.78rem; }
-    .rebar-list table { font-size: 0.79rem; }
-    .rebar-list :is(th, td) { padding: 0.65rem 0.25rem; }
-    .rebar-list th:first-child { width: 32%; padding-inline-start: 0.55rem; }
-    .rebar-list small { display: block; margin-inline-start: 0; }
-    .rebar-source { font-size: 0.75rem; }
+@container (max-width: 430px) {
+    .mill-row { grid-template-columns:1fr 1fr; }
+    .mill-tools select[name="mill"] { flex-basis:100%; }
+    .mill-query input { font-size:.78rem; }
 }
 
 .products-empty-state {

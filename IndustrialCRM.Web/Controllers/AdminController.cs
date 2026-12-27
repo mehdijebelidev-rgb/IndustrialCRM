@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace IndustrialCRM.Web.Controllers;
 
 [Authorize(Roles = AppRoles.Administrator)]
-public class AdminController(IAccountDirectory accounts, IProductService products, PricingService pricing) : Controller
+public partial class AdminController(IAccountDirectory accounts, IProductService products, PricingService pricing, ProductAdminService catalog) : Controller
 {
     [HttpGet]
     public IActionResult Index() => View();

@@ -18,6 +18,7 @@ builder.Services.AddHttpClient<ICompetitorScraper, IndustrialCRM.Infrastructure.
 builder.Services.AddScoped<MappingService>();
 builder.Services.AddScoped<CompetitorSync>();
 builder.Services.AddScoped<PricingService>();
+builder.Services.AddScoped<ProductAdminService>();
 if (builder.Configuration.GetValue("Competitors:WorkerEnabled", true))
     builder.Services.AddHostedService<IndustrialCRM.Web.BackgroundServices.CompetitorPriceWorker>();
 using var localSession = LocalDemoDatabase.TrackSession(builder.Environment, builder.Configuration);

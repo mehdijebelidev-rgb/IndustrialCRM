@@ -1,0 +1,13 @@
+@model string
+<dialog id="goods-delete" aria-labelledby="delete-title">
+    <form method="post" asp-action="DeleteProduct">
+        <input type="hidden" name="id" />
+        <input type="hidden" name="tab" value="@Model" />
+        <h2 id="delete-title">حذف کالا</h2>
+        <p>«<strong></strong>» از لیست کالاها، قیمت‌گذاری و سایت حذف می‌شود. سوابق قیمت و ارتباط با کالاهای رقبا محفوظ می‌ماند.</p>
+        <div class="goods-actions">
+            <button type="button" id="goods-cancel" autofocus>انصراف</button>
+            <button type="submit" class="goods-danger">تأیید حذف</button>
+        </div>
+    </form>
+</dialog>

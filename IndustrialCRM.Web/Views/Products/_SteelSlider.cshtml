@@ -32,7 +32,7 @@
             {
                 <button type="button" class="steel-card" aria-pressed="false"
                         data-filter="@item.Slug" data-count="@T["ItemCount", products[item.Slug].Count()]"
-                        aria-controls="@(item.Slug == rebarSlug ? "rebarPrices" : null)">
+                        aria-controls="steelPrices" data-default="@(item.Slug == rebarSlug ? "true" : null)">
                     <partial name="_SteelIcon" model="item.Icon" />
                     <span>@item.Title</span>
                 </button>

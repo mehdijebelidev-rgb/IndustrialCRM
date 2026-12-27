@@ -2,6 +2,8 @@
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    if (currentController == "Admin" && currentAction is "CreateProduct" or "ProductDetails")
+        currentAction = "Products";
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
     var isAdministrator = User.IsInRole(AppRoles.Administrator);
     var isLogin = string.Equals(currentController, "Login", StringComparison.OrdinalIgnoreCase);

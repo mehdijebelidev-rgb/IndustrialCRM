@@ -925,7 +925,12 @@
     <value>Rebar prices</value>
   </data>
   <data name="RebarOurPrice" xml:space="preserve">
-    <value>Our price</value>
+    <value>Price</value>
+  </data>
+  <data name="AllGrades" xml:space="preserve"><value>All grades</value></data>
+  <data name="UnknownMill" xml:space="preserve"><value>Unspecified mill</value></data>
+  <data name="RebarSearch" xml:space="preserve">
+    <value>Search mills, sizes, grades or products</value>
   </data>
   <data name="RebarMarket" xml:space="preserve">
     <value>Market</value>
@@ -952,10 +957,10 @@
     <value>Product</value>
   </data>
   <data name="RebarNoMatch" xml:space="preserve">
-    <value>No prices match this mill and size.</value>
+    <value>No products match your filters.</value>
   </data>
   <data name="RebarCount" xml:space="preserve">
-    <value>{0} prices</value>
+    <value>{0} items</value>
   </data>
   <data name="SteelBeam" xml:space="preserve">
     <value>Steel beam</value>
