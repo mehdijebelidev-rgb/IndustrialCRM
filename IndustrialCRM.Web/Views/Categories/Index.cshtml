@@ -4,9 +4,9 @@
 
     var popularSearches = new[]
     {
-        T["PopularDrillBit"].Value,
-        T["PopularDrillRod"].Value,
-        T["PopularHardHat"].Value
+        T["Rebar"].Value,
+        T["SteelBeam"].Value,
+        T["BlackSheet"].Value
     };
 
 }
@@ -22,8 +22,8 @@
         <div class="container py-5">
             <div class="row justify-content-center text-center">
                 <div class="col-12 col-xl-9">
-                    <h1 class="products-hero-title">@T["FindParts"]</h1>
-                    <p class="products-hero-subtitle">@T["FindPartsHint"]</p>
+                    <h1 class="products-hero-title">@T["FindProducts"]</h1>
+                    <p class="products-hero-subtitle">@T["FindProductsHint"]</p>
 
                     <form class="products-search-form mx-auto" asp-controller="Products" asp-action="Search" method="get">
                         <div class="products-search-bar">
@@ -33,7 +33,7 @@
                                    name="q"
                                    class="products-search-input"
                                    placeholder="@T["SearchExample"]"
-                                   aria-label="@T["SearchPart"]" />
+                                   aria-label="@T["SearchProduct"]" />
                         </div>
                     </form>
 

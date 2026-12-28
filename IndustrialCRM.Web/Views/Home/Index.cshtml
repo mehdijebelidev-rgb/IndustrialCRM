@@ -9,14 +9,9 @@
         (Icon: "bi-person-badge-fill", Title: T["PartnerTitle"], Desc: T["PartnerDescription"])
     };
 
-    var categories = Model.ToDictionary(item => item.Category.Slug, StringComparer.Ordinal);
-    var featuredCategories = new[]
-    {
-        (Slug: "drill-bits", TitleKey: "FeaturedDrillBits", Icon: "bi-wrench-adjustable"),
-        (Slug: "drill-rods", TitleKey: "FeaturedDrillRods", Icon: "bi-tools"),
-        (Slug: "compressor-parts", TitleKey: "FeaturedCompressors", Icon: "bi-gear-wide-connected"),
-        (Slug: "loader-excavator-parts", TitleKey: "FeaturedLoaders", Icon: "bi-truck-front-fill")
-    };
+    var featuredCategories = CatalogMenu.SteelGroups
+        .Where(group => group.Slug is CatalogMenu.RebarSlug or "steel-beam" or "black-sheet" or "z-profile")
+        .OrderByDescending(group => group.Slug == CatalogMenu.RebarSlug);
 }
 
 @section Styles {
@@ -42,7 +37,7 @@
                     </span>
 
                     <h1 class="sanayi-hero-title mt-3">
-                        @T["HeroTitleStart"] <span class="text-sanayi-light">@T["IndustrialParts"]</span> @T["HeroTitleEnd"]
+                        @T["HeroTitleStart"] <span class="text-sanayi-light">@T["SteelProducts"]</span> @T["HeroTitleEnd"]
                     </h1>
 
                     <p class="sanayi-hero-desc mt-3 mx-auto">
@@ -65,7 +60,7 @@
         </div>
     </section>
 
-    <!-- ۲. بخش چرا سنایی صنعت (ویژگی‌ها و مزایا) -->
+    <!-- ۲. بخش چرا سوپر اکشن (ویژگی‌ها و مزایا) -->
     <section id="about-us" class="sanayi-home-section py-5">
         <div class="container">
             <div class="text-center mb-4">
@@ -106,17 +101,15 @@
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
                 @foreach (var featured in featuredCategories)
                 {
-                    var cat = categories.GetValueOrDefault(featured.Slug);
                     <div class="col">
-                        <a asp-controller="@(cat is null ? "Categories" : "Products")"
-                           asp-action="@(cat is null ? "Index" : "Category")"
-                           asp-route-slug="@cat?.Category.Slug"
+                        <a asp-controller="Products" asp-action="Category"
+                           asp-route-slug="@CatalogMenu.IronAndSteelSlug" asp-route-group="@featured.Slug"
                            class="product-category-card">
                             <div class="product-category-icon-box" aria-hidden="true">
-                                <i class="bi @featured.Icon"></i>
+                                <partial name="~/Views/Products/_SteelIcon.cshtml" model="featured.Icon" />
                             </div>
-                            <h3 class="product-category-title"><bdi>@(cat?.Category.DisplayTitle() ?? T[featured.TitleKey].Value)</bdi></h3>
-                            <span class="product-category-count">@T["ItemCount", cat?.Count ?? 0]</span>
+                            <h3 class="product-category-title"><bdi>@T[featured.TitleKey]</bdi></h3>
+                            <span class="product-category-count">@T["BrowseSteelGroup"]</span>
                         </a>
                     </div>
                 }

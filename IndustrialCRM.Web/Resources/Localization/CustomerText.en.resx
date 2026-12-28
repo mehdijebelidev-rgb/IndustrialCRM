@@ -175,7 +175,7 @@
     <value>Super Action</value>
   </data>
   <data name="BrandSubtitle" xml:space="preserve">
-    <value>Simin Pour Manufacturing and Industrial Group</value>
+    <value>Iron and Steel Supply and Trading</value>
   </data>
   <data name="Breadcrumb" xml:space="preserve">
     <value>Breadcrumb</value>
@@ -199,7 +199,7 @@
     <value>Call for a quote</value>
   </data>
   <data name="CatalogTitle" xml:space="preserve">
-    <value>Parts and equipment catalog</value>
+    <value>Product catalog</value>
   </data>
   <data name="Categories" xml:space="preserve">
     <value>Categories</value>
@@ -247,22 +247,22 @@
     <value>Contact</value>
   </data>
   <data name="ContactBrand" xml:space="preserve">
-    <value>Contact Sanayi Sanat</value>
+    <value>Contact Super Action</value>
   </data>
   <data name="ContactFormDescription" xml:space="preserve">
-    <value>Tell us what you need and our sales team will get back to you as soon as possible.</value>
+    <value>Tell us which steel products you need, their specifications and the quantity so our sales team can contact you.</value>
   </data>
   <data name="ContactFormTitle" xml:space="preserve">
     <value>Send a message or request a quote</value>
   </data>
   <data name="ContactIntroduction" xml:space="preserve">
-    <value>Contact our sales team for technical advice, wholesale quotes or special orders.</value>
+    <value>Contact Super Action for current steel prices, availability and orders.</value>
   </data>
   <data name="ContactMessage" xml:space="preserve">
-    <value>Request details or part numbers</value>
+    <value>Product specifications and quantity</value>
   </data>
   <data name="ContactMessageExample" xml:space="preserve">
-    <value>Enter the product name, part number or machine model</value>
+    <value>5 tonnes of 20 mm A3 rebar for delivery in Tehran</value>
   </data>
   <data name="ContactPhone" xml:space="preserve">
     <value>Phone number</value>
@@ -271,7 +271,7 @@
     <value>Subject</value>
   </data>
   <data name="ContactSubjectExample" xml:space="preserve">
-    <value>e.g. drill bit quote, compressor parts or partnership inquiry</value>
+    <value>Rebar quote or steel beam order</value>
   </data>
   <data name="ContactSubmit" xml:space="preserve">
     <value>Submit request</value>
@@ -321,11 +321,11 @@
   <data name="FilterProducts" xml:space="preserve">
     <value>Filter by product subcategory</value>
   </data>
-  <data name="FindParts" xml:space="preserve">
-    <value>Find the part you need</value>
+  <data name="FindProducts" xml:space="preserve">
+    <value>Which steel products do you need?</value>
   </data>
-  <data name="FindPartsHint" xml:space="preserve">
-    <value>Search by part number, machine model or product name</value>
+  <data name="FindProductsHint" xml:space="preserve">
+    <value>Search by product, code, mill, size or grade.</value>
   </data>
   <data name="FirstName" xml:space="preserve">
     <value>First name</value>
@@ -352,25 +352,28 @@
     <value>Head office and warehouse</value>
   </data>
   <data name="HeadOfficeAddress" xml:space="preserve">
-    <value>Sanayi Sanat Industrial Complex, Qazvin Street / Jadeh Makhsoos, Tehran</value>
+    <value>Super Action Industrial Complex, Qazvin Street / Jadeh Makhsoos, Tehran</value>
+  </data>
+  <data name="BrowseSteelGroup" xml:space="preserve">
+    <value>View products</value>
   </data>
   <data name="HeroBadge" xml:space="preserve">
-    <value>Specialist supplier of drilling, construction and mining parts</value>
+    <value>Super Action Industrial and Trading Group</value>
   </data>
   <data name="HeroImage" xml:space="preserve">
-    <value>Industrial equipment and parts from Sanayi Sanat</value>
+    <value>Super Action iron and steel supply and trading</value>
   </data>
   <data name="HeroIntroduction" xml:space="preserve">
-    <value>Sanayi Sanat supplies drill bits and parts for compressors, loaders and excavators, with quick quotes and special terms for regular customers and industrial projects.</value>
+    <value>Compare rebar, beams, sheet and profiles by mill, size and grade, then request a quote from Super Action.</value>
   </data>
   <data name="HeroLabel" xml:space="preserve">
-    <value>About Sanayi Sanat</value>
+    <value>About Super Action</value>
   </data>
   <data name="HeroTitleEnd" xml:space="preserve">
-    <value>and mining equipment</value>
+    <value>for industry and construction</value>
   </data>
   <data name="HeroTitleStart" xml:space="preserve">
-    <value>Fast, reliable supply of</value>
+    <value>Supplying</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Home</value>
@@ -381,8 +384,8 @@
   <data name="Individual" xml:space="preserve">
     <value>Individual</value>
   </data>
-  <data name="IndustrialParts" xml:space="preserve">
-    <value>industrial parts</value>
+  <data name="SteelProducts" xml:space="preserve">
+    <value>iron and steel</value>
   </data>
   <data name="InquiryButtonLabel" xml:space="preserve">
     <value>Request a quote for {0}</value>
@@ -490,16 +493,7 @@
     <value>Popular categories</value>
   </data>
   <data name="PopularCategoriesDescription" xml:space="preserve">
-    <value>Find our most requested parts by category</value>
-  </data>
-  <data name="PopularDrillBit" xml:space="preserve">
-    <value>button drill bit</value>
-  </data>
-  <data name="PopularDrillRod" xml:space="preserve">
-    <value>drill rod</value>
-  </data>
-  <data name="PopularHardHat" xml:space="preserve">
-    <value>hard hat</value>
+    <value>Browse steel prices and specifications by product group.</value>
   </data>
   <data name="PopularSearches" xml:space="preserve">
     <value>Popular searches:</value>
@@ -541,10 +535,10 @@
     <value>Province</value>
   </data>
   <data name="QualityDescription" xml:space="preserve">
-    <value>We source genuine drilling, mining and construction parts directly from established brands.</value>
+    <value>Check the mill, size and grade to choose steel that meets your project requirements.</value>
   </data>
   <data name="QualityTitle" xml:space="preserve">
-    <value>Genuine parts and reliable quality</value>
+    <value>Compare steel specifications</value>
   </data>
   <data name="QuickFollowUp" xml:space="preserve">
     <value>Quick quotes and follow-up</value>
@@ -565,7 +559,7 @@
     <value>Register</value>
   </data>
   <data name="RegisterIntroduction" xml:space="preserve">
-    <value>Register with Sanayi Sanat as an individual or a business</value>
+    <value>Register with Super Action as an individual or a business</value>
   </data>
   <data name="RegisterLink" xml:space="preserve">
     <value>Register</value>
@@ -607,10 +601,10 @@
     <value>Search</value>
   </data>
   <data name="SearchExample" xml:space="preserve">
-    <value>e.g. 45 mm drill bit, code 7310 or L120 loader</value>
+    <value>Try 20 mm rebar, steel beams or hot-rolled sheet</value>
   </data>
-  <data name="SearchPart" xml:space="preserve">
-    <value>Search for a part</value>
+  <data name="SearchProduct" xml:space="preserve">
+    <value>Search products</value>
   </data>
   <data name="SearchResults" xml:space="preserve">
     <value>Search results</value>
@@ -619,7 +613,7 @@
     <value>Sign in</value>
   </data>
   <data name="SignInBenefits" xml:space="preserve">
-    <value>Sign in to access current prices, trade terms, order history and saved addresses.</value>
+    <value>Sign in to Super Action to see current steel prices, purchase terms, order history and saved addresses.</value>
   </data>
   <data name="SignInDetails" xml:space="preserve">
     <value>Sign-in details</value>
@@ -628,7 +622,7 @@
     <value>Sign in to see the current price</value>
   </data>
   <data name="SignInHeadingStart" xml:space="preserve">
-    <value>Your supplier for</value>
+    <value>Customer portal for</value>
   </data>
   <data name="SignInInstead" xml:space="preserve">
     <value>Sign in</value>
@@ -676,7 +670,7 @@
     <value>Street, building number and unit</value>
   </data>
   <data name="TechnicalCodeLabel" xml:space="preserve">
-    <value>Part number:</value>
+    <value>Product code</value>
   </data>
   <data name="Tehran" xml:space="preserve">
     <value>Tehran</value>
@@ -715,10 +709,10 @@
     <value>Quick quote on WhatsApp</value>
   </data>
   <data name="WhyBrand" xml:space="preserve">
-    <value>Why SuperAction?</value>
+    <value>Why Super Action?</value>
   </data>
   <data name="WhyDescription" xml:space="preserve">
-    <value>A partner for mining and construction projects and industrial workshops</value>
+    <value>Compare steel specifications, request a quote and place an order.</value>
   </data>
   <data name="YourAccountPrice" xml:space="preserve">
     <value>Account price</value>
@@ -737,18 +731,6 @@
   </data>
   <data name="DisplayTheme" xml:space="preserve">
     <value>Display theme</value>
-  </data>
-  <data name="FeaturedCompressors" xml:space="preserve">
-    <value>Compressor parts</value>
-  </data>
-  <data name="FeaturedDrillBits" xml:space="preserve">
-    <value>Drill bits</value>
-  </data>
-  <data name="FeaturedDrillRods" xml:space="preserve">
-    <value>Drill rods and pipes</value>
-  </data>
-  <data name="FeaturedLoaders" xml:space="preserve">
-    <value>Loader and excavator parts</value>
   </data>
   <data name="LightTheme" xml:space="preserve">
     <value>Light theme</value>
@@ -769,28 +751,28 @@
     <value>About the company</value>
   </data>
   <data name="CompanyAboutHeading" xml:space="preserve">
-    <value>Industrial parts, chosen with your operation in mind</value>
+    <value>Iron and steel supply and trading</value>
   </data>
   <data name="CompanyAboutLead" xml:space="preserve">
-    <value>{0} supplies parts and tools for mining and industrial operations.</value>
+    <value>{0} is an industrial and trading company supplying iron and steel for construction and industrial projects.</value>
   </data>
   <data name="CompanyIndustryImageAlt" xml:space="preserve">
     <value>An industrial workshop and production equipment</value>
   </data>
   <data name="CompanyStoryTitle" xml:space="preserve">
-    <value>From understanding the need to choosing the part</value>
+    <value>Choosing the right steel for your project</value>
   </data>
   <data name="CompanyStoryDescription" xml:space="preserve">
-    <value>Choosing a suitable part starts with understanding the equipment and its working conditions. Alongside drilling equipment, machinery parts and industrial tools, we review the technical requirements of each order to help customers make an informed choice.</value>
+    <value>We review the dimensions, grade and quantity of rebar, beams, sheet or profiles you need. We then compare specifications and prices across available mills.</value>
   </data>
   <data name="CompanyMissionDescription" xml:space="preserve">
-    <value>Our aim is to make enquiries, product selection and supply straightforward. Direct communication with customers and careful follow-up are central to that process.</value>
+    <value>Our goal is to make product specifications, prices and delivery terms clear before you order.</value>
   </data>
   <data name="CompanyCommitmentTitle" xml:space="preserve">
     <value>Our approach to working together</value>
   </data>
   <data name="CompanyCommitmentSelection" xml:space="preserve">
-    <value>Consider the compatibility of each part with its equipment and application</value>
+    <value>Check the size, grade and standard against project requirements</value>
   </data>
   <data name="CompanyCommitmentClarity" xml:space="preserve">
     <value>Provide clear information about specifications and supply conditions</value>
@@ -802,16 +784,16 @@
     <value>What we do</value>
   </data>
   <data name="CompanyPartsTitle" xml:space="preserve">
-    <value>Parts and tools supply</value>
+    <value>Steel supply</value>
   </data>
   <data name="CompanyPartsDescription" xml:space="preserve">
-    <value>Drilling parts, machinery supplies, fittings and tools for workshops and mines.</value>
+    <value>Rebar, beams, sheet and profiles for construction and industrial use.</value>
   </data>
   <data name="CompanyAdviceTitle" xml:space="preserve">
     <value>Product selection support</value>
   </data>
   <data name="CompanyAdviceDescription" xml:space="preserve">
-    <value>Reviewing part numbers, specifications and applications to match the requirements of your project.</value>
+    <value>Compare specifications and prices from different steel mills against your project requirements.</value>
   </data>
   <data name="CompanyFollowUpTitle" xml:space="preserve">
     <value>Order follow-up</value>
@@ -820,10 +802,10 @@
     <value>Coordination from the initial enquiry through specification checks and supply updates.</value>
   </data>
   <data name="CompanyContactTitle" xml:space="preserve">
-    <value>Talk to us about the parts you need</value>
+    <value>Contact us for a steel quote</value>
   </data>
   <data name="CompanyContactDescription" xml:space="preserve">
-    <value>Send the part number or equipment specifications so we can review your enquiry.</value>
+    <value>Send our sales team the product type, size, grade and quantity you need.</value>
   </data>
   <data name="CompanyCertificatesLead" xml:space="preserve">
     <value>Explore the company’s certificates, letters of appreciation and awards.</value>
@@ -847,13 +829,13 @@
     <value>Sample letter of appreciation</value>
   </data>
   <data name="CompanyAppreciationDescription" xml:space="preserve">
-    <value>An example of appreciation for supplying the parts and tools needed by an industrial business.</value>
+    <value>A sample letter of appreciation for supplying steel to an industrial project.</value>
   </data>
   <data name="CompanyHonorTitle" xml:space="preserve">
     <value>Sample award</value>
   </data>
   <data name="CompanyHonorDescription" xml:space="preserve">
-    <value>An example of an award recognising participation in a specialist industry and mining event.</value>
+    <value>A sample award for participation in an iron and steel exhibition.</value>
   </data>
   <data name="CompanyDocumentsContactTitle" xml:space="preserve">
     <value>Have a question about company documents?</value>
@@ -868,7 +850,7 @@
     <value>Location and business hours</value>
   </data>
   <data name="CompanyContactPrepareNote" xml:space="preserve">
-    <value>For a more precise quote, have the product name, part number or equipment model ready.</value>
+    <value>For an accurate quote, specify the steel product, size, grade, quantity and delivery location.</value>
   </data>
   <data name="Trading" xml:space="preserve">
     <value>Trading</value>

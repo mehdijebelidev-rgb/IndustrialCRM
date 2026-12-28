@@ -10,12 +10,15 @@
     var filters = new List<(string Slug, string Title, string Icon)>();
 
     // Keep the menu available before the catalog is populated, including any custom groups.
+    var selectedSlug = rebarSlug;
     foreach (var item in CatalogMenu.SteelGroups)
     {
         var title = T[item.TitleKey].Value;
         var slug = item.Slug == CatalogMenu.RebarSlug ? rebarSlug : item.Slug;
         var category = categories.Find(c => c.Slug == slug) ?? categories.Find(c => c.DisplayTitle() == title);
         filters.Add((category?.Slug ?? item.Slug, category?.DisplayTitle() ?? title, item.Icon));
+        if (Context.Request.Query["group"] == item.Slug)
+            selectedSlug = category?.Slug ?? item.Slug;
         if (category != null)
             categories.Remove(category);
     }
@@ -32,7 +35,7 @@
             {
                 <button type="button" class="steel-card" aria-pressed="false"
                         data-filter="@item.Slug" data-count="@T["ItemCount", products[item.Slug].Count()]"
-                        aria-controls="steelPrices" data-default="@(item.Slug == rebarSlug ? "true" : null)">
+                        aria-controls="steelPrices" data-default="@(item.Slug == selectedSlug ? "true" : null)">
                     <partial name="_SteelIcon" model="item.Icon" />
                     <span>@item.Title</span>
                 </button>

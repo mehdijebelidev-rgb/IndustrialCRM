@@ -175,7 +175,7 @@
     <value>سوپر اکشن</value>
   </data>
   <data name="BrandSubtitle" xml:space="preserve">
-    <value>گروه تولیدی صنعتی سیمین پور</value>
+    <value>مجموعه صنعتی و بازرگانی آهن‌آلات</value>
   </data>
   <data name="Breadcrumb" xml:space="preserve">
     <value>مسیر صفحه</value>
@@ -199,7 +199,7 @@
     <value>تماس بگیرید</value>
   </data>
   <data name="CatalogTitle" xml:space="preserve">
-    <value>کاتالوگ قطعات و کالاها</value>
+    <value>کاتالوگ محصولات</value>
   </data>
   <data name="Categories" xml:space="preserve">
     <value>دسته‌بندی‌ها</value>
@@ -247,22 +247,22 @@
     <value>تماس</value>
   </data>
   <data name="ContactBrand" xml:space="preserve">
-    <value>ارتباط با سنایی صنعت</value>
+    <value>ارتباط با سوپر اکشن</value>
   </data>
   <data name="ContactFormDescription" xml:space="preserve">
-    <value>مشخصات قطعه یا درخواست خود را بنویسید تا کارشناسان ما در کوتاه‌ترین زمان با شما تماس بگیرند.</value>
+    <value>نوع آهن‌آلات، مشخصات فنی و مقدار موردنیاز را بنویسید تا کارشناسان فروش با شما تماس بگیرند.</value>
   </data>
   <data name="ContactFormTitle" xml:space="preserve">
     <value>ارسال پیام یا درخواست استعلام</value>
   </data>
   <data name="ContactIntroduction" xml:space="preserve">
-    <value>برای دریافت مشاوره فنی، استعلام قیمت عمده یا ثبت سفارش قطعات خاص با کارشناسان فروش ما در ارتباط باشید.</value>
+    <value>برای استعلام قیمت روز آهن‌آلات، بررسی موجودی یا ثبت سفارش با کارشناسان فروش سوپر اکشن تماس بگیرید.</value>
   </data>
   <data name="ContactMessage" xml:space="preserve">
-    <value>شرح درخواست یا کد قطعات</value>
+    <value>مشخصات کالا و مقدار موردنیاز</value>
   </data>
   <data name="ContactMessageExample" xml:space="preserve">
-    <value>نام کالا، کد فنی یا مدل دستگاه را بنویسید...</value>
+    <value>میلگرد آجدار سایز ۲۰، گرید A3، پنج تن، تحویل در تهران</value>
   </data>
   <data name="ContactPhone" xml:space="preserve">
     <value>شماره تماس</value>
@@ -271,7 +271,7 @@
     <value>موضوع درخواست</value>
   </data>
   <data name="ContactSubjectExample" xml:space="preserve">
-    <value>استعلام قیمت سرمته، قطعات کمپرسور، درخواست همکاری و...</value>
+    <value>استعلام قیمت میلگرد یا سفارش تیرآهن</value>
   </data>
   <data name="ContactSubmit" xml:space="preserve">
     <value>ثبت و ارسال درخواست</value>
@@ -321,11 +321,11 @@
   <data name="FilterProducts" xml:space="preserve">
     <value>فیلتر زیرگروه کالاها</value>
   </data>
-  <data name="FindParts" xml:space="preserve">
-    <value>قطعه‌ای که لازم داری را پیدا کن</value>
+  <data name="FindProducts" xml:space="preserve">
+    <value>چه نوع آهن‌آلاتی نیاز دارید؟</value>
   </data>
-  <data name="FindPartsHint" xml:space="preserve">
-    <value>با کد قطعه، مدل دستگاه یا نام کالا جست‌وجو کن</value>
+  <data name="FindProductsHint" xml:space="preserve">
+    <value>با نام کالا، کد، کارخانه، سایز یا گرید جست‌وجو کنید.</value>
   </data>
   <data name="FirstName" xml:space="preserve">
     <value>نام</value>
@@ -352,25 +352,28 @@
     <value>نشانی دفتر مرکزی و انبار</value>
   </data>
   <data name="HeadOfficeAddress" xml:space="preserve">
-    <value>تهران، خیابان قزوین / جاده مخصوص، مجتمع صنعتی سنایی صنعت</value>
+    <value>تهران، خیابان قزوین / جاده مخصوص، مجتمع صنعتی سوپر اکشن</value>
+  </data>
+  <data name="BrowseSteelGroup" xml:space="preserve">
+    <value>مشاهده کالاها</value>
   </data>
   <data name="HeroBadge" xml:space="preserve">
-    <value>تأمین تخصصی قطعات حفاری، راه‌سازی و معدنی</value>
+    <value>مجموعه صنعتی و بازرگانی سوپر اکشن</value>
   </data>
   <data name="HeroImage" xml:space="preserve">
-    <value>تجهیزات و قطعات صنعتی سنایی صنعت</value>
+    <value>سوپر اکشن، مجموعه صنعتی و بازرگانی آهن‌آلات</value>
   </data>
   <data name="HeroIntroduction" xml:space="preserve">
-    <value>در سنایی صنعت مجموعه کاملی از سرمته و مته حفاری، قطعات کمپرسور، لودر و بیل مکانیکی را با استعلام فوری قیمت و شرایط ویژه برای مشتریان ثابت و پروژه‌های صنعتی در اختیار دارید.</value>
+    <value>در سوپر اکشن، میلگرد، تیرآهن، ورق و پروفیل را بر اساس کارخانه، سایز و گرید مقایسه کنید و برای سفارش خود قیمت بگیرید.</value>
   </data>
   <data name="HeroLabel" xml:space="preserve">
-    <value>معرفی سنایی صنعت</value>
+    <value>معرفی سوپر اکشن</value>
   </data>
   <data name="HeroTitleEnd" xml:space="preserve">
-    <value>و معدنی</value>
+    <value>برای پروژه‌های صنعتی و ساختمانی</value>
   </data>
   <data name="HeroTitleStart" xml:space="preserve">
-    <value>تأمین سریع و مطمئن</value>
+    <value>تأمین و فروش</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>خانه</value>
@@ -381,8 +384,8 @@
   <data name="Individual" xml:space="preserve">
     <value>مشتری حقیقی</value>
   </data>
-  <data name="IndustrialParts" xml:space="preserve">
-    <value>قطعات صنعتی</value>
+  <data name="SteelProducts" xml:space="preserve">
+    <value>آهن‌آلات</value>
   </data>
   <data name="InquiryButtonLabel" xml:space="preserve">
     <value>استعلام سریع {0}</value>
@@ -490,16 +493,7 @@
     <value>دسته‌بندی‌های پرکاربرد</value>
   </data>
   <data name="PopularCategoriesDescription" xml:space="preserve">
-    <value>دسترسی سریع به پرتقاضاترین گروه‌های قطعات</value>
-  </data>
-  <data name="PopularDrillBit" xml:space="preserve">
-    <value>سرمته دکمه‌ای</value>
-  </data>
-  <data name="PopularDrillRod" xml:space="preserve">
-    <value>میله حفاری</value>
-  </data>
-  <data name="PopularHardHat" xml:space="preserve">
-    <value>کلاه ایمنی</value>
+    <value>قیمت و مشخصات آهن‌آلات را به تفکیک گروه کالا ببینید.</value>
   </data>
   <data name="PopularSearches" xml:space="preserve">
     <value>جست‌وجوهای پرتکرار:</value>
@@ -541,10 +535,10 @@
     <value>استان</value>
   </data>
   <data name="QualityDescription" xml:space="preserve">
-    <value>تأمین مستقیم قطعات اصلی و معتبر حفاری، معدنی و راه‌سازی از برندهای شناخته‌شده.</value>
+    <value>نام کارخانه، سایز و گرید را بررسی کنید تا محصول متناسب با نیاز پروژه را انتخاب کنید.</value>
   </data>
   <data name="QualityTitle" xml:space="preserve">
-    <value>ضمانت اصالت و کیفیت</value>
+    <value>انتخاب بر اساس مشخصات فنی</value>
   </data>
   <data name="QuickFollowUp" xml:space="preserve">
     <value>استعلام و پیگیری سریع</value>
@@ -565,7 +559,7 @@
     <value>ثبت‌نام</value>
   </data>
   <data name="RegisterIntroduction" xml:space="preserve">
-    <value>ثبت‌نام مشتریان حقیقی و حقوقی در سامانه سنایی صنعت</value>
+    <value>ثبت‌نام مشتریان حقیقی و حقوقی در سامانه سوپر اکشن</value>
   </data>
   <data name="RegisterLink" xml:space="preserve">
     <value>ثبت‌نام کنید</value>
@@ -607,10 +601,10 @@
     <value>جست‌وجو</value>
   </data>
   <data name="SearchExample" xml:space="preserve">
-    <value>مثلاً: سرمته ۴۵ یا کد 7310 یا لودر L120</value>
+    <value>مثلاً میلگرد ۲۰، تیرآهن یا ورق سیاه</value>
   </data>
-  <data name="SearchPart" xml:space="preserve">
-    <value>جستجوی قطعه</value>
+  <data name="SearchProduct" xml:space="preserve">
+    <value>جست‌وجوی کالا</value>
   </data>
   <data name="SearchResults" xml:space="preserve">
     <value>نتایج جست‌وجو</value>
@@ -619,7 +613,7 @@
     <value>ورود</value>
   </data>
   <data name="SignInBenefits" xml:space="preserve">
-    <value>با ورود به پنل مشتریان سنایی صنعت، به قیمت‌های به‌روز، شرایط ویژه همکاران و تاریخچه سفارش‌ها و آدرس‌های خود دسترسی مستقیم خواهید داشت.</value>
+    <value>در پنل سوپر اکشن، قیمت روز آهن‌آلات، شرایط خرید، سوابق سفارش و نشانی‌های خود را ببینید.</value>
   </data>
   <data name="SignInDetails" xml:space="preserve">
     <value>اطلاعات ورود به سامانه</value>
@@ -628,7 +622,7 @@
     <value>ورود به حساب برای مشاهده قیمت روز</value>
   </data>
   <data name="SignInHeadingStart" xml:space="preserve">
-    <value>سامانه جامع تأمین</value>
+    <value>پنل مشتریان</value>
   </data>
   <data name="SignInInstead" xml:space="preserve">
     <value>وارد حساب شوید</value>
@@ -676,7 +670,7 @@
     <value>خیابان، کوچه، پلاک، واحد...</value>
   </data>
   <data name="TechnicalCodeLabel" xml:space="preserve">
-    <value>کد فنی:</value>
+    <value>کد کالا</value>
   </data>
   <data name="Tehran" xml:space="preserve">
     <value>تهران</value>
@@ -718,7 +712,7 @@
     <value>چرا سوپر اکشن؟</value>
   </data>
   <data name="WhyDescription" xml:space="preserve">
-    <value>همراه مطمئن پروژه‌های معدنی، عمرانی و کارگاه‌های صنعتی</value>
+    <value>از مقایسه مشخصات آهن‌آلات تا استعلام قیمت و ثبت سفارش</value>
   </data>
   <data name="YourAccountPrice" xml:space="preserve">
     <value>قیمت ویژه حساب</value>
@@ -737,18 +731,6 @@
   </data>
   <data name="DisplayTheme" xml:space="preserve">
     <value>تم نمایش</value>
-  </data>
-  <data name="FeaturedCompressors" xml:space="preserve">
-    <value>قطعات کمپرسور</value>
-  </data>
-  <data name="FeaturedDrillBits" xml:space="preserve">
-    <value>سرمته و مته حفاری</value>
-  </data>
-  <data name="FeaturedDrillRods" xml:space="preserve">
-    <value>میله و لوله حفاری</value>
-  </data>
-  <data name="FeaturedLoaders" xml:space="preserve">
-    <value>قطعات لودر و بیل</value>
   </data>
   <data name="LightTheme" xml:space="preserve">
     <value>تم روشن</value>
@@ -769,28 +751,28 @@
     <value>درباره شرکت</value>
   </data>
   <data name="CompanyAboutHeading" xml:space="preserve">
-    <value>تأمین قطعات، همراه با شناخت نیاز صنعت</value>
+    <value>تأمین و بازرگانی آهن‌آلات</value>
   </data>
   <data name="CompanyAboutLead" xml:space="preserve">
-    <value>{0} در زمینه تأمین قطعات و ابزار موردنیاز معادن و مجموعه‌های صنعتی فعالیت می‌کند.</value>
+    <value>{0} مجموعه‌ای صنعتی و بازرگانی در زمینه تأمین و فروش آهن‌آلات برای پروژه‌های ساختمانی و صنعتی است.</value>
   </data>
   <data name="CompanyIndustryImageAlt" xml:space="preserve">
     <value>نمایی از سالن صنعتی و تجهیزات تولید</value>
   </data>
   <data name="CompanyStoryTitle" xml:space="preserve">
-    <value>از شناخت نیاز تا انتخاب قطعه</value>
+    <value>انتخاب آهن‌آلات متناسب با پروژه</value>
   </data>
   <data name="CompanyStoryDescription" xml:space="preserve">
-    <value>انتخاب قطعه مناسب با شناخت دستگاه و شرایط کار آن آغاز می‌شود. در کنار عرضه تجهیزات حفاری، قطعات ماشین‌آلات و ابزار صنعتی، مشخصات فنی هر سفارش را بررسی می‌کنیم تا انتخاب برای مشتری روشن‌تر باشد.</value>
+    <value>برای خرید میلگرد، تیرآهن، ورق یا پروفیل، نوع محصول، ابعاد، گرید و مقدار موردنیاز را با شما بررسی می‌کنیم. سپس گزینه‌های موجود از کارخانه‌های مختلف را از نظر مشخصات و قیمت مقایسه می‌کنیم.</value>
   </data>
   <data name="CompanyMissionDescription" xml:space="preserve">
-    <value>هدف ما ایجاد مسیری روشن برای استعلام، انتخاب و تأمین کالا است. ارتباط مستقیم با مشتری و پیگیری درخواست‌ها، بخش اصلی این مسیر را شکل می‌دهد.</value>
+    <value>هدف ما این است که خریدار پیش از ثبت سفارش، مشخصات محصول، قیمت و شرایط تحویل را بداند.</value>
   </data>
   <data name="CompanyCommitmentTitle" xml:space="preserve">
     <value>تعهد ما در همکاری</value>
   </data>
   <data name="CompanyCommitmentSelection" xml:space="preserve">
-    <value>توجه به سازگاری قطعه با دستگاه و کاربرد آن</value>
+    <value>بررسی سایز، گرید و استاندارد محصول بر اساس نیاز پروژه</value>
   </data>
   <data name="CompanyCommitmentClarity" xml:space="preserve">
     <value>ارائه اطلاعات روشن درباره مشخصات و شرایط تأمین</value>
@@ -802,16 +784,16 @@
     <value>حوزه‌های فعالیت ما</value>
   </data>
   <data name="CompanyPartsTitle" xml:space="preserve">
-    <value>تأمین قطعات و ابزار</value>
+    <value>تأمین آهن‌آلات</value>
   </data>
   <data name="CompanyPartsDescription" xml:space="preserve">
-    <value>قطعات حفاری، لوازم ماشین‌آلات، اتصالات و ابزار موردنیاز کارگاه‌ها و معادن.</value>
+    <value>تأمین میلگرد، تیرآهن، انواع ورق و پروفیل برای پروژه‌های ساختمانی و مصارف صنعتی.</value>
   </data>
   <data name="CompanyAdviceTitle" xml:space="preserve">
     <value>راهنمایی در انتخاب</value>
   </data>
   <data name="CompanyAdviceDescription" xml:space="preserve">
-    <value>بررسی کد فنی، مشخصات و کاربرد کالا برای انتخاب متناسب با نیاز پروژه.</value>
+    <value>مقایسه مشخصات فنی و قیمت محصولات کارخانه‌های مختلف بر اساس نیاز پروژه.</value>
   </data>
   <data name="CompanyFollowUpTitle" xml:space="preserve">
     <value>پیگیری سفارش</value>
@@ -820,10 +802,10 @@
     <value>هماهنگی از مرحله استعلام تا تأیید مشخصات و اطلاع‌رسانی وضعیت تأمین کالا.</value>
   </data>
   <data name="CompanyContactTitle" xml:space="preserve">
-    <value>برای انتخاب قطعه با ما در ارتباط باشید</value>
+    <value>برای استعلام قیمت آهن‌آلات با ما تماس بگیرید</value>
   </data>
   <data name="CompanyContactDescription" xml:space="preserve">
-    <value>کد فنی یا مشخصات دستگاه را بفرستید تا درخواست شما بررسی شود.</value>
+    <value>نوع محصول، سایز، گرید و مقدار موردنیاز را برای کارشناسان فروش بفرستید.</value>
   </data>
   <data name="CompanyCertificatesLead" xml:space="preserve">
     <value>گواهینامه‌ها، تقدیرنامه‌ها و افتخارات شرکت را در این بخش می‌توانید مشاهده کنید.</value>
@@ -847,13 +829,13 @@
     <value>نمونه تقدیرنامه همکاری</value>
   </data>
   <data name="CompanyAppreciationDescription" xml:space="preserve">
-    <value>نمونه تقدیر از همکاری در تأمین قطعات و ابزار موردنیاز یک مجموعه صنعتی.</value>
+    <value>نمونه تقدیرنامه برای همکاری در تأمین آهن‌آلات یک پروژه صنعتی.</value>
   </data>
   <data name="CompanyHonorTitle" xml:space="preserve">
     <value>نمونه لوح افتخار</value>
   </data>
   <data name="CompanyHonorDescription" xml:space="preserve">
-    <value>نمونه لوح تقدیر از حضور و مشارکت شرکت در یک رویداد تخصصی صنعت و معدن.</value>
+    <value>نمونه لوح تقدیر برای حضور در نمایشگاه تخصصی آهن و فولاد.</value>
   </data>
   <data name="CompanyDocumentsContactTitle" xml:space="preserve">
     <value>درباره مدارک شرکت پرسشی دارید؟</value>
@@ -868,7 +850,7 @@
     <value>نشانی و ساعات کاری</value>
   </data>
   <data name="CompanyContactPrepareNote" xml:space="preserve">
-    <value>برای استعلام دقیق‌تر، نام کالا، کد فنی یا مدل دستگاه را آماده کنید.</value>
+    <value>برای استعلام دقیق‌تر، نوع آهن‌آلات، سایز، گرید، مقدار و محل تحویل را آماده کنید.</value>
   </data>
   <data name="Trading" xml:space="preserve">
     <value>بازرگانی</value>
