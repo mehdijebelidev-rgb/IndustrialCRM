@@ -12,6 +12,8 @@
     var groups = Model.GroupBy(Mill).OrderBy(g => g.Key.Length == 0).ThenBy(g => g.Key).ToList();
     var sizes = Model.Select(r => r.SizeLabel).Where(s => !string.IsNullOrWhiteSpace(s)).Distinct();
     var grades = Model.Select(r => r.Grade).Where(g => !string.IsNullOrWhiteSpace(g)).Distinct().Order();
+    var fa = culture.TwoLetterISOLanguageName == "fa";
+    var tehran = TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran");
     var perKg = Model.Count > 0 && Model.All(row => RebarMatching.Kg(row.Product.Unit));
 }
 
@@ -47,7 +49,7 @@
     @foreach (var group in groups)
     {
         var name = group.Key.Length == 0 ? T["UnknownMill"].Value : group.First().Product.Brand;
-        var simple = group.All(r => string.IsNullOrWhiteSpace(r.SizeLabel) && string.IsNullOrWhiteSpace(r.Grade) && r.MarketPrice == null);
+        var simple = group.All(r => string.IsNullOrWhiteSpace(r.SizeLabel) && string.IsNullOrWhiteSpace(r.Grade) && r.Ahan100 == null && r.MarketPrice == null);
         <article class="mill-card @(simple ? "mill-simple" : "")" data-mill="@group.Key">
             <header>
                 <span class="mill-symbol" aria-hidden="true">
@@ -82,7 +84,19 @@
                     {
                         <span><small>@T["RebarSize"]</small><bdi>@(row.SizeLabel is { Length: > 0 } size ? Local(size) : "—")</bdi></span>
                         <span><small>@T["RebarGrade"]</small><bdi class="mill-grade">@(!string.IsNullOrWhiteSpace(row.Grade) ? row.Grade : "—")</bdi></span>
-                        <span class="mill-market"><small>@T["RebarMarket"]</small>@(row.MarketPrice is decimal market ? Amount(market) : "—")</span>
+                        <span class="mill-market">
+                            <small>@T["RebarMarket"]</small>
+                            @if (row.Ahan100 is { } quote)
+                            {
+                                @(quote.Price is decimal value ? Amount(value) : T["CallForQuote"].Value)
+                                <time dir="ltr" datetime="@quote.PublishedUtc.ToString("O")">@Local(TimeZoneInfo.ConvertTimeFromUtc(quote.PublishedUtc, tehran).ToString("MM/dd HH:mm", culture))</time>
+                                <em>@(quote.IncludesVat ? (fa ? "با مالیات" : "Incl. VAT") : (fa ? "بدون مالیات" : "Excl. VAT"))</em>
+                            }
+                            else
+                            {
+                                @(row.MarketPrice is decimal market ? Amount(market) : "—")
+                            }
+                        </span>
                     }
                     <span class="mill-price"><small>@T["RebarOurPrice"]</small>@(item.Price is decimal price ? Amount(price) : T["CallForQuote"].Value)</span>
                     <i class="bi bi-chevron-left" aria-hidden="true"></i>

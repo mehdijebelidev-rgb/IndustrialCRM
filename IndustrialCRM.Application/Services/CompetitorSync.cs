@@ -80,6 +80,9 @@ public sealed class CompetitorSync(CrmDbContext db, IEnumerable<ICompetitorScrap
                 });
             }
             var matches = await matching.AutoMatch(current, ct);
+            if (source.Url == IndustrialCRM.Infrastructure.CompetitorScrapers.Ahan100Scraper.Address &&
+                source.CategorySlug == "rebar")
+                matches += await matching.ImportAhan100(current, ct);
             source.LastAttemptUtc = source.LastSuccessUtc = now;
             db.PriceSyncLogs.Add(new() { SourceId = sourceId, AtUtc = now, Count = rows.Count });
             await db.SaveChangesAsync(ct);

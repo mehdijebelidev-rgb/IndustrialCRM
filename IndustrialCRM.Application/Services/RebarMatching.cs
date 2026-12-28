@@ -80,6 +80,48 @@ public sealed class MappingService(CrmDbContext db)
                 (x.Category.Slug == "rebar" || x.Category.Title == "میلگرد"))
             .OrderBy(x => x.Code).ToListAsync(ct);
 
+    private static string CodeFor(CompetitorProduct item) => $"RB-{item.SourceId}-{item.ExternalKey}";
+
+    private static Product NewRebar(CompetitorProduct item, Category category, bool active)
+    {
+        return new Product
+        {
+            Code = CodeFor(item), Title = $"میلگرد آجدار {item.Size} {item.Mill} {item.Grade}",
+            Brand = item.Mill, Unit = "کیلوگرم", Category = category, IsActive = active,
+            Attributes =
+            [
+                new() { Name = "سایز", Value = item.Size.ToString(CultureInfo.InvariantCulture) },
+                new() { Name = "آنالیز", Value = item.Grade },
+                new() { Name = "نوع", Value = "آجدار" }
+            ]
+        };
+    }
+
+    // Run inside the same transaction as the quote import. Never restore ignored or deleted entries.
+    public async Task<int> ImportAhan100(List<CompetitorProduct> items, CancellationToken ct)
+    {
+        var pending = items.Where(i => !i.Ignored && !i.NeedsReview && i.Map == null).ToList();
+        if (pending.Count == 0) return 0;
+        var category = await db.Categories.Include(c => c.Parent).SingleOrDefaultAsync(c => c.Slug == "rebar", ct);
+        if (category == null || category.IsDeleted || category.Parent?.IsDeleted == true) return 0;
+        var catalog = await Catalog(ct);
+        var codes = (await db.Products.IgnoreQueryFilters().Where(p => p.Code.StartsWith("RB-")).Select(p => p.Code).ToListAsync(ct))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var added = new List<(CompetitorProduct Item, Product Product)>();
+        foreach (var item in pending)
+        {
+            if (codes.Contains(CodeFor(item)) || catalog.Any(p => RebarMatching.Compatible(item, p, true))) continue;
+            var product = NewRebar(item, category, true);
+            db.Products.Add(product);
+            added.Add((item, product));
+        }
+        // IDs and attribute order are part of the stored mapping signature.
+        await db.SaveChangesAsync(ct);
+        foreach (var (item, product) in added)
+            RebarMatching.Link(item, product, "system", false, true);
+        return added.Count;
+    }
+
     public async Task<int> AutoMatch(List<CompetitorProduct> items, CancellationToken ct)
     {
         var catalog = await Catalog(ct);
@@ -123,7 +165,7 @@ public sealed class MappingService(CrmDbContext db)
             {
                 if (item.Map != null || catalog.Any(p => RebarMatching.Compatible(item, p, true)))
                     return "محصول مشابه موجود است. اتصال را بررسی کنید.";
-                var key = $"RB-{item.SourceId}-{item.ExternalKey}";
+                var key = CodeFor(item);
                 if (await db.Products.AnyAsync(p => p.Code == key, ct))
                     return "کد محصول قبلاً ثبت شده است.";
                 var category = await db.Categories.FirstOrDefaultAsync(c => c.Slug == "rebar", ct);
@@ -135,17 +177,7 @@ public sealed class MappingService(CrmDbContext db)
                     category = new Category { Title = "میلگرد", Slug = "rebar", Parent = parent };
                 }
                 if (category.IsDeleted) return "دسته میلگرد حذف شده است.";
-                product = new Product
-                {
-                    Code = key, Title = $"میلگرد آجدار {item.Size} {item.Mill} {item.Grade}",
-                    Brand = item.Mill, Unit = "کیلوگرم", Category = category, IsActive = false,
-                    Attributes =
-                    [
-                        new() { Name = "سایز", Value = item.Size.ToString(CultureInfo.InvariantCulture) },
-                        new() { Name = "آنالیز", Value = item.Grade },
-                        new() { Name = "نوع", Value = "آجدار" }
-                    ]
-                };
+                product = NewRebar(item, category, false);
                 db.Products.Add(product);
                 await db.SaveChangesAsync(ct);
             }

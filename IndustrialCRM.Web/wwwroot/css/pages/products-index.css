@@ -710,3 +710,5 @@
     overflow: hidden;
 }
 .product-item-title { overflow-wrap: anywhere; }
+
+.mill-market :is(time,em) { display:block; font-size:.72rem; color:#52697e; font-weight:500; font-style:normal; }

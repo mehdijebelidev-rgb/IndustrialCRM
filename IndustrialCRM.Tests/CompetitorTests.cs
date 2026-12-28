@@ -57,6 +57,33 @@ public sealed class CompetitorTests
         Assert.False(RebarMatching.Compatible(item, product, true));
     }
 
+    [Fact]
+    public async Task NewMillIsPublishedOnceAndTracksSourceWithoutChangingSales()
+    {
+        await using var db = await Database();
+        var reader = new Reader();
+        reader.Row = reader.Row with { Mill = "کارخانه دوم", Alias = "کارخانه دوم" };
+        await Sync(db, reader);
+        var product = await db.Products.SingleAsync(p => p.Code == "RB-1-" + reader.Row.Key);
+        Assert.True(product.IsActive);
+        product.Price = 125000m;
+        await db.SaveChangesAsync();
+        reader.Row = reader.Row with { Price = 119000m };
+        await Sync(db, reader);
+        var link = await db.ProductCompetitorMaps.Include(m => m.Product).SingleAsync();
+        Assert.Equal(product.Id, link.ProductId);
+        Assert.Equal(125000m, link.Product.Price);
+        var row = Assert.Single(await new PricingService(db).RebarPrices([link.Product], default));
+        Assert.Equal(119000m, row.Ahan100?.Price);
+        Assert.Equal(2, await db.Products.CountAsync());
+        reader.Row = reader.Row with { Price = null, Market = null };
+        await Sync(db, reader);
+        Assert.Null(Assert.Single(await new PricingService(db).RebarPrices([link.Product], default)).Ahan100?.Price);
+        await db.Products.Where(p => p.Id == product.Id).ExecuteUpdateAsync(s => s.SetProperty(x => x.IsActive, false));
+        await Sync(db, reader);
+        Assert.False((await db.Products.SingleAsync(p => p.Id == product.Id)).IsActive);
+    }
+
     private sealed class Reader : ICompetitorScraper
     {
         public string Url => Ahan100Scraper.Address;
