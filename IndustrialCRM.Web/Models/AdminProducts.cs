@@ -13,7 +13,7 @@ public sealed class NewProduct
     public string Title { get; set; } = "";
     [Required(ErrorMessage = "کد کالا را وارد کنید."), StringLength(64)]
     public string Code { get; set; } = "";
-    [Range(1, int.MaxValue, ErrorMessage = "دسته‌بندی را انتخاب کنید.")]
+    [Range(1, int.MaxValue, ErrorMessage = "نوع کالا را انتخاب کنید.")]
     public int CategoryId { get; set; }
     [Required(ErrorMessage = "واحد را وارد کنید."), StringLength(40)]
     public string Unit { get; set; } = "عدد";
@@ -22,6 +22,7 @@ public sealed class NewProduct
     [StringLength(80)] public string? Size { get; set; }
     [StringLength(80)] public string? Grade { get; set; }
     [StringLength(80)] public string? Kind { get; set; }
+    public IFormFile? Photo { get; set; }
     [StringLength(4000)] public string? Description { get; set; }
     public bool IsActive { get; set; }
     [BindNever, ValidateNever] public List<Category> Categories { get; set; } = [];

@@ -38,7 +38,8 @@ public sealed class ProductService(CrmDbContext db) : IProductService
     public async Task<IReadOnlyList<Product>> ListAsync(
         string? category, string? query, string language, CancellationToken cancellationToken)
     {
-        var products = Products.Include(product => product.Category)
+        var products = Products.Include(product => product.Category).ThenInclude(category => category.Parent)
+            .Include(product => product.Category)
             .ThenInclude(category => category.Translations.Where(row => row.Language == language))
             .AsSplitQuery();
         if (category is not null)
@@ -75,8 +76,12 @@ public sealed class ProductService(CrmDbContext db) : IProductService
             .ToListAsync(cancellationToken);
 
     public Task<Category?> FindCategoryAsync(string slug, string language, CancellationToken cancellationToken) =>
-        Categories.Include(category => category.Translations.Where(row => row.Language == language))
+        Categories.Include(category => category.Parent)
+            .Include(category => category.Translations.Where(row => row.Language == language))
             .SingleOrDefaultAsync(category => category.Slug == slug, cancellationToken);
+
+    public Task<bool> IsPublishedImageAsync(string url, CancellationToken ct) =>
+        Products.AnyAsync(product => product.ImageUrl == url, ct);
 
     public Task<Product?> FindProductAsync(string code, string language, CancellationToken cancellationToken) =>
         Products.Include(product => product.Category)

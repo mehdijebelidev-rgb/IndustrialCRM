@@ -367,3 +367,4 @@ FodyWeavers.xsd
 *.db-wal
 *.db-journal
 /scripts/.last-demo-db
+/IndustrialCRM.Web/App_Data/ProductImages/

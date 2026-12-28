@@ -175,7 +175,7 @@
     <value>Super Action</value>
   </data>
   <data name="BrandSubtitle" xml:space="preserve">
-    <value>Iron and Steel Supply and Trading</value>
+    <value>Industrial Manufacturing and Trading</value>
   </data>
   <data name="Breadcrumb" xml:space="preserve">
     <value>Breadcrumb</value>
@@ -250,13 +250,13 @@
     <value>Contact Super Action</value>
   </data>
   <data name="ContactFormDescription" xml:space="preserve">
-    <value>Tell us which steel products you need, their specifications and the quantity so our sales team can contact you.</value>
+    <value>Tell us the product, specifications and quantity you need so our sales team can contact you.</value>
   </data>
   <data name="ContactFormTitle" xml:space="preserve">
     <value>Send a message or request a quote</value>
   </data>
   <data name="ContactIntroduction" xml:space="preserve">
-    <value>Contact Super Action for current steel prices, availability and orders.</value>
+    <value>Contact our sales team about our industrial equipment or request prices for steel, stone and cement.</value>
   </data>
   <data name="ContactMessage" xml:space="preserve">
     <value>Product specifications and quantity</value>
@@ -364,16 +364,16 @@
     <value>Super Action iron and steel supply and trading</value>
   </data>
   <data name="HeroIntroduction" xml:space="preserve">
-    <value>Compare rebar, beams, sheet and profiles by mill, size and grade, then request a quote from Super Action.</value>
+    <value>We manufacture boilers, tanks and water treatment equipment at Super Action. Our trading team supplies steel, stone and cement from different manufacturers.</value>
   </data>
   <data name="HeroLabel" xml:space="preserve">
     <value>About Super Action</value>
   </data>
   <data name="HeroTitleEnd" xml:space="preserve">
-    <value>for industry and construction</value>
+    <value>for your projects</value>
   </data>
   <data name="HeroTitleStart" xml:space="preserve">
-    <value>Supplying</value>
+    <value>Industrial manufacturing</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Home</value>
@@ -385,7 +385,7 @@
     <value>Individual</value>
   </data>
   <data name="SteelProducts" xml:space="preserve">
-    <value>iron and steel</value>
+    <value>and materials supply</value>
   </data>
   <data name="InquiryButtonLabel" xml:space="preserve">
     <value>Request a quote for {0}</value>
@@ -528,6 +528,12 @@
   <data name="ProductDescriptionLabel" xml:space="preserve">
     <value>Product description</value>
   </data>
+  <data name="ManufacturedProducts" xml:space="preserve">
+    <value>Our industrial products</value>
+  </data>
+  <data name="TradingProducts" xml:space="preserve">
+    <value>Trading products</value>
+  </data>
   <data name="Products" xml:space="preserve">
     <value>Products</value>
   </data>
@@ -613,7 +619,7 @@
     <value>Sign in</value>
   </data>
   <data name="SignInBenefits" xml:space="preserve">
-    <value>Sign in to Super Action to see current steel prices, purchase terms, order history and saved addresses.</value>
+    <value>Sign in to view prices, purchasing terms, order history and saved addresses.</value>
   </data>
   <data name="SignInDetails" xml:space="preserve">
     <value>Sign-in details</value>
@@ -712,7 +718,7 @@
     <value>Why Super Action?</value>
   </data>
   <data name="WhyDescription" xml:space="preserve">
-    <value>Compare steel specifications, request a quote and place an order.</value>
+    <value>Our own industrial equipment and materials for your projects</value>
   </data>
   <data name="YourAccountPrice" xml:space="preserve">
     <value>Account price</value>
@@ -751,19 +757,19 @@
     <value>About the company</value>
   </data>
   <data name="CompanyAboutHeading" xml:space="preserve">
-    <value>Iron and steel supply and trading</value>
+    <value>Industrial manufacturing and materials supply</value>
   </data>
   <data name="CompanyAboutLead" xml:space="preserve">
-    <value>{0} is an industrial and trading company supplying iron and steel for construction and industrial projects.</value>
+    <value>{0} manufactures industrial equipment and sources steel, stone and cement from multiple manufacturers.</value>
   </data>
   <data name="CompanyIndustryImageAlt" xml:space="preserve">
     <value>An industrial workshop and production equipment</value>
   </data>
   <data name="CompanyStoryTitle" xml:space="preserve">
-    <value>Choosing the right steel for your project</value>
+    <value>Equipment and materials for your project</value>
   </data>
   <data name="CompanyStoryDescription" xml:space="preserve">
-    <value>We review the dimensions, grade and quantity of rebar, beams, sheet or profiles you need. We then compare specifications and prices across available mills.</value>
+    <value>Our manufacturing range includes steam, hot water and thermal oil boilers, water softeners, sand filters and tanks. For steel, stone and cement, compare products and prices by manufacturer.</value>
   </data>
   <data name="CompanyMissionDescription" xml:space="preserve">
     <value>Our goal is to make product specifications, prices and delivery terms clear before you order.</value>
@@ -784,10 +790,10 @@
     <value>What we do</value>
   </data>
   <data name="CompanyPartsTitle" xml:space="preserve">
-    <value>Steel supply</value>
+    <value>Manufacturing and supply</value>
   </data>
   <data name="CompanyPartsDescription" xml:space="preserve">
-    <value>Rebar, beams, sheet and profiles for construction and industrial use.</value>
+    <value>Industrial equipment made by Super Action, plus steel, stone and cement sourced from manufacturers.</value>
   </data>
   <data name="CompanyAdviceTitle" xml:space="preserve">
     <value>Product selection support</value>
@@ -802,7 +808,7 @@
     <value>Coordination from the initial enquiry through specification checks and supply updates.</value>
   </data>
   <data name="CompanyContactTitle" xml:space="preserve">
-    <value>Contact us for a steel quote</value>
+    <value>Contact us for a quote</value>
   </data>
   <data name="CompanyContactDescription" xml:space="preserve">
     <value>Send our sales team the product type, size, grade and quantity you need.</value>
@@ -856,10 +862,10 @@
     <value>Location and business hours</value>
   </data>
   <data name="CompanyContactPrepareNote" xml:space="preserve">
-    <value>For an accurate quote, specify the steel product, size, grade, quantity and delivery location.</value>
+    <value>For a precise quote, include the product, specifications, quantity and delivery location.</value>
   </data>
   <data name="Trading" xml:space="preserve">
-    <value>Trading</value>
+    <value>Trading products</value>
   </data>
   <data name="SteamBoiler" xml:space="preserve">
     <value>Steam boilers</value>

@@ -51,6 +51,12 @@
                                         @T[group.Key]
                                     </button>
                                     <ul class="sanayi-dropdown-menu" id="@(group.Key)Menu" aria-labelledby="@(group.Key)Dropdown">
+                                        <li>
+                                            <a class="sanayi-dropdown-item" asp-controller="Products" asp-action="@(group.Key == "Trading" ? "Trading" : "Index")">
+                                                <partial name="_CrmIcon" model="group.Icon" />
+                                                <span>@T[group.Key == "Trading" ? "TradingProducts" : "ManufacturedProducts"]</span>
+                                            </a>
+                                        </li>
                                         @foreach (var item in group.Items)
                                         {
                                             <li>

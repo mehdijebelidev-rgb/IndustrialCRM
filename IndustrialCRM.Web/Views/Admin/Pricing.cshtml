@@ -5,8 +5,8 @@
     var activeTab = Context.Request.Query["tab"] == "trading" ? "trading" : "products";
     var tabs = new[]
     {
-        (Id: "products", Title: "محصولات", Icon: "package", Rows: Model.Products),
-        (Id: "trading", Title: "بازرگانی", Icon: "trade", Rows: Model.Trading)
+        (Id: "products", Title: "محصولات تولیدی", Icon: "package", Rows: Model.Products),
+        (Id: "trading", Title: "محصولات بازرگانی", Icon: "trade", Rows: Model.Trading)
     };
     var persian = CultureInfo.GetCultureInfo("fa-IR");
     var tehran = TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran");
@@ -55,7 +55,7 @@
                     <div class="pricing-tools">
                         <label class="pricing-search">
                             <i class="bi bi-search" aria-hidden="true"></i>
-                            <input type="search" placeholder="جست‌وجوی نام، کد یا دسته‌بندی کالا"
+                            <input type="search" placeholder="جست‌وجوی نام، کد یا نوع کالا کالا"
                                    aria-label="جست‌وجو در @tab.Title" />
                         </label>
                         <span>قیمت‌ها به تومان</span>
@@ -65,7 +65,7 @@
                         <thead>
                             <tr>
                                 <th scope="col">نام و کد کالا</th>
-                                <th scope="col">دسته‌بندی</th>
+                                <th scope="col">نوع کالا</th>
                                 <th scope="col">قیمت فعلی</th>
                                 <th scope="col">رقیب و بازار</th>
                                 <th scope="col">آخرین تغییر قیمت</th>

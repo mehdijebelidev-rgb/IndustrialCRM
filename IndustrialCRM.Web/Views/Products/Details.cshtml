@@ -1,6 +1,7 @@
 @using System.Globalization
 @model IndustrialCRM.Domain.Entities.Product
 @{
+    var boiler = Model.Code == SteamBoilerCatalog.Code && Model.Category.Slug == SteamBoilerCatalog.Slug;
     var title = Model.DisplayTitle();
     var description = Model.DisplayDescription();
     ViewData["Title"] = CatalogText.Language == CustomerCulture.Default ? Model.MetaTitle ?? title : title;
@@ -47,6 +48,10 @@
 }
 
 @section Styles {
+    @if (boiler)
+    {
+        <link rel="stylesheet" href="~/css/pages/steam-boiler.css" asp-append-version="true" />
+    }
     <link rel="stylesheet" href="~/css/pages/product-details.css" asp-append-version="true" />
 }
 
@@ -92,21 +97,26 @@
                                     </div>
                                 }
                             </div>
+                            @if (boiler)
+                            {
+                                var fa = CatalogText.Language == CustomerCulture.Default;
+                                var photos = new[] {
+                                    (Url: Model.ImageUrl, Alt: title),
+                                    (Url: "/images/sa-sb-pair.png", Alt: fa ? "دو دیگ بخار سوپر اکشن" : "Two Super Action steam boilers"),
+                                    (Url: "/images/sa-sb-controls.png", Alt: fa ? "نمای نزدیک تابلو کنترل و آب‌نماها" : "Control panel and water level gauges")
+                                };
+                                <div class="boiler-thumbs">
+                                    @foreach (var photo in photos.Where(p => !string.IsNullOrWhiteSpace(p.Url)))
+                                    {
+                                        <a href="@photo.Url" aria-current="@(photo.Url == Model.ImageUrl ? "true" : "false")">
+                                            <img src="@photo.Url" alt="@photo.Alt" />
+                                        </a>
+                                    }
+                                </div>
+                                <p class="boiler-photo-note">@(fa ? "تصاویر از روی کاتالوگ سوپر اکشن بازسازی شده‌اند و ممکن است جزئیات با دستگاه واقعی متفاوت باشد." : "Images reconstructed from the Super Action catalog. Details may differ from the actual equipment.")</p>
+                                <script src="~/js/boiler-gallery.js" asp-append-version="true" defer></script>
+                            }
 
-                            <div class="product-gallery-thumbs mt-3" role="group" aria-label="@T["GalleryLabel"]">
-                                @for (var i = 0; i < 4; i++)
-                                {
-                                    <button type="button"
-                                            class="product-thumb-btn @(i == 3 ? "active" : "")"
-                                            data-thumb-index="@i"
-                                            aria-label="@T["GalleryImageNumber", i + 1]">
-                                        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl) && i == 0)
-                                        {
-                                            <img src="@Model.ImageUrl" alt="@title" class="product-thumb-img" />
-                                        }
-                                    </button>
-                                }
-                            </div>
                         </div>
                     </div>
 
@@ -115,7 +125,7 @@
                         <div class="product-main-info text-end">
                             @if (!string.IsNullOrWhiteSpace(Model.Brand))
                             {
-                                <span class="product-brand-tag">@Model.Brand</span>
+                                <span class="product-brand-tag">@(Model.Brand == "سوپر اکشن" ? T["Brand"].Value : Model.Brand)</span>
                             }
 
                             <h1 class="product-details-title text-end"><bdi>@title</bdi></h1>
@@ -259,23 +269,11 @@
                         </section>
                     </div>
                 </div>
+                @if (boiler)
+                {
+                    <partial name="_SteamBoilerChart" />
+                }
             </div>
         </article>
     </div>
 </div>
-
-@section Scripts {
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const thumbs = document.querySelectorAll(".product-thumb-btn[data-thumb-index]");
-            thumbs.forEach(function (thumb) {
-                thumb.addEventListener("click", function () {
-                    thumbs.forEach(function (btn) { btn.classList.remove("active"); });
-                    thumb.classList.add("active");
-                });
-            });
-        });
-    </script>
-}
-
-

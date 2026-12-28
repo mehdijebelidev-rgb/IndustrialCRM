@@ -1,12 +1,10 @@
-using IndustrialCRM.ApplicationContract.Interfaces;
-using IndustrialCRM.Web.Localization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IndustrialCRM.Web.Controllers;
 
-public class CategoriesController(IProductService products) : Controller
+// Keep old bookmarks working after retiring the store category directory.
+public class CategoriesController : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(CancellationToken cancellationToken) =>
-        View(await products.CategoriesAsync(CatalogText.Language, cancellationToken));
+    public IActionResult Index() => RedirectToAction("Index", "Products");
 }

@@ -394,7 +394,8 @@
 .product-item-img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: white;
     transition: transform 0.25s ease;
 }
 
@@ -650,6 +651,7 @@
 .mill-row small { display:block; font-size:.74rem; color:#586e83; font-weight:500; }
 #steelPrices [role="status"] { text-align:center; padding:2rem 0; color:#52697e; }
 @container (min-width: 701px) {
+    .mill-simple :is(.mill-columns,.mill-row) { grid-template-columns: minmax(0, 3fr) 1.35fr 1rem; }
     .mill-row span:not(.mill-title) small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 }
 @container (max-width: 700px) {
@@ -661,6 +663,7 @@
     .mill-card header small { width:100%; }
     .mill-columns { display:none; }
     .mill-row { grid-template-columns:1fr 1fr 1.35fr 1.5fr; padding:1rem; text-align:start; gap:.8rem; font-size:.86rem; }
+    .mill-simple .mill-price { grid-column:1/-1; }
     .mill-title { grid-column:1/-1; padding-inline-end:1rem; }
     .mill-row i { grid-row:1; grid-column:-2/-1; justify-self:end; }
     .mill-row .mill-title { grid-row:1; }
@@ -690,3 +693,20 @@
 :where(html[dir="ltr"]) .product-item-body {
     text-align: left;
 }
+
+.products-filter-bar a.products-filter-btn { text-decoration: none; }
+.products-filter-btn .crm-icon { width: 1.15rem; height: 1.15rem; }
+.products-filter-bar + .steel-slider { margin-top: 1rem; }
+
+.product-item-description {
+    color: var(--crm-muted);
+    font-size: .88rem;
+    line-height: 1.85;
+    margin: 0 0 .85rem;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+.product-item-title { overflow-wrap: anywhere; }

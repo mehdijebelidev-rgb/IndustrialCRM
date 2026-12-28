@@ -1,7 +1,9 @@
 @model IReadOnlyList<IndustrialCRM.Domain.Entities.Product>
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
-    var isSteel = ViewData["CategorySlug"] as string == CatalogMenu.IronAndSteelSlug;
+    var trading = ViewData["Trading"] is true;
+    var slug = ViewData["CategorySlug"] as string;
+    var isSteel = slug == CatalogMenu.IronAndSteelSlug;
     if (isSteel)
     {
         ViewData["RebarSlug"] = CatalogMenu.FindRebarSlug(Model, T["Rebar"]);
@@ -41,38 +43,33 @@
                         </p>
                     </div>
 
-                    <a asp-controller="Categories" asp-action="Index" class="products-back-categories-btn">
-                        <i class="bi bi-grid-3x3-gap-fill"></i>
-                        <span>@T["AllCategories"]</span>
+                    <a asp-controller="Products" asp-action="@(trading ? "Index" : "Trading")" class="products-back-categories-btn">
+                        <partial name="_CrmIcon" model="@(trading ? "package" : "trade")" />
+                        <span>@T[trading ? "ManufacturedProducts" : "TradingProducts"]</span>
                     </a>
                 </div>
 
+                <nav class="products-filter-bar" aria-label="@T["FilterProducts"]">
+                    <a class="products-filter-btn @(slug == null ? "active" : "")" asp-controller="Products"
+                       asp-action="@(trading ? "Trading" : "Index")">@T["AllItems"]</a>
+                    @foreach (var item in trading ? CatalogMenu.Trading : CatalogMenu.Products)
+                    {
+                        <a class="products-filter-btn @(slug == item.Slug ? "active" : "")"
+                           asp-controller="Products" asp-action="Category" asp-route-slug="@item.Slug"
+                           aria-current="@(slug == item.Slug ? "page" : null)">
+                            <partial name="_CrmIcon" model="item.Icon" />@T[item.TitleKey]
+                        </a>
+                    }
+                </nav>
                 @if (isSteel)
                 {
                     <partial name="_SteelSlider" model="Model" />
-                }
-                else
-                {
-                    var subCategories = Model.GroupBy(product => product.Category.Slug)
-                        .Select(group => (Slug: group.Key, Title: group.First().Category.DisplayTitle(), Count: group.Count()))
-                        .Prepend((Slug: "all", Title: T["AllItems"].Value, Count: Model.Count));
-                    <div class="products-filter-bar" role="group" aria-label="@T["FilterProducts"]">
-                        @foreach (var sub in subCategories)
-                        {
-                            var all = sub.Slug == "all";
-                            <button type="button" class="products-filter-btn @(all ? "active" : "")"
-                                    aria-pressed="@(all ? "true" : "false")" data-filter="@sub.Slug" data-count="@T["ItemCount", sub.Count]">
-                                <i class="bi @(all ? "bi-funnel-fill" : "bi-tag")"></i>
-                                <span>@sub.Title</span>
-                            </button>
-                        }
-                    </div>
                 }
             </div>
 
             <!-- بدنه کارت: بنر قیمت و شبکه محصولات -->
             <div class="products-catalog-body">
-                @if (!isSteel)
+                @if (!trading)
                 {
                     <div class="products-price-banner mb-4">
                         <div class="d-flex align-items-center gap-2">
@@ -94,7 +91,7 @@
                     </div>
                 }
 
-                @if (isSteel)
+                @if (trading)
                 {
                     @await Component.InvokeAsync("RebarPrices", new { products = Model })
                 }
@@ -110,6 +107,7 @@
                         @foreach (var item in Model)
                         {
                             var title = item.DisplayTitle();
+                            var description = item.DisplayDescription();
                             var inquiryText = Uri.EscapeDataString(T["ItemInquiryMessage", title, item.Code]);
                             <div class="col product-card-col" data-subcategory="@item.Category.Slug">
                                 <article class="product-item-card">
@@ -120,7 +118,7 @@
                                        aria-label="@title">
                                         @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
                                         {
-                                            <img src="@item.ImageUrl" alt="@title" class="product-item-img" />
+                                            <img src="@item.ImageUrl" alt="@title" class="product-item-img" loading="lazy" decoding="async" />
                                         }
                                         else
                                         {
@@ -140,11 +138,16 @@
                                             </a>
                                         </h2>
 
+                                        @if (!string.IsNullOrWhiteSpace(description))
+                                        {
+                                            <p class="product-item-description" dir="auto">@description</p>
+                                        }
+
                                         @if (!string.IsNullOrWhiteSpace(item.Brand))
                                         {
                                             <div class="product-item-brand">
                                                 <i class="bi bi-award"></i>
-                                                <bdi>@item.Brand</bdi>
+                                                <bdi>@(item.Brand == "سوپر اکشن" ? T["Brand"].Value : item.Brand)</bdi>
                                             </div>
                                         }
                                         else

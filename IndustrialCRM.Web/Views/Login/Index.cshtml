@@ -118,9 +118,14 @@
                 </div>
 
                 <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
-                    <a asp-controller="Categories" asp-action="Index" class="sanayi-login-catalog-link">
+                    <a asp-controller="Products" asp-action="Index" class="sanayi-login-catalog-link">
                         <i class="bi bi-grid-fill"></i>
-                        <span>@T["BrowseCategories"]</span>
+                        <span>@T["ManufacturedProducts"]</span>
+                        <i class="bi bi-arrow-left localized-direction-icon ms-auto"></i>
+                    </a>
+                    <a asp-controller="Products" asp-action="Trading" class="sanayi-login-catalog-link mt-2">
+                        <i class="bi bi-truck"></i>
+                        <span>@T["TradingProducts"]</span>
                         <i class="bi bi-arrow-left localized-direction-icon ms-auto"></i>
                     </a>
                 </div>

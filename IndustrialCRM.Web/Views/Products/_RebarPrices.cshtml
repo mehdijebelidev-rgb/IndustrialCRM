@@ -28,14 +28,14 @@
                 <option value="@group.Key">@group.First().Product.Brand</option>
             }
         </select>
-        <select name="size" aria-label="@T["RebarSize"]">
+        <select name="size" hidden="@(!sizes.Any())" aria-label="@T["RebarSize"]">
             <option value="">@T["AllSizes"]</option>
             @foreach (var size in sizes)
             {
                 <option value="@size">@T["RebarSize"] @Local(size!)</option>
             }
         </select>
-        <select name="grade" aria-label="@T["RebarGrade"]">
+        <select name="grade" hidden="@(!grades.Any())" aria-label="@T["RebarGrade"]">
             <option value="">@T["AllGrades"]</option>
             @foreach (var grade in grades)
             {
@@ -47,7 +47,8 @@
     @foreach (var group in groups)
     {
         var name = group.Key.Length == 0 ? T["UnknownMill"].Value : group.First().Product.Brand;
-        <article class="mill-card" data-mill="@group.Key">
+        var simple = group.All(r => string.IsNullOrWhiteSpace(r.SizeLabel) && string.IsNullOrWhiteSpace(r.Grade) && r.MarketPrice == null);
+        <article class="mill-card @(simple ? "mill-simple" : "")" data-mill="@group.Key">
             <header>
                 <span class="mill-symbol" aria-hidden="true">
                     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
@@ -59,8 +60,13 @@
                 <small>@T[perKg ? "RebarPerKg" : "MoneyUnit"]</small>
             </header>
             <div class="mill-columns" aria-hidden="true">
-                <span>@T["RebarItem"]</span><span>@T["RebarSize"]</span><span>@T["RebarGrade"]</span>
-                <span>@T["RebarMarket"]</span><span>@T["RebarOurPrice"]</span>
+                <span>@T["RebarItem"]</span>
+                @if (!simple)
+                {
+                    <span>@T["RebarSize"]</span><span>@T["RebarGrade"]</span>
+                    <span>@T["RebarMarket"]</span>
+                }
+                <span>@T["RebarOurPrice"]</span>
             </div>
             @foreach (var row in group.OrderBy(r => r.Product.Category.SortOrder).ThenBy(r => r.Grade).ThenBy(r => r.Size))
             {
@@ -72,9 +78,12 @@
                     <span class="mill-title">@title
                         @if (!perKg) { <small>@item.DisplayUnit()</small> }
                     </span>
-                    <span><small>@T["RebarSize"]</small><bdi>@(row.SizeLabel is { Length: > 0 } size ? Local(size) : "—")</bdi></span>
-                    <span><small>@T["RebarGrade"]</small><bdi class="mill-grade">@(!string.IsNullOrWhiteSpace(row.Grade) ? row.Grade : "—")</bdi></span>
-                    <span class="mill-market"><small>@T["RebarMarket"]</small>@(row.MarketPrice is decimal market ? Amount(market) : "—")</span>
+                    @if (!simple)
+                    {
+                        <span><small>@T["RebarSize"]</small><bdi>@(row.SizeLabel is { Length: > 0 } size ? Local(size) : "—")</bdi></span>
+                        <span><small>@T["RebarGrade"]</small><bdi class="mill-grade">@(!string.IsNullOrWhiteSpace(row.Grade) ? row.Grade : "—")</bdi></span>
+                        <span class="mill-market"><small>@T["RebarMarket"]</small>@(row.MarketPrice is decimal market ? Amount(market) : "—")</span>
+                    }
                     <span class="mill-price"><small>@T["RebarOurPrice"]</small>@(item.Price is decimal price ? Amount(price) : T["CallForQuote"].Value)</span>
                     <i class="bi bi-chevron-left" aria-hidden="true"></i>
                 </a>

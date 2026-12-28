@@ -42,7 +42,9 @@ public partial class AdminController
     {
         var trading = tab == "trading";
         ViewData["Tab"] = trading ? "trading" : "products";
-        input.Categories = (await catalog.Categories(ct)).Where(c => Trading(c) == trading).ToList();
+        input.Categories = (await catalog.Categories(ct)).Where(c => trading
+            ? Trading(c) && c.Slug != CatalogMenu.IronAndSteelSlug
+            : CatalogMenu.Products.Any(t => t.Slug == c.Slug)).ToList();
     }
 
     [HttpGet]
@@ -54,11 +56,13 @@ public partial class AdminController
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> CreateProduct(NewProduct input, string? tab, CancellationToken ct)
+    public async Task<IActionResult> CreateProduct(NewProduct input, string? tab, [FromServices] ProductImages images, CancellationToken ct)
     {
         await LoadCategories(input, tab, ct);
         if (input.CategoryId > 0 && !input.Categories.Any(c => c.Id == input.CategoryId))
-            ModelState.AddModelError(nameof(input.CategoryId), "دسته‌بندی متعلق به این بخش نیست.");
+            ModelState.AddModelError(nameof(input.CategoryId), "نوع کالا متعلق به این بخش نیست.");
+        if (tab == "trading" && string.IsNullOrWhiteSpace(input.Brand))
+            ModelState.AddModelError(nameof(input.Brand), "نام کارخانه را وارد کنید.");
         decimal? price = null;
         if (!string.IsNullOrWhiteSpace(input.Amount))
         {
@@ -70,14 +74,36 @@ public partial class AdminController
         var product = new Product
         {
             Title = input.Title.Trim(), Code = input.Code, CategoryId = input.CategoryId,
-            Unit = input.Unit.Trim(), Brand = input.Brand?.Trim(), Price = price,
+            Unit = input.Unit.Trim(), Brand = tab == "trading" ? input.Brand!.Trim() : "سوپر اکشن", Price = price,
             Description = input.Description?.Trim(), IsActive = input.IsActive
         };
         foreach (var (name, value) in new[] { ("سایز", input.Size), ("گرید", input.Grade), ("نوع", input.Kind) })
             if (!string.IsNullOrWhiteSpace(value))
                 product.Attributes.Add(new ProductAttribute { Name = name, Value = value.Trim(), SortOrder = product.Attributes.Count });
 
-        var error = await catalog.Create(product, User.Identity!.Name!, ct);
+        string? photo = null;
+        if (tab != "trading" && input.Photo != null)
+        {
+            photo = await images.Save(input.Photo, ct);
+            if (photo == null)
+            {
+                ModelState.AddModelError(nameof(input.Photo), "عکس باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");
+                return View(input);
+            }
+            product.ImageUrl = ProductImages.Url(photo);
+        }
+
+        string? error;
+        var saved = false;
+        try
+        {
+            error = await catalog.Create(product, User.Identity!.Name!, ct);
+            saved = error == null;
+        }
+        finally
+        {
+            if (!saved && photo != null) System.IO.File.Delete(images.Location(photo));
+        }
         if (error != null)
         {
             ModelState.AddModelError("", error);

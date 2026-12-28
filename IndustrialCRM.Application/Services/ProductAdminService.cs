@@ -27,7 +27,7 @@ public sealed class ProductAdminService(CrmDbContext db)
     {
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         if (!await Available.AnyAsync(c => c.Id == product.CategoryId, ct))
-            return "دسته‌بندی انتخاب‌شده در دسترس نیست.";
+            return "نوع کالا انتخاب‌شده در دسترس نیست.";
         product.Code = product.Code.Trim().ToUpperInvariant();
         if (await db.Products.AnyAsync(p => p.Code.ToUpper() == product.Code, ct))
             return "این کد قبلاً ثبت شده است. برای کالاهای حذف‌شده نیز کد محفوظ می‌ماند.";

@@ -11,7 +11,7 @@
     @if (TempData["Notice"] is string notice) { <p class="goods-notice" role="status">@notice</p> }
     <section class="goods-panel">
         <nav class="goods-tabs" aria-label="بخش کالا">
-            @foreach (var (key, title, icon, count) in new[] { ("products", "محصولات", "package", Model.ProductCount), ("trading", "بازرگانی", "trade", Model.TradingCount) })
+            @foreach (var (key, title, icon, count) in new[] { ("products", "محصولات تولیدی", "package", Model.ProductCount), ("trading", "محصولات بازرگانی", "trade", Model.TradingCount) })
             {
                 <a asp-action="Products" asp-route-tab="@key" aria-current="@(key == Model.Tab ? "page" : null)">
                     <partial name="_CrmIcon" model="icon" /> @title <span>@count</span>
@@ -19,14 +19,14 @@
             }
         </nav>
         <div class="goods-tools">
-            <label><i class="bi bi-search"></i><input id="goods-search" type="search" aria-label="جست‌وجوی کالا" placeholder="نام، کد، برند یا دسته‌بندی" /></label>
+            <label><i class="bi bi-search"></i><input id="goods-search" type="search" aria-label="جست‌وجوی کالا" placeholder="نام، کد، کارخانه یا نوع کالا" /></label>
             <select id="goods-state" aria-label="وضعیت کالا">
                 <option value="">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option>
             </select>
             <a asp-action="Pricing" asp-route-tab="@Model.Tab">قیمت‌گذاری <i class="bi bi-arrow-left"></i></a>
         </div>
         <div class="goods-grid goods-head" aria-hidden="true">
-            <span>نام و کد کالا</span><span>دسته‌بندی</span><span>برند / کارخانه</span><span>قیمت (تومان)</span><span>وضعیت</span><span>عملیات</span>
+            <span>نام و کد کالا</span><span>نوع کالا</span><span>برند / کارخانه</span><span>قیمت (تومان)</span><span>وضعیت</span><span>عملیات</span>
         </div>
         @foreach (var p in Model.Items)
         {

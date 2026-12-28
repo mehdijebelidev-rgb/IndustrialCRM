@@ -66,7 +66,7 @@
             button.setAttribute("aria-pressed", String(active));
         }
         if (prices) {
-            clear.hidden = category === "all";
+            if (clear) clear.hidden = category === "all";
             filterPrices();
             return;
         }
@@ -87,7 +87,10 @@
         });
     }
 
-    if (!track) return;
+    if (!track) {
+        if (prices) filterPrices();
+        return;
+    }
     const rebar = track.querySelector('[data-default="true"]');
     if (rebar && prices) applyFilter(rebar);
     clear.addEventListener("click", () => applyFilter(null));

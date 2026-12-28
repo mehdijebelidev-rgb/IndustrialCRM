@@ -11,7 +11,7 @@ public static class CatalogMenu
     public const string RebarSlug = "rebar";
 
     public static bool IsTrading(string slug, string? parent) =>
-        string.Equals(slug, RebarSlug, StringComparison.OrdinalIgnoreCase) ||
+        SteelGroups.Any(t => t.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase)) ||
         string.Equals(parent, RebarSlug, StringComparison.OrdinalIgnoreCase) ||
         Trading.Any(t => t.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase) ||
                          t.Slug.Equals(parent, StringComparison.OrdinalIgnoreCase));

@@ -2,7 +2,7 @@
 @{
     ViewData["Title"] = "تعریف کالا";
     var tab = (string)ViewData["Tab"]!;
-    var sectionTitle = tab == "trading" ? "بازرگانی" : "محصولات";
+    var sectionTitle = tab == "trading" ? "محصولات بازرگانی" : "محصولات تولیدی";
 }
 @section Styles {
     <link rel="stylesheet" href="~/css/pages/admin-products.css" asp-append-version="true" />
@@ -10,15 +10,15 @@
 <div class="goods">
     <a asp-action="Products" asp-route-tab="@tab"><i class="bi bi-arrow-right"></i> لیست کالاها / @sectionTitle</a>
     <div class="goods-heading"><h1 class="crm-page-title">تعریف کالا در @sectionTitle</h1></div>
-    <form class="goods-panel goods-form" asp-action="CreateProduct" method="post" asp-route-tab="@tab">
+    <form class="goods-panel goods-form" asp-action="CreateProduct" method="post" enctype="multipart/form-data" asp-route-tab="@tab">
         <div asp-validation-summary="All" role="alert"></div>
         <h2>اطلاعات اصلی</h2>
         <div class="goods-fields">
             <label>نام کالا *<input asp-for="Title" required /></label>
             <label>کد یکتا *<input asp-for="Code" dir="ltr" required /></label>
-            <label>دسته‌بندی *
+            <label>نوع کالا *
                 <select asp-for="CategoryId" required>
-                    <option value="">انتخاب دسته‌بندی</option>
+                    <option value="">انتخاب نوع کالا</option>
                     @foreach (var c in Model.Categories)
                     {
                         <option value="@c.Id">@(c.Parent == null ? c.Title : $"{c.Parent.Title} / {c.Title}")</option>
@@ -26,7 +26,14 @@
                 </select>
             </label>
             <label>واحد *<input asp-for="Unit" required /></label>
-            <label>برند / کارخانه<input asp-for="Brand" /></label>
+            @if (tab == "trading")
+            {
+                <label>نام کارخانه *<input asp-for="Brand" required /></label>
+            }
+            else
+            {
+                <label>تولیدکننده<input value="سوپر اکشن" readonly /></label>
+            }
             <label>قیمت (تومان)<input asp-for="Amount" inputmode="decimal" placeholder="خالی برای «تماس بگیرید»" /></label>
         </div>
         <h2>مشخصات تکمیلی</h2>
@@ -35,9 +42,16 @@
             <label>گرید<input asp-for="Grade" /></label>
             <label>نوع<input asp-for="Kind" /></label>
         </div>
+        @if (tab != "trading")
+        {
+            <label>عکس محصول
+                <input asp-for="Photo" type="file" accept="image/jpeg,image/png,image/webp" />
+                <small>عکس با فرمت JPG، PNG یا WebP تا ۵ مگابایت. سه خط اول توضیحات روی کارت نمایش داده می‌شود.</small>
+            </label>
+        }
         <label>توضیحات<textarea asp-for="Description" rows="3"></textarea></label>
         <label class="goods-check"><input asp-for="IsActive" /> فعال و قابل نمایش در سایت</label>
-        @if (Model.Categories.Count == 0) { <p>در این بخش دسته‌بندی فعالی وجود ندارد.</p> }
+        @if (Model.Categories.Count == 0) { <p>در این بخش نوع کالای فعالی وجود ندارد.</p> }
         <div class="goods-actions">
             <button class="goods-primary" disabled="@(Model.Categories.Count == 0)">ثبت کالا</button>
             <a asp-action="Products" asp-route-tab="@tab">انصراف</a>

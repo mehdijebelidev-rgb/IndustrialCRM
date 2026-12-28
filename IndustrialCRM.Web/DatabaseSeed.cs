@@ -23,17 +23,20 @@ internal static class DatabaseSeed
         if (string.IsNullOrWhiteSpace(adminName) != string.IsNullOrWhiteSpace(adminPassword))
             throw new InvalidOperationException("Set both Seed:AdminUsername and Seed:AdminPassword.");
 
-        if (!demo && string.IsNullOrWhiteSpace(adminName))
-            return;
-
         await using var transaction = await db.Database.BeginTransactionAsync();
 
+        await EnsureProductTypes(db);
+        if ((demo || config.GetValue<bool>("Seed:SteamBoiler")) &&
+            !await db.Products.AnyAsync(p => p.Code == SteamBoilerCatalog.Code))
+        {
+            var category = db.Categories.Local.Single(c => c.Slug == SteamBoilerCatalog.Slug);
+            db.Products.Add(SteamBoilerCatalog.Create(category));
+        }
         if (!string.IsNullOrWhiteSpace(adminName))
             await CreateAccount(adminName.Trim(), adminPassword!, AppRoles.Administrator, "مدیر", "");
 
         if (demo)
         {
-            await SeedCatalog(db);
             if (!string.IsNullOrWhiteSpace(demoPassword))
             {
                 await CreateAccount("demo-customer", demoPassword, IndustrialCRM.Application.Services.AccountDirectory.CustomerRole, "مشتری", "آزمایشی", CustomerType.Individual);
@@ -75,86 +78,38 @@ internal static class DatabaseSeed
             throw new InvalidOperationException(string.Join(", ", result.Errors.Select(error => error.Code)));
     }
 
-    private static async Task SeedCatalog(CrmDbContext db)
+    // The same type identifiers drive the public menus, admin forms and pricing.
+    private static async Task EnsureProductTypes(CrmDbContext db)
     {
-        (string Slug, string Title, string EnglishTitle)[] roots =
-        [
-            ("drill-bits", "سرمته و مته حفاری", "Drill bits"),
-            ("drill-rods", "میله و لوله حفاری", "Drill rods and pipes"),
-            ("compressor-parts", "قطعات کمپرسور", "Compressor parts"),
-            ("loader-excavator-parts", "قطعات لودر و بیل", "Loader and excavator parts"),
-            ("hammers-hand-tools", "چکش و ابزار دستی", "Hammers and hand tools"),
-            ("hoses-fittings", "شلینگ و اتصالات", "Hoses and fittings"),
-            ("safety-gear", "لوازم ایمنی", "Safety equipment"),
-            ("oils-consumables", "روغن و مصرفی‌ها", "Oils and consumables"),
-        ];
-        (string Slug, string Title, string EnglishTitle)[] children =
-        [
-            ("button-bit", "سرمته دکمه‌ای", "Button drill bits"),
-            ("cross-bit", "سرمته صلیبی", "Cross drill bits"),
-            ("diamond-bit", "مته الماسه", "Diamond drill bits"),
-        ];
-        (string Code, string Title, string Category, string EnglishTitle)[] products =
-        [
-            ("DB-45-R32", "سرمته دکمه‌ای ۴۵ میلی‌متر رزوه R32", "button-bit", "45 mm button drill bit, R32 thread"),
-            ("DB-51-R32", "سرمته دکمه‌ای ۵۱ میلی‌متر رزوه R32", "button-bit", "51 mm button drill bit, R32 thread"),
-            ("DB-64-T38", "سرمته دکمه‌ای ۶۴ میلی‌متر رزوه T38", "button-bit", "64 mm button drill bit, T38 thread"),
-            ("CB-38-H22", "سرمته صلیبی ۳۸ میلی‌متر", "cross-bit", "38 mm cross drill bit"),
-            ("CB-41-H22", "سرمته صلیبی ۴۱ میلی‌متر", "cross-bit", "41 mm cross drill bit"),
-            ("TB-36-H22", "سرمته تیغه‌ای ۳۶ میلی‌متر", "cross-bit", "36 mm blade drill bit"),
-            ("DB-76-T45", "سرمته دکمه‌ای ۷۶ میلی‌متر رزوه T45", "button-bit", "76 mm button drill bit, T45 thread"),
-            ("DM-30-NQ", "مته الماسه ۳۰ میلی‌متر", "diamond-bit", "30 mm diamond drill bit"),
-            ("ROD-R32", "میله حفاری R32", "drill-rods", "R32 drill rod"),
-            ("SAFE-H01", "کلاه ایمنی", "safety-gear", "Safety hard hat"),
-            ("CP-7310", "فیلتر کمپرسور 7310", "compressor-parts", "7310 compressor filter"),
-            ("LD-L120", "فیلتر لودر L120", "loader-excavator-parts", "L120 loader filter"),
-        ];
+        var labels = new System.Resources.ResourceManager("IndustrialCRM.Web.Resources.Localization.CustomerText",
+            typeof(CustomerText).Assembly);
+        var english = System.Globalization.CultureInfo.GetCultureInfo(CustomerCulture.English);
+        var types = await db.Categories.Include(c => c.Translations).ToDictionaryAsync(c => c.Slug);
 
-        const string english = CustomerCulture.English;
-        var categories = await db.Categories.Include(category => category.Translations)
-            .ToDictionaryAsync(category => category.Slug);
-        for (var index = 0; index < roots.Length; index++)
-            AddCategory(roots[index], index, null);
-        for (var index = 0; index < children.Length; index++)
-            AddCategory(children[index], index, categories["drill-bits"]);
-
-        var sampleCodes = products.Select(sample => sample.Code).ToArray();
-        var existing = await db.Products.Include(product => product.Translations)
-            .Where(product => sampleCodes.Contains(product.Code)).ToDictionaryAsync(product => product.Code);
-        foreach (var sample in products)
+        void Ensure(CatalogMenuItem item, int order, Category? parent)
         {
-            if (!existing.TryGetValue(sample.Code, out var product))
+            if (!types.TryGetValue(item.Slug, out var type))
             {
-                product = new Product
+                type = new Category
                 {
-                    Code = sample.Code,
-                    Title = sample.Title,
-                    Category = categories[sample.Category]
+                    Slug = item.Slug, Parent = parent, SortOrder = order,
+                    Title = labels.GetString(item.TitleKey, System.Globalization.CultureInfo.InvariantCulture)!
                 };
-                db.Products.Add(product);
+                db.Categories.Add(type);
+                types.Add(item.Slug, type);
             }
-
-            if (product.Title == sample.Title && string.IsNullOrWhiteSpace(product.TitleEn) &&
-                !product.Translations.Any(row => row.Language == english))
-            {
-                product.Translations.Add(new ProductTranslation { Language = english, Title = sample.EnglishTitle });
-            }
+            if (!type.IsDeleted && string.IsNullOrWhiteSpace(type.TitleEn) &&
+                !type.Translations.Any(t => t.Language == CustomerCulture.English))
+                type.Translations.Add(new CategoryTranslation
+                {
+                    Language = CustomerCulture.English, Title = labels.GetString(item.TitleKey, english)!
+                });
         }
 
-        void AddCategory((string Slug, string Title, string EnglishTitle) sample, int order, Category? parent)
-        {
-            if (!categories.TryGetValue(sample.Slug, out var category))
-            {
-                category = new Category { Title = sample.Title, Slug = sample.Slug, Parent = parent, SortOrder = order };
-                categories.Add(sample.Slug, category);
-                db.Categories.Add(category);
-            }
-
-            if (category.Title == sample.Title && string.IsNullOrWhiteSpace(category.TitleEn) &&
-                !category.Translations.Any(row => row.Language == english))
-            {
-                category.Translations.Add(new CategoryTranslation { Language = english, Title = sample.EnglishTitle });
-            }
-        }
+        var order = 0;
+        foreach (var item in CatalogMenu.Products.Concat(CatalogMenu.Trading))
+            Ensure(item, order++, null);
+        foreach (var item in CatalogMenu.SteelGroups)
+            Ensure(item, order++, types[CatalogMenu.IronAndSteelSlug]);
     }
 }

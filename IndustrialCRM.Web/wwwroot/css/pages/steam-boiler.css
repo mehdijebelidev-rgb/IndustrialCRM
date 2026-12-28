@@ -1,0 +1,51 @@
+.boiler-chart {
+    margin-top: 1.6rem;
+    color: var(--sanayi-navy);
+    border: 1px solid var(--sanayi-line);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: clamp(.85rem, 2vw, 1.75rem);
+}
+.boiler-chart header, .boiler-metrics { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
+.boiler-chart header { justify-content:space-between; }
+.boiler-chart h2, .boiler-chart h3 { font-weight:800; font-size:1.13rem; margin:0; line-height:1.7; }
+.boiler-metrics { padding:.28rem; background:var(--sanayi-surface); border-radius:12px; gap:.2rem; }
+.boiler-metrics label { cursor:pointer; padding:.55rem .8rem; border-radius:9px; font-size:.86rem; font-weight:650; }
+.boiler-chart > input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
+.boiler-chart:has(#boiler-rate:checked) [for=boiler-rate],
+.boiler-chart:has(#boiler-power:checked) [for=boiler-power] { color:white; background:var(--sanayi-navy); }
+.boiler-chart:has(input:focus-visible) .boiler-metrics { outline:2px solid var(--sanayi-edge); }
+.boiler-bars { display:grid; gap:.25rem; margin:1.15rem 0 1.7rem; font-size:.86rem; font-variant-numeric:tabular-nums; }
+.boiler-line { display:grid; align-items:center; grid-template-columns:7rem 1fr; gap:.65rem; padding:.28rem .4rem; border-radius:6px; }
+.boiler-line:hover { background:var(--sanayi-surface); }
+.boiler-line span { display:grid; grid-template-columns:1fr 3.4rem; align-items:center; text-align:right; font-weight:700; }
+#boiler-rate:checked ~ .boiler-bars .boiler-heat, #boiler-power:checked ~ .boiler-bars .boiler-output { display:none; }
+.boiler-line meter { width:100%; height:1.05rem; border:none; background:none; appearance:none; }
+.boiler-line meter::-webkit-meter-bar { background:var(--sanayi-highlight); border:0; border-radius:4px; }
+.boiler-line meter::-webkit-meter-optimum-value { background:linear-gradient(90deg,var(--sanayi-blue), var(--sanayi-edge)); border-radius:4px; }
+.boiler-line meter::-moz-meter-bar { background:var(--sanayi-blue); }
+.boiler-scroll { overflow-x:auto; margin:1rem 0; border:1px solid var(--sanayi-line); border-radius:12px; }
+.boiler-scroll table { width:100%; font-size:.85rem; text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.boiler-scroll :is(th,td) { padding:.78rem .75rem; }
+.boiler-scroll thead { color:white; background:var(--sanayi-navy); }
+.boiler-scroll thead tr+tr { background:var(--sanayi-blue); }
+.boiler-scroll th { font-weight:700; }
+.boiler-scroll tr:nth-child(even) { background:var(--sanayi-surface); }
+.boiler-scroll thead tr:nth-child(2) { background:var(--sanayi-blue); }
+.boiler-scroll tbody tr:hover { background:var(--sanayi-sky-hover); }
+.boiler-scroll tbody th, .boiler-scroll th[rowspan] { position:sticky; left:0; background:var(--sanayi-navy); color:white; }
+.boiler-chart p, .boiler-photo-note { font-size:.82rem; line-height:1.95; color:var(--crm-muted); margin:.6rem 0 0; }
+.boiler-photo-note { text-align:center; }
+.product-gallery-main #productMainImage { object-fit:contain; background:white; }
+.product-description-text { white-space:pre-line; }
+@media (max-width:575px) {
+    .boiler-line { grid-template-columns:5.7rem 1fr; font-size:.74rem; padding-inline:0; gap:.25rem; }
+    .boiler-metrics label { font-size:.73rem; padding:.5rem; }
+    .boiler-line span { grid-template-columns:1fr 2.8rem; }
+    .boiler-scroll :is(th,td) { padding:.65rem; }
+}
+
+.boiler-thumbs { display:flex; justify-content:center; gap:10px; margin-block:14px; }
+.boiler-thumbs a { width:min(28%,100px); aspect-ratio:3/2; border:2px solid #dfe8ef; border-radius:10px; overflow:hidden; background:white; }
+.boiler-thumbs a:hover, .boiler-thumbs a[aria-current="true"] { border-color:#245d80; }
+.boiler-thumbs img { width:100%; height:100%; object-fit:contain; }

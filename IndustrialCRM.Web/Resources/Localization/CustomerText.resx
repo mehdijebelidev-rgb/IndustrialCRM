@@ -175,7 +175,7 @@
     <value>سوپر اکشن</value>
   </data>
   <data name="BrandSubtitle" xml:space="preserve">
-    <value>مجموعه صنعتی و بازرگانی آهن‌آلات</value>
+    <value>مجموعه صنعتی و بازرگانی</value>
   </data>
   <data name="Breadcrumb" xml:space="preserve">
     <value>مسیر صفحه</value>
@@ -250,13 +250,13 @@
     <value>ارتباط با سوپر اکشن</value>
   </data>
   <data name="ContactFormDescription" xml:space="preserve">
-    <value>نوع آهن‌آلات، مشخصات فنی و مقدار موردنیاز را بنویسید تا کارشناسان فروش با شما تماس بگیرند.</value>
+    <value>نام محصول، مشخصات فنی و مقدار موردنیاز را بنویسید تا کارشناسان فروش با شما تماس بگیرند.</value>
   </data>
   <data name="ContactFormTitle" xml:space="preserve">
     <value>ارسال پیام یا درخواست استعلام</value>
   </data>
   <data name="ContactIntroduction" xml:space="preserve">
-    <value>برای استعلام قیمت روز آهن‌آلات، بررسی موجودی یا ثبت سفارش با کارشناسان فروش سوپر اکشن تماس بگیرید.</value>
+    <value>برای مشاوره درباره تجهیزات تولیدی یا استعلام قیمت آهن‌آلات، سنگ و سیمان با واحد فروش تماس بگیرید.</value>
   </data>
   <data name="ContactMessage" xml:space="preserve">
     <value>مشخصات کالا و مقدار موردنیاز</value>
@@ -364,16 +364,16 @@
     <value>سوپر اکشن، مجموعه صنعتی و بازرگانی آهن‌آلات</value>
   </data>
   <data name="HeroIntroduction" xml:space="preserve">
-    <value>در سوپر اکشن، میلگرد، تیرآهن، ورق و پروفیل را بر اساس کارخانه، سایز و گرید مقایسه کنید و برای سفارش خود قیمت بگیرید.</value>
+    <value>دیگ‌های صنعتی، مخازن و تجهیزات تصفیه آب را در سوپر اکشن تولید می‌کنیم. در بخش بازرگانی، آهن‌آلات، سنگ و سیمان کارخانه‌های مختلف را تأمین می‌کنیم.</value>
   </data>
   <data name="HeroLabel" xml:space="preserve">
     <value>معرفی سوپر اکشن</value>
   </data>
   <data name="HeroTitleEnd" xml:space="preserve">
-    <value>برای پروژه‌های صنعتی و ساختمانی</value>
+    <value>برای پروژه‌های شما</value>
   </data>
   <data name="HeroTitleStart" xml:space="preserve">
-    <value>تأمین و فروش</value>
+    <value>تولید تجهیزات صنعتی</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>خانه</value>
@@ -385,7 +385,7 @@
     <value>مشتری حقیقی</value>
   </data>
   <data name="SteelProducts" xml:space="preserve">
-    <value>آهن‌آلات</value>
+    <value>و تأمین مصالح</value>
   </data>
   <data name="InquiryButtonLabel" xml:space="preserve">
     <value>استعلام سریع {0}</value>
@@ -528,6 +528,12 @@
   <data name="ProductDescriptionLabel" xml:space="preserve">
     <value>توضیحات کالا</value>
   </data>
+  <data name="ManufacturedProducts" xml:space="preserve">
+    <value>محصولات تولیدی</value>
+  </data>
+  <data name="TradingProducts" xml:space="preserve">
+    <value>محصولات بازرگانی</value>
+  </data>
   <data name="Products" xml:space="preserve">
     <value>محصولات</value>
   </data>
@@ -613,7 +619,7 @@
     <value>ورود</value>
   </data>
   <data name="SignInBenefits" xml:space="preserve">
-    <value>در پنل سوپر اکشن، قیمت روز آهن‌آلات، شرایط خرید، سوابق سفارش و نشانی‌های خود را ببینید.</value>
+    <value>در پنل سوپر اکشن، قیمت محصولات، شرایط خرید، سوابق سفارش و نشانی‌های خود را ببینید.</value>
   </data>
   <data name="SignInDetails" xml:space="preserve">
     <value>اطلاعات ورود به سامانه</value>
@@ -712,7 +718,7 @@
     <value>چرا سوپر اکشن؟</value>
   </data>
   <data name="WhyDescription" xml:space="preserve">
-    <value>از مقایسه مشخصات آهن‌آلات تا استعلام قیمت و ثبت سفارش</value>
+    <value>تجهیزات تولیدی سوپر اکشن و مصالح موردنیاز پروژه شما</value>
   </data>
   <data name="YourAccountPrice" xml:space="preserve">
     <value>قیمت ویژه حساب</value>
@@ -751,19 +757,19 @@
     <value>درباره شرکت</value>
   </data>
   <data name="CompanyAboutHeading" xml:space="preserve">
-    <value>تأمین و بازرگانی آهن‌آلات</value>
+    <value>تولید صنعتی و تأمین مصالح</value>
   </data>
   <data name="CompanyAboutLead" xml:space="preserve">
-    <value>{0} مجموعه‌ای صنعتی و بازرگانی در زمینه تأمین و فروش آهن‌آلات برای پروژه‌های ساختمانی و صنعتی است.</value>
+    <value>{0} تولیدکننده تجهیزات صنعتی و تأمین‌کننده آهن‌آلات، سنگ و سیمان از کارخانه‌های مختلف است.</value>
   </data>
   <data name="CompanyIndustryImageAlt" xml:space="preserve">
     <value>نمایی از سالن صنعتی و تجهیزات تولید</value>
   </data>
   <data name="CompanyStoryTitle" xml:space="preserve">
-    <value>انتخاب آهن‌آلات متناسب با پروژه</value>
+    <value>از تولید تجهیزات تا تأمین مصالح پروژه</value>
   </data>
   <data name="CompanyStoryDescription" xml:space="preserve">
-    <value>برای خرید میلگرد، تیرآهن، ورق یا پروفیل، نوع محصول، ابعاد، گرید و مقدار موردنیاز را با شما بررسی می‌کنیم. سپس گزینه‌های موجود از کارخانه‌های مختلف را از نظر مشخصات و قیمت مقایسه می‌کنیم.</value>
+    <value>محصولات صنعتی ما شامل دیگ بخار، دیگ آب گرم، دیگ روغن داغ، سختی‌گیر، فیلتر شنی و مخزن است. برای خرید آهن‌آلات، سنگ و سیمان هم می‌توانید مشخصات و قیمت کالاها را به تفکیک کارخانه بررسی کنید.</value>
   </data>
   <data name="CompanyMissionDescription" xml:space="preserve">
     <value>هدف ما این است که خریدار پیش از ثبت سفارش، مشخصات محصول، قیمت و شرایط تحویل را بداند.</value>
@@ -784,10 +790,10 @@
     <value>حوزه‌های فعالیت ما</value>
   </data>
   <data name="CompanyPartsTitle" xml:space="preserve">
-    <value>تأمین آهن‌آلات</value>
+    <value>تولید و تأمین</value>
   </data>
   <data name="CompanyPartsDescription" xml:space="preserve">
-    <value>تأمین میلگرد، تیرآهن، انواع ورق و پروفیل برای پروژه‌های ساختمانی و مصارف صنعتی.</value>
+    <value>تولید تجهیزات صنعتی در سوپر اکشن و تأمین آهن‌آلات، سنگ و سیمان از کارخانه‌های مختلف.</value>
   </data>
   <data name="CompanyAdviceTitle" xml:space="preserve">
     <value>راهنمایی در انتخاب</value>
@@ -802,7 +808,7 @@
     <value>هماهنگی از مرحله استعلام تا تأیید مشخصات و اطلاع‌رسانی وضعیت تأمین کالا.</value>
   </data>
   <data name="CompanyContactTitle" xml:space="preserve">
-    <value>برای استعلام قیمت آهن‌آلات با ما تماس بگیرید</value>
+    <value>برای استعلام قیمت با ما تماس بگیرید</value>
   </data>
   <data name="CompanyContactDescription" xml:space="preserve">
     <value>نوع محصول، سایز، گرید و مقدار موردنیاز را برای کارشناسان فروش بفرستید.</value>
@@ -856,10 +862,10 @@
     <value>نشانی و ساعات کاری</value>
   </data>
   <data name="CompanyContactPrepareNote" xml:space="preserve">
-    <value>برای استعلام دقیق‌تر، نوع آهن‌آلات، سایز، گرید، مقدار و محل تحویل را آماده کنید.</value>
+    <value>برای استعلام دقیق‌تر، نام کالا، مشخصات فنی، مقدار و محل تحویل را آماده کنید.</value>
   </data>
   <data name="Trading" xml:space="preserve">
-    <value>بازرگانی</value>
+    <value>محصولات بازرگانی</value>
   </data>
   <data name="SteamBoiler" xml:space="preserve">
     <value>دیگ بخار</value>

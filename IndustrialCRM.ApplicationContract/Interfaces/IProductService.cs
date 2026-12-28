@@ -8,6 +8,7 @@ public interface IProductService
     Task<IReadOnlyList<Product>> ListAsync(string? category, string? query, string language, CancellationToken cancellationToken);
     Task<IReadOnlyList<CategorySummary>> CategoriesAsync(string language, CancellationToken cancellationToken);
     Task<Category?> FindCategoryAsync(string slug, string language, CancellationToken cancellationToken);
+    Task<bool> IsPublishedImageAsync(string url, CancellationToken ct);
     Task<Product?> FindProductAsync(string code, string language, CancellationToken cancellationToken);
 }
 

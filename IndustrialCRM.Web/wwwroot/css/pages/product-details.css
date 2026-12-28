@@ -336,6 +336,14 @@
     padding: 1.25rem 1.4rem;
 }
 
+html[dir="rtl"] .product-detail-card.text-end {
+    text-align: right !important;
+}
+
+html[dir="rtl"] .product-specs-table :is(th, td) {
+    text-align: right;
+}
+
 .product-detail-card-title {
     color: var(--sanayi-navy);
     font-size: 1.05rem;
