@@ -50,17 +50,20 @@
     {
         var name = group.Key.Length == 0 ? T["UnknownMill"].Value : group.First().Product.Brand;
         var simple = group.All(r => string.IsNullOrWhiteSpace(r.SizeLabel) && string.IsNullOrWhiteSpace(r.Grade) && r.Ahan100 == null && r.MarketPrice == null);
-        <article class="mill-card @(simple ? "mill-simple" : "")" data-mill="@group.Key">
-            <header>
+        <details open class="mill-card @(simple ? "mill-simple" : "")" data-mill="@group.Key">
+            <summary>
                 <span class="mill-symbol" aria-hidden="true">
                     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
                         <path d="M2 21V10l7-4v5l7-4v5h1l1-9h3l1 18H2Z M5 16h3m2 0h3m2 0h3"/>
                     </svg>
                 </span>
-                <h2>@name</h2>
+                <span class="mill-name">@name</span>
                 <span class="mill-count">@T["RebarCount", Local(group.Count().ToString())]</span>
-                <small>@T[perKg ? "RebarPerKg" : "MoneyUnit"]</small>
-            </header>
+                @if (!perKg) { <small>@T["MoneyUnit"]</small> }
+                <svg class="mill-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+            </summary>
             <div class="mill-columns" aria-hidden="true">
                 <span>@T["RebarItem"]</span>
                 @if (!simple)
@@ -102,7 +105,7 @@
                     <i class="bi bi-chevron-left" aria-hidden="true"></i>
                 </a>
             }
-        </article>
+        </details>
     }
     <p role="status" hidden>@T[Model.Count == 0 ? "NoProducts" : "RebarNoMatch"]</p>
 </section>

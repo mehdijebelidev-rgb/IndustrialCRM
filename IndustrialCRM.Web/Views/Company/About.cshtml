@@ -1,5 +1,6 @@
 @{
     ViewData["Title"] = T["CompanyAboutTitle"];
+    var fa = CatalogText.Language == CustomerCulture.Default;
     var services = new[]
     {
         (Icon: "bi-gear-wide-connected", Title: "CompanyPartsTitle", Description: "CompanyPartsDescription"),
@@ -22,36 +23,58 @@
 
     <section class="company-about-hero" aria-labelledby="company-about-heading">
         <div class="company-about-intro">
+            <div class="about-brand">@T["Brand"]</div>
             <h1 id="company-about-heading">@T["CompanyAboutHeading"]</h1>
             <p>@T["CompanyAboutLead", T["Brand"].Value]</p>
-            <a class="btn sanayi-btn-primary" asp-controller="Products" asp-action="Index">@T["ManufacturedProducts"]</a>
-            <a class="btn sanayi-btn-primary" asp-controller="Products" asp-action="Trading">@T["TradingProducts"]</a>
+            <div class="about-actions">
+                <a asp-controller="Products" asp-action="Index">@T["ManufacturedProducts"] <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+                <a asp-controller="Products" asp-action="Trading">@T["TradingProducts"] <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+            </div>
         </div>
         <img class="company-about-image" src="~/images/hero-banner.jpg" alt="@T["CompanyIndustryImageAlt"]" width="2172" height="724" />
     </section>
 
-    <section class="company-about-story" aria-labelledby="company-story-heading">
-        <div>
-            <h2 id="company-story-heading">@T["CompanyStoryTitle"]</h2>
+    <div class="company-about-story">
+        <article class="director-letter" aria-labelledby="company-story-heading">
+            <h2 id="company-story-heading">
+                <svg width="40" height="32" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true">
+                    <path id="letter-quote" d="M1 30V18Q1 4 16 1l2 5Q9 9 9 16h8v14Z"/>
+                    <use href="#letter-quote" x="21"/>
+                </svg>
+                @T["CompanyStoryTitle"]
+            </h2>
             <p>@T["CompanyStoryDescription"]</p>
             <p>@T["CompanyMissionDescription"]</p>
-            <p>@T["CompanyDirectorMotto"]</p>
+            <p class="director-motto">@T["CompanyDirectorMotto"]</p>
             <p>@T["CompanyDirectorWishes"]</p>
             <div class="company-director">
-                <strong>@T["CompanyDirectorName"]</strong>
-                <span>@T["CompanyDirectorRole"]</span>
+                <div>
+                    <strong>@T["CompanyDirectorName"]</strong>
+                    <span>@T["CompanyDirectorRole"]</span>
+                </div>
+                <img src="~/images/logo.png" width="82" height="68" alt="@T["Brand"]" />
             </div>
-        </div>
-        <aside class="company-about-commitment" aria-labelledby="company-commitment-heading">
-            <h2 id="company-commitment-heading">@T["CompanyCommitmentTitle"]</h2>
-            <ul>
-                <li>@T["CompanyCommitmentSelection"]</li>
-                <li>@T["CompanyCommitmentClarity"]</li>
-                <li>@T["CompanyCommitmentSupport"]</li>
-            </ul>
-            <a class="link-dark fw-semibold" asp-controller="Company" asp-action="Certificates">@T["CertificatesAndAppreciations"]</a>
+        </article>
+        <aside class="about-sidebar">
+            <section class="about-history">
+                <h2>@(fa ? "تاریخچهٔ شرکت" : "Company milestones")</h2>
+                <ol>
+                    <li><bdi>@(fa ? "۱۳۵۰" : "1971–72")</bdi>@(fa ? "آغاز تولید تجهیزات صنعتی" : "Industrial manufacturing begins")</li>
+                    <li><bdi>@(fa ? "۱۳۸۰" : "2001–02")</bdi>@(fa ? "آغاز بازرگانی آهن‌آلات و مصالح ساختمانی" : "Trading in steel and building materials begins")</li>
+                </ol>
+            </section>
+            <section class="company-about-commitment">
+                <h2>@T["CompanyCommitmentTitle"]</h2>
+                <ul>
+                    @foreach (var key in new[] { "CompanyCommitmentSelection", "CompanyCommitmentClarity", "CompanyCommitmentSupport" })
+                    {
+                        <li><i class="bi bi-check-circle" aria-hidden="true"></i>@T[key]</li>
+                    }
+                </ul>
+                <a asp-controller="Company" asp-action="Certificates"><i class="bi bi-award" aria-hidden="true"></i>@T["CertificatesAndAppreciations"] <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+            </section>
         </aside>
-    </section>
+    </div>
 
     <section aria-labelledby="company-services-heading">
         <h2 id="company-services-heading" class="mb-4">@T["CompanyServicesTitle"]</h2>

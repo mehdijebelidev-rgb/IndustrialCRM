@@ -609,7 +609,7 @@
 
 #steelPrices { container-type:inline-size; color:#152e47; }
 #steelPrices [hidden] { display:none !important; }
-.mill-tools, .mill-card header, .mill-query { display:flex; align-items:center; gap:.75rem; }
+.mill-tools, .mill-card summary, .mill-query { display:flex; align-items:center; gap:.75rem; }
 .mill-tools { flex-wrap:wrap; margin-bottom:1.4rem; }
 .mill-query, .mill-tools select {
     min-width:0; height:46px; border:1px solid #d5e0ea; border-radius:12px;
@@ -626,13 +626,22 @@
     border:1px solid #dce5ef; border-radius:18px; overflow:hidden; background:white;
     box-shadow:0 6px 20px #1838550a; margin-bottom:1.4rem;
 }
-.mill-card header {
+.mill-card summary {
     padding:1rem 1.3rem; background:linear-gradient(115deg,#183d62,#0e2945); color:white;
 }
-.mill-symbol { display:grid; place-items:center; width:40px; height:40px; color:#8ee4dc; background:#ffffff14; border-radius:12px; }
-.mill-card h2 { color:inherit; font-size:1.04rem; font-weight:800; margin:0; }
+.mill-card summary { list-style:none; cursor:pointer; }
+.mill-card summary::-webkit-details-marker { display:none; }
+.mill-card summary:focus-visible { outline:3px solid var(--sanayi-sky); outline-offset:-4px; }
+.mill-card summary:hover { background:var(--sanayi-blue); }
+.mill-chevron { margin-inline-start:auto; flex:none; color:var(--sanayi-sky); }
+.mill-card[open] .mill-chevron { transform:rotate(180deg); }
+@media (prefers-reduced-motion:no-preference) {
+    .mill-chevron { transition:transform .2s ease; }
+}
+.mill-symbol { flex:none; display:grid; place-items:center; width:40px; height:40px; color:#8ee4dc; background:#ffffff14; border-radius:12px; }
+.mill-card .mill-name { color:inherit; font-size:1.04rem; font-weight:800; margin:0; }
 .mill-count { border-radius:20px; background:#ffffff17; padding:.3rem .7rem; font-size:.76rem; white-space:nowrap; }
-.mill-card header small { margin-inline-start:auto; color:#d5e5f4; font-size:.78rem; }
+.mill-card summary small { margin-inline-start:auto; color:#d5e5f4; font-size:.78rem; }
 .mill-columns, .mill-row {
     display:grid; grid-template-columns: minmax(0,2.4fr) 1fr 1fr 1.25fr 1.35fr 1rem;
     align-items:center; text-align:center; gap:.65rem; padding:.8rem 1.35rem;
@@ -658,9 +667,9 @@
     .mill-query { flex-basis:100%; }
     .mill-tools { gap:.5rem; }
     .mill-tools select { flex:1 1 28%; padding-inline:.3rem; font-size:.78rem; }
-    .mill-card header { flex-wrap:wrap; padding:.85rem; gap:.55rem; }
-    .mill-card h2 { flex:1; font-size:.94rem; }
-    .mill-card header small { width:100%; }
+    .mill-card summary { padding:.85rem; gap:.55rem; }
+    .mill-card .mill-name { flex:1; font-size:.94rem; }
+    .mill-card summary small { font-size:.72rem; }
     .mill-columns { display:none; }
     .mill-row { grid-template-columns:1fr 1fr 1.35fr 1.5fr; padding:1rem; text-align:start; gap:.8rem; font-size:.86rem; }
     .mill-simple .mill-price { grid-column:1/-1; }

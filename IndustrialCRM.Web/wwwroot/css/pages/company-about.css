@@ -1,167 +1,180 @@
 .company-about-page {
-    padding-block: 0.75rem 1.5rem;
+    --panel-gap: clamp(1rem, 2.2vw, 1.75rem);
+    --panel-radius: 1.35rem;
+    --shade: 0 12px 36px -18px rgb(16 52 77 / 22%);
+    padding-block: .75rem 1.5rem;
     color: var(--sanayi-navy);
+    text-align: start;
 }
-
-.company-about-page h1,
-.company-about-page h2,
-.company-about-page h3 {
-    font-weight: 800;
-    line-height: 1.55;
-}
-
-.company-about-page h2 {
-    margin-bottom: 1rem;
-    font-size: clamp(1.3rem, 2.5vw, 1.7rem);
-}
-
+.company-about-page :is(h1,h2,h3) { font-weight: 800; line-height: 1.55; margin: 0; }
+.company-about-page h2 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+.company-about-page p { margin: 0; line-height: 2; }
+.company-about-page a:focus-visible { outline: 3px solid var(--sanayi-edge); outline-offset: 4px; }
 .company-about-hero {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
+    position: relative;
+    isolation: isolate;
     overflow: hidden;
-    border-radius: 16px;
-    border-bottom: 4px solid var(--sanayi-edge);
+    border-radius: var(--panel-radius);
     background: var(--sanayi-navy);
-    color: #fff;
+    color: white;
+    box-shadow: var(--shade);
 }
-
-.company-about-intro {
-    padding: clamp(1.5rem, 4vw, 3.25rem);
-}
-
-.company-about-intro h1 {
-    margin-bottom: 1.25rem;
-    font-size: clamp(1.8rem, 3.4vw, 2.75rem);
-}
-
-.company-about-intro p {
-    margin-bottom: 1.75rem;
-    color: #c2d4e4;
-    line-height: 2;
-}
-
-.company-about-intro .sanayi-btn-primary {
-    --bs-btn-active-bg: var(--sanayi-sky-hover);
-    --bs-btn-active-border-color: var(--sanayi-sky-hover);
-    background-color: var(--sanayi-sky);
-    border-color: var(--sanayi-sky);
-    color: var(--sanayi-navy) !important;
-}
-
-.company-about-intro .sanayi-btn-primary:is(:hover, :focus-visible) {
-    background-color: var(--sanayi-sky-hover);
-    border-color: var(--sanayi-sky-hover);
-}
-
-.company-about-image {
+.company-about-image, .company-about-hero::before {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    min-height: 340px;
     object-fit: cover;
-    object-position: 70% center;
+    z-index: -2;
 }
-
-.company-about-story {
+.company-about-hero::before {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(90deg, #10344d 2%, #10344ded 29%, #10344dbf 49%, #10344d12 85%);
+}
+[dir="rtl"] .company-about-hero::before { transform: scaleX(-1); }
+.company-about-intro { padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 41rem; }
+.about-brand, .director-letter h2 { display: flex; align-items: center; gap: .85rem; }
+.about-brand { color: var(--sanayi-sky); font-weight: 700; }
+.about-brand::before { content: ""; height: 2px; width: 2.5rem; background: currentColor; }
+.company-about-intro h1 { font-size: clamp(1.8rem, 3.15vw, 2.75rem); margin-block: .65rem; color: white; }
+.company-about-intro p { max-width: 30rem; color: var(--sanayi-surface); }
+.about-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.about-actions a, .company-about-commitment a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    padding: .8rem 1.2rem;
+    border-radius: .8rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .92rem;
+    transition: background-color .18s, color .18s;
+}
+.about-actions a { background: var(--sanayi-sky); color: var(--sanayi-navy); border: 1px solid transparent; }
+.about-actions a + a { background: #10344d80; border-color: #a4defb99; color: white; }
+.about-actions a:hover { background: var(--sanayi-sky-hover); color: var(--sanayi-navy); }
+[dir="ltr"] .company-about-page .bi-arrow-left { transform: rotate(180deg); }
+.company-about-story, .about-sidebar {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
     align-items: start;
-    text-align: start;
-    gap: clamp(1.5rem, 4vw, 3rem);
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+    gap: var(--panel-gap);
 }
-
-.company-about-story p {
-    color: var(--crm-muted);
-    line-height: 2.1;
+.company-about-story {
+    grid-template-columns: minmax(0, 2.15fr) minmax(18rem, 1fr);
+    margin-block: var(--panel-gap) clamp(2.25rem, 4vw, 3.5rem);
 }
-
-.company-about-commitment {
-    padding: 1.75rem;
-    border: 1px solid var(--crm-border);
-    border-inline-start: 4px solid var(--sanayi-blue);
-    border-radius: 12px;
-    background: #fff;
+.director-letter, .about-sidebar section, .company-about-service {
+    background: white;
+    border: 1px solid var(--sanayi-line);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--shade);
+    padding: clamp(1.25rem, 2.2vw, 2rem);
 }
-
-.company-about-commitment ul {
-    padding-inline-start: 1.25rem;
-    margin-bottom: 1.5rem;
+.director-letter { padding: clamp(1.25rem, 3vw, 2.75rem); }
+.director-letter h2::after { content: ""; flex: 1; height: 1px; background: var(--sanayi-line); }
+.director-letter svg { color: var(--sanayi-edge); flex-shrink: 0; }
+[dir="rtl"] .director-letter svg { transform: scaleX(-1); }
+.director-letter p { margin-top: 1.2rem; color: #334e62; line-height: 2.15; }
+.director-letter .director-motto {
+    font-weight: 700;
+    color: var(--sanayi-navy);
+    background: var(--sanayi-surface);
+    border-inline-start: .25rem solid var(--sanayi-edge);
+    padding: .85rem 1.25rem;
+    border-radius: .65rem;
 }
-
-.company-about-commitment li {
-    margin-bottom: 0.65rem;
-}
-
-.company-about-service {
-    height: 100%;
-    padding: 1.75rem;
-    border: 1px solid var(--crm-border);
-    border-radius: 12px;
-    background: #fff;
-}
-
-.company-about-service > i {
-    display: block;
-    margin-bottom: 1rem;
-    color: var(--sanayi-blue);
-    font-size: 2rem;
-}
-
-.company-about-service h3 {
-    font-size: 1.1rem;
-}
-
-.company-about-service p {
-    margin-bottom: 0;
-    color: var(--crm-muted);
-}
-
-.company-about-contact {
+.company-director {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
-    padding: 1.75rem;
-    border-radius: 12px;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--sanayi-line);
+}
+.company-director strong { display: block; font-size: 1.15rem; margin-bottom: .3rem; }
+.company-director span { color: var(--crm-muted); font-size: .9rem; }
+.company-director img { object-fit: contain; }
+.about-sidebar .about-history {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(130deg,var(--sanayi-navy),var(--sanayi-blue));
+    color: white;
+    border: none;
+}
+.about-history::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -7rem;
+    bottom: -7rem;
+    width: 14rem;
+    height: 14rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #a4defb33, 0 0 0 22px #a4defb0a, 0 0 0 44px #a4defb0a;
+}
+.about-sidebar h2 { font-size: 1.24rem; color: inherit; }
+.about-sidebar :is(ul,ol) { padding: 0; margin: 1.35rem 0 0; list-style: none; line-height: 1.85; font-size: .94rem; }
+.about-history li { position: relative; padding-inline-start: 1.65rem; }
+.about-history li:first-child { padding-bottom: 1.3rem; }
+.about-history li:first-child::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: .37rem;
+    top: 1rem;
+    height: 100%;
+    border-inline-start: 1px solid var(--sanayi-edge);
+}
+.about-history li::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: .65rem;
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+    background: var(--sanayi-sky);
+    box-shadow: 0 0 0 5px #a4defb22;
+}
+.about-history bdi { display: block; width: fit-content; color: var(--sanayi-sky); font-size: 1.65rem; line-height: 1.35; font-weight: 800; }
+.company-about-commitment li { display: flex; gap: .7rem; margin-bottom: .9rem; color: var(--crm-text); }
+.company-about-commitment i { color: var(--sanayi-blue); }
+.company-about-commitment a { width: 100%; margin-top: .5rem; background: var(--sanayi-surface); color: var(--sanayi-navy); }
+.company-about-commitment a:hover { background: var(--sanayi-sky-hover); }
+.company-about-service { height: 100%; }
+.company-about-service > i {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: .95rem;
+    background: var(--sanayi-highlight);
+    color: var(--sanayi-blue);
+    font-size: 1.45rem;
+}
+.company-about-service h3 { margin-block: 1rem .5rem; font-size: 1.12rem; }
+.company-about-service p, .company-about-contact p { color: var(--crm-muted); font-size: .95rem; }
+.company-about-contact {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--panel-gap);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: var(--panel-radius);
     background: var(--sanayi-highlight);
 }
-
-.company-about-contact h2 {
-    margin-bottom: 0.5rem;
+.company-about-contact .btn { flex-shrink: 0; }
+@media (max-width: 991.98px) {
+    .company-about-story { grid-template-columns: minmax(0,1fr); }
+    .about-sidebar { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
+    .company-about-hero::before { background: linear-gradient(90deg,#10344dfa,#10344dd9 55%,#10344d55); }
 }
-
-.company-about-contact p {
-    margin: 0;
-    color: var(--crm-muted);
-}
-
-.company-about-contact .btn {
-    flex-shrink: 0;
-}
-
 @media (max-width: 767.98px) {
-    .company-about-hero,
-    .company-about-story {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .company-about-image {
-        height: 230px;
-        min-height: 0;
-    }
-
-    .company-about-contact {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+    .about-sidebar { grid-template-columns: minmax(0,1fr); }
+    .company-about-hero::before { background: linear-gradient(0deg,#10344d 0%,#10344de8 62%,#10344d22); }
+    .company-about-intro { padding-top: 7rem; }
+    .company-about-contact { flex-direction: column; align-items: start; }
+    .about-actions a { flex: 1 1 auto; padding: .75rem; font-size: .86rem; gap: .4rem; }
 }
-
-.company-director {
-    display: grid;
-    gap: .25rem;
-    padding-inline-start: 1rem;
-    border-inline-start: 3px solid var(--sanayi-blue);
-    color: var(--crm-muted);
-}
-.company-director strong { color: var(--sanayi-navy); font-size: 1.05rem; }

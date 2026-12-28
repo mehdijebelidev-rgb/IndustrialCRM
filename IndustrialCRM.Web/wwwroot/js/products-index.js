@@ -28,6 +28,7 @@
         const { query, mill, size, grade } = Object.fromEntries(Array.from(fields, f => [f.name, f.value]));
         const terms = normalize(query).match(/[a-z]+\d+|\d+(?:[.٫]\d+)?|[^\s\d]+/g) ?? [];
         const label = n => prices.dataset.countTemplate.replace("#", n.toLocaleString(document.documentElement.lang));
+        const searching = Boolean(terms.length || mill || size || grade);
         let visible = 0;
         for (const group of mills) {
             let hits = 0;
@@ -41,6 +42,13 @@
                         ? entry.size.replace("٫", ".") === term.replace("٫", ".")
                         : text.includes(term));
                 if (!row.hidden) hits++;
+            }
+            if (searching) {
+                group.beforeSearch ??= group.card.open;
+                if (hits) group.card.open = true;
+            } else if (group.beforeSearch !== undefined) {
+                group.card.open = group.beforeSearch;
+                delete group.beforeSearch;
             }
             group.card.hidden = !hits;
             group.badge.textContent = label(hits);
