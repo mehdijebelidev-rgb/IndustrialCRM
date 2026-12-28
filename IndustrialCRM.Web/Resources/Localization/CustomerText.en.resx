@@ -352,7 +352,7 @@
     <value>Head office and warehouse</value>
   </data>
   <data name="HeadOfficeAddress" xml:space="preserve">
-    <value>Super Action Industrial Complex, Qazvin Street / Jadeh Makhsoos, Tehran</value>
+    <value>Super Action, Hamadan, Iran</value>
   </data>
   <data name="BrowseSteelGroup" xml:space="preserve">
     <value>View products</value>
@@ -842,6 +842,12 @@
   </data>
   <data name="CompanyDocumentsContactDescription" xml:space="preserve">
     <value>Contact us for more information about company documents and previous collaborations.</value>
+  </data>
+  <data name="ContactMapArea" xml:space="preserve">
+    <value>Super Action in Hamadan</value>
+  </data>
+  <data name="ContactMapSearch" xml:space="preserve">
+    <value>Get directions on Google Maps</value>
   </data>
   <data name="CompanyContactPageTitle" xml:space="preserve">
     <value>Contact us</value>

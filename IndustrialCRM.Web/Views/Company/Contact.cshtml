@@ -1,5 +1,9 @@
 @{
     ViewData["Title"] = T["CompanyContactPageTitle"];
+    const decimal latitude = 34.80298303418395m;
+    const decimal longitude = 48.54111060124626m;
+    var point = FormattableString.Invariant($"{latitude},{longitude}");
+    var bounds = FormattableString.Invariant($"{longitude - 0.006m},{latitude - 0.003m},{longitude + 0.006m},{latitude + 0.003m}");
 }
 
 @section Styles {
@@ -7,49 +11,63 @@
 }
 
 <div class="company-contact-page container-xl px-0">
-    <nav aria-label="@T["Breadcrumb"]" class="mb-4">
-        <ol class="breadcrumb small mb-0">
-            <li class="breadcrumb-item"><a class="link-dark" asp-controller="Home" asp-action="Index">@T["Home"]</a></li>
+    <nav aria-label="@T["Breadcrumb"]">
+        <ol class="breadcrumb small mb-3">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">@T["Home"]</a></li>
             <li class="breadcrumb-item active" aria-current="page">@T["CompanyContactPageTitle"]</li>
         </ol>
     </nav>
 
-    <header class="company-contact-header">
-        <h1>@T["CompanyContactPageTitle"]</h1>
-        <p>@T["ContactIntroduction"]</p>
+    <header class="contact-banner">
+        <div>
+            <h1>@T["ContactBrand"]</h1>
+            <p>@T["ContactIntroduction"]</p>
+        </div>
+        <svg class="contact-skyline" viewBox="0 0 530 220" fill="none" stroke="currentColor"
+             stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <circle cx="238" cy="112" r="80" fill="currentColor" fill-opacity=".06" stroke-opacity=".22" />
+            <path opacity=".36" d="M0 129 58 86l19 13 57-47 57 53 24-19 48 36 42-38 28 16 42-33 42 46 28-14 85 60M100 80l32-9 10 11 8-14m206 14 18 2 7-10" />
+            <path opacity=".45" fill="currentColor" fill-opacity=".1" d="M0 193v-40h27v-19h23v26h15v-48h18v72h28v-49h29v30h15v-18h9v-29h29v42h17v-34h32v29h11v-13h12v-19h34v67h27v-45h16v-14h26v31h28v-42h23v36h23v-30h12v37h28v-24h22v48h26" />
+            <g stroke-width="1.7">
+                <path fill="#183f59" d="M92 195l6-126h16l5 126m20 0 4-102h14l5 102M97 80h18m-18 7h18m27 16h16m-16 7h16" />
+                <path fill="#183f59" d="M63 195v-45l66-33v33l66-33v33l66-33v33l66-33v78z" />
+                <path d="M63 157h264M79 168h31v13H79zm65 0h31v13h-31zm65 0h31v13h-31zm65 27v-27h37v27m-37-19h37m-37 8h37M12 195h460m-390 9h166m27 0h124" />
+                <path d="M344 195V67h12v128m-12-114h12m-12 11h12M268 67h158v10H268zM283 67l67-26 60 26M350 41v26m-55 10v27m-5 0h10v6a5 5 0 0 1-10 0zM243 41h30m-20-6h10M44 40h29m-15-6h22" />
+            </g>
+        </svg>
     </header>
 
-    <div class="company-contact-grid">
-        <section class="company-contact-card" aria-labelledby="company-contact-sales-heading">
-            <h2 id="company-contact-sales-heading">@T["SalesSupport"]</h2>
-            <dl class="company-contact-details">
-                <div>
-                    <dt><i class="bi bi-telephone" aria-hidden="true"></i> @T["SalesPhone"]</dt>
-                    <dd><a class="company-contact-number" href="tel:+982122334455" aria-label="@T["CallByPhone"]"><bdi dir="ltr">@T["SalesPhoneNumber"]</bdi></a></dd>
-                </div>
-                <div>
-                    <dt><i class="bi bi-whatsapp" aria-hidden="true"></i> @T["WhatsAppQuote"]</dt>
-                    <dd><bdi dir="ltr">@T["WhatsAppNumber"]</bdi></dd>
-                </div>
-            </dl>
-            <p class="company-contact-help">@T["CompanyContactPrepareNote"]</p>
-            <a class="btn sanayi-btn-primary" href="https://wa.me/989123456789" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-whatsapp" aria-hidden="true"></i> @T["WhatsAppChat"]
+    <div class="contact-panels">
+        <section class="contact-box contact-sales" aria-labelledby="sales-heading">
+            <h2 id="sales-heading">@T["SalesSupport"]</h2>
+            <a class="contact-channel" href="tel:+982122334455">
+                <span class="contact-symbol"><i class="bi bi-telephone" aria-hidden="true"></i></span>
+                <span>@T["SalesPhone"]<bdi dir="ltr">@T["SalesPhoneNumber"]</bdi></span>
+                <i class="bi bi-arrow-up-left" aria-hidden="true"></i>
             </a>
+            <a class="contact-channel" href="https://wa.me/989123456789" target="_blank" rel="noopener noreferrer">
+                <span class="contact-symbol"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
+                <span>@T["WhatsAppQuote"]<bdi dir="ltr">@T["WhatsAppNumber"]</bdi></span>
+                <i class="bi bi-arrow-up-left" aria-hidden="true"></i>
+            </a>
+            <div class="contact-hours">
+                <h3><i class="bi bi-clock" aria-hidden="true"></i> @T["BusinessHours"]</h3>
+                <p>@T["BusinessHoursDetails"]</p>
+            </div>
+            <p class="contact-guide"><i class="bi bi-info-circle" aria-hidden="true"></i>@T["CompanyContactPrepareNote"]</p>
         </section>
 
-        <section class="company-contact-card" aria-labelledby="company-contact-office-heading">
-            <h2 id="company-contact-office-heading">@T["CompanyContactVisitTitle"]</h2>
-            <dl class="company-contact-details">
-                <div>
-                    <dt><i class="bi bi-geo-alt" aria-hidden="true"></i> @T["HeadOffice"]</dt>
-                    <dd><address>@T["HeadOfficeAddress"]</address></dd>
-                </div>
-                <div>
-                    <dt><i class="bi bi-clock" aria-hidden="true"></i> @T["BusinessHours"]</dt>
-                    <dd>@T["BusinessHoursDetails"]</dd>
-                </div>
-            </dl>
+        <section class="contact-box contact-location" aria-labelledby="office-heading">
+            <h2 id="office-heading">@T["HeadOffice"]</h2>
+            <address><i class="bi bi-geo-alt" aria-hidden="true"></i>@T["HeadOfficeAddress"]</address>
+            <iframe title="@T["ContactMapArea"]" loading="lazy" referrerpolicy="no-referrer"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=@bounds&amp;layer=mapnik&amp;marker=@point"></iframe>
+            <div class="contact-map-actions">
+                <span>@T["ContactMapArea"]</span>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=@point" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-map" aria-hidden="true"></i>@T["ContactMapSearch"]
+                </a>
+            </div>
         </section>
     </div>
 </div>

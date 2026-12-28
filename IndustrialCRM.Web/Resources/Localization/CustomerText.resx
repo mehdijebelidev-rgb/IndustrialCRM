@@ -352,7 +352,7 @@
     <value>نشانی دفتر مرکزی و انبار</value>
   </data>
   <data name="HeadOfficeAddress" xml:space="preserve">
-    <value>تهران، خیابان قزوین / جاده مخصوص، مجتمع صنعتی سوپر اکشن</value>
+    <value>همدان، سوپر اکشن</value>
   </data>
   <data name="BrowseSteelGroup" xml:space="preserve">
     <value>مشاهده کالاها</value>
@@ -842,6 +842,12 @@
   </data>
   <data name="CompanyDocumentsContactDescription" xml:space="preserve">
     <value>برای دریافت اطلاعات بیشتر درباره مدارک و سوابق همکاری، با ما تماس بگیرید.</value>
+  </data>
+  <data name="ContactMapArea" xml:space="preserve">
+    <value>موقعیت سوپر اکشن در همدان</value>
+  </data>
+  <data name="ContactMapSearch" xml:space="preserve">
+    <value>مسیریابی در گوگل مپ</value>
   </data>
   <data name="CompanyContactPageTitle" xml:space="preserve">
     <value>تماس با ما</value>
