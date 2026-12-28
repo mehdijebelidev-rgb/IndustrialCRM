@@ -32,6 +32,12 @@ internal static class DatabaseSeed
             var category = db.Categories.Local.Single(c => c.Slug == SteamBoilerCatalog.Slug);
             db.Products.Add(SteamBoilerCatalog.Create(category));
         }
+        if ((demo || config.GetValue<bool>("Seed:WarmWaterBoiler")) &&
+            !await db.Products.AnyAsync(p => p.Code == WarmWaterBoilerCatalog.Code))
+        {
+            var category = db.Categories.Local.Single(c => c.Slug == WarmWaterBoilerCatalog.Slug);
+            db.Products.Add(WarmWaterBoilerCatalog.Create(category));
+        }
         if (!string.IsNullOrWhiteSpace(adminName))
             await CreateAccount(adminName.Trim(), adminPassword!, AppRoles.Administrator, "مدیر", "");
 

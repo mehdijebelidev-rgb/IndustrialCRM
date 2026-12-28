@@ -1,0 +1,65 @@
+@using System.Globalization
+@{
+    var models = WarmWaterBoilerCatalog.Models;
+    var fa = CatalogText.Language == CustomerCulture.Default;
+    string L(string persian, string english) => fa ? persian : english;
+    string N(int n) => n.ToString("N0", CultureInfo.InvariantCulture);
+}
+<section class="boiler-chart warm-water-chart" aria-labelledby="boiler-heading">
+    <header>
+        <h2 id="boiler-heading">@L("مقایسه مدل‌های دیگ آب گرم", "Warm water boiler model comparison")</h2>
+        <div class="boiler-metrics">
+            <label for="boiler-rate">@L("ظرفیت حرارتی", "Heat capacity") <bdi>kcal/h</bdi></label>
+            <label for="boiler-power">@L("توان حرارتی", "Heat output") <bdi>kW</bdi></label>
+        </div>
+    </header>
+    <input type="radio" name="boiler-metric" id="boiler-rate" checked />
+    <input type="radio" name="boiler-metric" id="boiler-power" />
+    <div class="boiler-bars" dir="ltr">
+        @foreach (var m in models)
+        {
+            <div class="boiler-line">
+                <b>@m.Model</b>
+                <span class="boiler-output">
+                    <meter min="0" max="@models.Max(x => x.Kcal)" value="@m.Kcal" aria-label="@m.Model kcal/h"></meter>
+                    <bdi>@N(m.Kcal)</bdi>
+                </span>
+                <span class="boiler-heat">
+                    <meter min="0" max="@models.Max(x => x.Kw)" value="@m.Kw" aria-label="@m.Model kW"></meter>
+                    <bdi>@N(m.Kw)</bdi>
+                </span>
+            </div>
+        }
+    </div>
+    <h3>@L("جدول مشخصات فنی", "Technical specifications")</h3>
+    <div class="boiler-scroll" dir="ltr" tabindex="0" role="region" aria-label="@L("جدول مدل‌های دیگ آب گرم", "Boiler model table")">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col" rowspan="2">@L("مدل", "Model")</th>
+                    <th scope="colgroup" colspan="3">@L("ظرفیت حرارتی", "Heat output")</th>
+                    <th scope="colgroup" colspan="3">@L("ابعاد (میلی‌متر)", "Dimensions (mm)")</th>
+                    <th scope="col" rowspan="2">@L("تعداد پاس", "Passes")</th>
+                    <th scope="colgroup" colspan="2">@L("اتصالات (اینچ)", "Connections (in)")</th>
+                </tr>
+                <tr>
+                    <th scope="col">kcal/h</th><th scope="col">kW</th><th scope="col">BTU/h</th>
+                    <th scope="col">@L("طول", "Length")</th><th scope="col">@L("قطر", "Diameter")</th><th scope="col">@L("ارتفاع", "Height")</th>
+                    <th scope="col">@L("ورودی و خروجی آب", "Water inlet/outlet")</th><th scope="col">@L("شیر اطمینان", "Safety valve")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in models)
+                {
+                    <tr>
+                        <th scope="row">@m.Model</th>
+                        <td>@N(m.Kcal)</td><td>@N(m.Kw)</td><td>@N(m.Btu)</td>
+                        <td>@N(m.Length)</td><td>@N(m.Diameter)</td><td>@N(m.Height)</td>
+                        <td>@m.Passes</td><td>@m.Water</td><td>@(m.Valve ?? "—")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p>@L("اعداد از کاتالوگ سوپر اکشن نقل شده‌اند. خط تیره یعنی مقدار خوانا نیست. مقادیر ستون BTU/h با تبدیل مستقیم از کیلووات همخوانی ندارند و نیاز به تأیید سازنده دارند.", "Values are transcribed from the Super Action catalog. A dash indicates an unreadable value. The printed BTU/h figures differ from direct kW conversions and need manufacturer confirmation.")</p>
+</section>
