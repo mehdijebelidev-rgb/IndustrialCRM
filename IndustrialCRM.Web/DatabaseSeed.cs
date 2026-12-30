@@ -26,6 +26,13 @@ internal static class DatabaseSeed
         await using var transaction = await db.Database.BeginTransactionAsync();
 
         await EnsureProductTypes(db);
+        if (config.GetValue("Seed:ThermalOilBoiler", true) &&
+            !await db.Products.IgnoreQueryFilters().AnyAsync(p => p.Code == ThermalOilBoilerCatalog.Code))
+        {
+            var category = db.Categories.Local.Single(c => c.Slug == ThermalOilBoilerCatalog.Slug);
+            if (!category.IsDeleted)
+                db.Products.Add(ThermalOilBoilerCatalog.Create(category));
+        }
         if ((demo || config.GetValue<bool>("Seed:SteamBoiler")) &&
             !await db.Products.AnyAsync(p => p.Code == SteamBoilerCatalog.Code))
         {

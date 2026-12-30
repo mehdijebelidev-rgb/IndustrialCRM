@@ -2,7 +2,8 @@
 @model IndustrialCRM.Domain.Entities.Product
 @{
     var warm = Model.Code == WarmWaterBoilerCatalog.Code && Model.Category.Slug == WarmWaterBoilerCatalog.Slug;
-    var boiler = warm || Model.Code == SteamBoilerCatalog.Code && Model.Category.Slug == SteamBoilerCatalog.Slug;
+    var oil = Model.Code == ThermalOilBoilerCatalog.Code && Model.Category.Slug == ThermalOilBoilerCatalog.Slug;
+    var boiler = oil || warm || Model.Code == SteamBoilerCatalog.Code && Model.Category.Slug == SteamBoilerCatalog.Slug;
     var title = Model.DisplayTitle();
     var description = Model.DisplayDescription();
     ViewData["Title"] = CatalogText.Language == CustomerCulture.Default ? Model.MetaTitle ?? title : title;
@@ -101,7 +102,10 @@
                             @if (boiler)
                             {
                                 var fa = CatalogText.Language == CustomerCulture.Default;
-                                var photos = warm ? new[] {
+                                var photos = oil ? new[] {
+                                    (Url: Model.ImageUrl, Alt: title),
+                                    (Url: "/images/sa-oh-coil.png", Alt: fa ? "کویل حرارتی دیگ روغن داغ" : "Thermal oil heater coil")
+                                } : warm ? new[] {
                                     (Url: Model.ImageUrl, Alt: title),
                                     (Url: "/images/sa-wwb-steel.png", Alt: fa ? "دیگ‌های آب گرم استوانه‌ای سوپر اکشن" : "Super Action cylindrical warm water boilers")
                                 } : new[] {
@@ -275,7 +279,7 @@
                 </div>
                 @if (boiler)
                 {
-                    <partial name="@(warm ? "_WarmWaterBoilerChart" : "_SteamBoilerChart")" />
+                    <partial name="@(oil ? "_ThermalOilBoilerChart" : warm ? "_WarmWaterBoilerChart" : "_SteamBoilerChart")" />
                 }
             </div>
         </article>
