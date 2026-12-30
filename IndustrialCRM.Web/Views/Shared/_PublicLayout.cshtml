@@ -42,7 +42,7 @@
                     </div>
                     <div class="offcanvas-body align-items-lg-center">
                         <ul class="navbar-nav mx-lg-auto">
-                            @foreach (var group in new[] { (Key: "Products", Icon: "package", Items: CatalogMenu.Products), (Key: "Trading", Icon: "trade", Items: CatalogMenu.Trading) })
+                            @foreach (var group in new[] { (Key: "Trading", Icon: "trade", Items: CatalogMenu.Trading), (Key: "Products", Icon: "package", Items: CatalogMenu.Products) })
                             {
                                 <li class="nav-item sanayi-dropdown">
                                     <button type="button" class="nav-link" id="@(group.Key)Dropdown"

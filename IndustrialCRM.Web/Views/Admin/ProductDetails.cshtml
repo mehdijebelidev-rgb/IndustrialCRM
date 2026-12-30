@@ -15,90 +15,125 @@
     <link rel="stylesheet" href="~/css/pages/admin-products.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/pages/product-details-admin.css" asp-append-version="true" />
 }
-<div class="goods product-view">
-    <nav class="pd-nav" aria-label="مسیر کالا">
-        <a asp-action="Products" asp-route-tab="@tab">→ بازگشت به @sectionTitle</a>
-        <span>جزئیات کالا</span>
-    </nav>
-    @if (TempData["Notice"] is string notice) { <p class="goods-notice" role="status">@notice</p> }
-    <header class="pd-hero">
-        <div class="pd-icon" aria-hidden="true">
+<article class="goods goods-panel product-view" aria-labelledby="pd-title" dir="rtl">
+    <div class="pd-bar">
+        <a asp-action="Products" asp-route-tab="@tab" aria-label="بازگشت به @sectionTitle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+            @sectionTitle
+        </a>
+        <form method="post" asp-action="SetProductActive" class="pd-toggle">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="active" value="@(!Model.IsActive ? "true" : "false")" />
+            <button type="submit" role="switch" aria-checked="@(Model.IsActive ? "true" : "false")"
+                    aria-label="فعال بودن کالا" title="@(Model.IsActive ? "غیرفعال کردن کالا" : "فعال کردن کالا")">
+                @(Model.IsActive ? "فعال" : "غیرفعال")<span aria-hidden="true"></span>
+            </button>
+        </form>
+    </div>
+    @if (TempData["Notice"] is string notice)
+    {
+        <p class="goods-notice" role="status">@notice</p>
+    }
+    <header class="pd-overview">
+        <div class="pd-visual" aria-hidden="true">
             @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
             {
                 <img src="@Model.ImageUrl" alt="" />
             }
+            else if (symbol == "rebar")
+            {
+                <img class="pd-rebar" src="~/images/home-steel.jpg" asp-append-version="true" alt="" />
+            }
             else if (symbol != null) { <partial name="~/Views/Products/_SteelIcon.cshtml" model="symbol" /> }
             else { <partial name="_CrmIcon" model="@("package")" /> }
         </div>
-        <div class="pd-identity">
-            <div class="pd-path">@sectionTitle <span>/</span>
-                @if (category.Parent != null) { @category.Parent.Title <span>/</span> }
+        <div class="pd-summary">
+            <div class="pd-path">
+                @if (category.Parent != null)
+                {
+                    @category.Parent.Title
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                }
                 @category.Title
             </div>
-            <h1>@Model.Title</h1>
-            <div class="pd-code">کد کالا <bdi dir="ltr">@Model.Code</bdi></div>
-        </div>
-        <span class="pd-badge @(Model.IsActive ? "is-on" : "")">@(Model.IsActive ? "فعال" : "غیرفعال")</span>
-    </header>
-    <div class="pd-layout">
-        <div class="pd-stack">
-            <section class="goods-panel pd-panel">
-                <h2><partial name="_CrmIcon" model="@("package")" /> مشخصات کالا</h2>
-                <dl class="pd-facts">
-                    <div><dt>برند / کارخانه</dt><dd>@(Model.Brand ?? "—")</dd></div>
-                    <div><dt>واحد فروش</dt><dd>@Model.Unit</dd></div>
-                    @foreach (var a in Model.Attributes)
+            <h1 id="pd-title"><bdi>@Model.Title</bdi></h1>
+            <div class="pd-ids">
+                <span>کد کالا <bdi dir="ltr">@Model.Code</bdi></span>
+                <span>شناسه <bdi dir="ltr">@Model.Id</bdi></span>
+            </div>
+            <div class="pd-sale">
+                <div>
+                    <div class="pd-label">قیمت فروش</div>
+                    @if (Model.Price is decimal price)
                     {
-                        <div><dt>@a.Name</dt><dd><bdi>@a.Value</bdi></dd></div>
+                        <div class="pd-amount"><strong dir="ltr">@price.ToString("#,0.##")</strong> تومان / @Model.Unit</div>
                     }
-                </dl>
-                @if (!string.IsNullOrWhiteSpace(Model.Description))
-                {
-                    <h3>توضیحات</h3><p class="pd-description">@Model.Description</p>
-                }
-            </section>
-            <footer class="pd-meta">
-                <span>تاریخ ثبت <bdi dir="ltr">@LocalDate(Model.CreatedAt)</bdi></span>
-                <button type="button" class="goods-danger" data-delete="@Model.Id" data-title="@Model.Title">حذف کالا</button>
-            </footer>
+                    else { <strong class="pd-call">تماس بگیرید</strong> }
+                </div>
+                <a class="pd-pricing" asp-action="Pricing" asp-route-tab="@tab">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 16 17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1z"/></svg>
+                    قیمت‌گذاری
+                </a>
+            </div>
+            @if (Model.IsActive && !categoryVisible)
+            {
+                <p class="pd-warning">گروه این کالا غیرفعال است و کالا در سایت نمایش داده نمی‌شود.</p>
+            }
         </div>
-        <aside class="pd-stack" aria-label="مدیریت کالا">
-            <section class="goods-panel pd-panel">
-                <form method="post" asp-action="SetProductActive" class="pd-toggle">
-                    <input type="hidden" name="id" value="@Model.Id" />
-                    <input type="hidden" name="active" value="@(!Model.IsActive ? "true" : "false")" />
-                    <h2>وضعیت کالا</h2>
-                    <button type="submit" role="switch" aria-checked="@(Model.IsActive ? "true" : "false")"
-                            aria-label="فعال بودن کالا" title="@(Model.IsActive ? "غیرفعال کردن کالا" : "فعال کردن کالا")">
-                        <span aria-hidden="true"></span>@(Model.IsActive ? "فعال" : "غیرفعال")
-                    </button>
-                </form>
-                <p class="pd-hint">
-                    @if (!Model.IsActive) { <text>این کالا در سایت نمایش داده نمی‌شود.</text> }
-                    else if (!categoryVisible) { <text>کالا فعال است اما نوع کالا آن در سایت نمایش داده نمی‌شود.</text> }
-                    else { <text>مشتریان می‌توانند این کالا را در سایت ببینند.</text> }
-                </p>
-                @if (Model.IsActive && categoryVisible)
-                {
-                    <a class="pd-link" asp-controller="Products" asp-action="Details" asp-route-code="@Model.Code">مشاهده در سایت <span>↖</span></a>
-                }
-            </section>
-            <section class="goods-panel pd-panel pd-price">
-                <h2>قیمت فروش</h2>
-                @if (Model.Price is decimal price)
-                {
-                    <strong>@price.ToString("#,0.##") <small>تومان / @Model.Unit</small></strong>
-                }
-                else { <strong>تماس بگیرید</strong> }
-                @if (Model.PriceUpdatedAt is DateTime date)
-                {
-                    <p class="pd-hint">آخرین تغییر <bdi dir="ltr">@LocalDate(date)</bdi></p>
-                }
-                <a class="pd-link" asp-action="Pricing" asp-route-tab="@tab">قیمت‌گذاری <span>←</span></a>
-            </section>
-        </aside>
-    </div>
+    </header>
+    <section class="pd-specs" aria-labelledby="pd-spec-title">
+        <div class="pd-section-head">
+            <h2 id="pd-spec-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>
+                مشخصات کالا
+            </h2>
+            @if (Model.IsActive && categoryVisible)
+            {
+                <a asp-controller="Products" asp-action="Details" asp-route-code="@Model.Code">
+                    مشاهده در سایت
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"/></svg>
+                </a>
+            }
+        </div>
+        <dl class="pd-facts @(Model.Attributes.Count <= 3 ? "pd-compact" : "")">
+            <div><dt>@(tab == "trading" ? "کارخانه" : "برند")</dt><dd><bdi>@(string.IsNullOrWhiteSpace(Model.Brand) ? "—" : Model.Brand)</bdi></dd></div>
+            <div><dt>واحد فروش</dt><dd>@Model.Unit</dd></div>
+            @foreach (var a in Model.Attributes)
+            {
+                <div><dt>@a.Name</dt><dd><bdi>@a.Value</bdi></dd></div>
+            }
+        </dl>
+    </section>
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <section class="pd-description">
+            <h2>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg>
+                توضیحات
+            </h2>
+            @foreach (var paragraph in Model.Description.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                <p dir="auto">@paragraph</p>
+            }
+        </section>
+    }
+    <footer class="pd-meta">
+        <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>
+            ثبت کالا <bdi dir="ltr">@LocalDate(Model.CreatedAt)</bdi>
+        </span>
+        @if (Model.PriceUpdatedAt is DateTime date)
+        {
+            <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                تغییر قیمت <bdi dir="ltr">@LocalDate(date)</bdi>
+            </span>
+        }
+        <button type="button" class="goods-danger" data-delete="@Model.Id" data-title="@Model.Title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18m-12 0V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></svg>
+            حذف کالا
+        </button>
+    </footer>
     <partial name="_DeleteProduct" model="tab" />
-</div>
+</article>
 @section Scripts { <script src="~/js/admin-products.js" asp-append-version="true"></script> }
-
