@@ -13,19 +13,26 @@ public partial class AdminController(IAccountDirectory accounts, IProductService
     public IActionResult Index() => View();
 
     [HttpGet]
-    public async Task<IActionResult> Pricing(CancellationToken cancellationToken)
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Pricing([FromQuery] PricingFilter filter, CancellationToken cancellationToken)
     {
-        var rows = await products.ListPricingAsync(cancellationToken);
-        return View(PricingViewModel.FromRows(rows) with { Offers = await pricing.Offers(cancellationToken) });
+        var model = await PricingViewModel.Load(products, pricing, filter, cancellationToken);
+        if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+            return PartialView("_PricingPanel", model);
+        return View(model);
     }
 
     [HttpPost, ValidateAntiForgeryToken, RequestFormLimits(ValueCountLimit = 4096)]
-    public async Task<IActionResult> SavePricing(List<PriceInput> changes, string tab, CancellationToken ct)
+    public async Task<IActionResult> SavePricing(List<PriceInput> changes, PricingFilter filter, CancellationToken ct)
     {
         TempData["Notice"] = ModelState.IsValid
             ? await pricing.Save(changes, User.Identity!.Name!, ct)
             : "مقادیر ارسالی معتبر نیستند. هیچ قیمتی تغییر نکرد.";
-        return RedirectToAction(nameof(Pricing), new { tab = tab == "trading" ? "trading" : "products" });
+        return RedirectToAction(nameof(Pricing), new
+        {
+            tab = filter.Tab == "trading" ? "trading" : "products",
+            filter.Category, filter.Mill, filter.Q, filter.Page
+        });
     }
 
     [HttpGet]

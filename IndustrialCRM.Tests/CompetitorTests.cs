@@ -202,4 +202,107 @@ public sealed class CompetitorTests
         Assert.Equal(122000m, (await db.Products.SingleAsync()).Price);
         Assert.Single(await db.ProductPriceHistory.ToListAsync());
     }
+
+    private const string BeamTable = """
+        <div class="js-price-row"><h2>قیمت تیرآهن IPE ذوب آهن</h2>
+        <span class="price-time">۱۱:۱۵ ۱۴۰۵/۱۰/۰۴</span><input name="price_tax_global" type="checkbox" checked>
+        <table class="product-table"><thead><tr><th>نام محصول</th><th>وزن (kg)</th><th>واحد</th>
+        <th>قیمت بازار (تومان)</th><th>قیمت آهن صد (تومان)</th></tr></thead>
+        <tbody><tr id="pt12p301"><td>تیرآهن IPE 14 ذوب آهن</td><td>155</td><td>شاخه</td><td>19,727,300</td><td>19,727,200</td></tr>
+        <tr id="pt12p302"><td>تیرآهن IPE 14 ذوب آهن</td><td>-</td><td>کیلوگرم</td><td>129,100</td><td>129,000</td></tr>
+        </tbody></table></div>
+        """;
+
+    [Fact]
+    public void HandlesOptionalMarketColumnAndFactoryAndRejectsUnexpectedCurrency()
+    {
+        var page = Ahan100Catalog.Pages.Single(p => p.Slug == "z-profile");
+        var table = """
+            <div class="js-price-row"><h2>قیمت پروفیل زد</h2>
+            <span class="price-time">۱۱:۱۵ ۱۴۰۵/۱۰/۰۴</span><input name="price_tax_global" type="checkbox">
+            <table class="product-table"><thead><tr><th>نام محصول</th><th>وزن (kg)</th><th>کارخانه</th>
+            <th>قیمت آهن صد (تومان)</th></tr></thead>
+            <tbody><tr id="pt34p301"><td>پروفیل زد ضخامت ۲</td><td>25.9</td><td>آتی فولاد</td><td>۱۵۹٬۳۰۰</td></tr>
+            </tbody></table></div>
+            """;
+        var quote = Assert.Single(Ahan100Scraper.Parse(table, page));
+        Assert.Null(quote.Market);
+        Assert.Equal(159300m, quote.Price);
+        Assert.Equal("آتی فولاد", quote.Mill);
+        Assert.Equal("25.9", quote.Specifications!["وزن (kg)"]);
+        Assert.Equal("2", quote.Specifications["ضخامت"]);
+        Assert.Throws<InvalidDataException>(() => Ahan100Scraper.Parse(table.Replace("تومان","ریال"), page));
+    }
+
+    private sealed class BeamReader : ICompetitorScraper
+    {
+        public Ahan100Page Page { get; } = Ahan100Catalog.Pages.Single(p => p.Slug == "steel-beam");
+        public string Url => Page.Url;
+        public string Html { get; set; } = BeamTable;
+        public Task<IReadOnlyList<SourceQuote>> FetchAsync(CancellationToken token) =>
+            Task.FromResult(Ahan100Scraper.Parse(Html, Page));
+    }
+
+    [Fact]
+    public async Task SteelImportPreservesUnitsPricesAndExistingProductsAcrossRefreshes()
+    {
+        await using var db = await Database();
+        var reader = new BeamReader();
+        var source = new CompetitorSource { CompetitorId = 1, CategorySlug = reader.Page.Slug, Url = reader.Url };
+        db.CompetitorSources.Add(source);
+        var category = new Category { Slug = reader.Page.Slug, Title = reader.Page.Title };
+        var existing = new Product
+        {
+            Category = category, Code = "EXISTING", Title = "تیرآهن IPE 14 ذوب آهن", Brand = "ذوب آهن",
+            Price = 150000, Unit = "کیلوگرم", Attributes = [new() { Name = "سایز", Value = "14" }]
+        };
+        db.Products.Add(existing);
+        await db.SaveChangesAsync();
+        async Task Run()
+        {
+            db.ChangeTracker.Clear();
+            await db.CompetitorSources.Where(s => s.Id == source.Id)
+                .ExecuteUpdateAsync(s => s.SetProperty(p => p.LastAttemptUtc, (DateTime?)null));
+            await new CompetitorSync(db, [reader], new MappingService(db), NullLogger<CompetitorSync>.Instance)
+                .Run(source.Id, false, default);
+            db.ChangeTracker.Clear();
+        }
+        await Run();
+        await Run();
+        Assert.Equal(2, await db.ProductCompetitorMaps.CountAsync());
+        Assert.Equal(2, await db.CompetitorPriceHistory.CountAsync());
+        var products = await db.Products.Where(p => p.CategoryId == category.Id).ToListAsync();
+        Assert.Equal(2, products.Count);
+        var rows = await new PricingService(db).RebarPrices(products, default);
+        Assert.Equal(19727200m, rows.Single(r => r.Product.Unit == "شاخه").Ahan100?.Price);
+        Assert.Equal(129000m, rows.Single(r => r.Product.Id == existing.Id).Ahan100?.Price);
+        Assert.Equal(150000m, products.Single(p => p.Id == existing.Id).Price);
+        reader.Html = BeamTable.Replace("19,727,200","19,700,000");
+        await Run();
+        Assert.Equal(3, await db.CompetitorPriceHistory.CountAsync());
+        reader.Html = BeamTable.Replace("155", "160");
+        await Run();
+        Assert.True(await db.CompetitorProducts.AnyAsync(i => i.ExternalKey == "pt12p301" && i.NeedsReview));
+        Assert.Single(await new PricingService(db).Offers(default));
+    }
+
+    [Fact]
+    public async Task PricingIndexIncludesFactoryAndOnlyLoadsRequestedPrices()
+    {
+        await using var db = await Database();
+        var category = await db.Categories.SingleAsync();
+        db.Products.AddRange(
+            new Product { Code = "OTHER", Category = category, Brand = "کارخانه دوم", IsActive = false },
+            new Product { Code = "REMOVED", Category = category, Brand = "سوم", IsDeleted = true });
+        await db.SaveChangesAsync();
+        var service = new ProductService(db);
+        var index = await service.PricingIndexAsync(default);
+        Assert.Equal(2, index.Count);
+        var second = Assert.Single(index.Where(x => x.Brand == "کارخانه دوم"));
+        var row = Assert.Single(await service.ListPricingAsync([second.Id], default));
+        Assert.Equal("OTHER", row.Code);
+        Assert.Equal(second.Brand, row.Brand);
+        Assert.False(row.IsActive);
+        Assert.Empty(await service.ListPricingAsync([], default));
+    }
 }

@@ -32,6 +32,8 @@ public sealed class CompetitorProduct
     public string Alias { get; set; } = "";
     public int Size { get; set; }
     public string Grade { get; set; } = "";
+    public string Unit { get; set; } = "کیلوگرم";
+    public string? Specifications { get; set; }
     public DateTime LastSeenUtc { get; set; }
     public bool Ignored { get; set; }
     public bool NeedsReview { get; set; }

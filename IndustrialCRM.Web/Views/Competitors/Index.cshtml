@@ -1,3 +1,4 @@
+@using IndustrialCRM.Infrastructure.CompetitorScrapers;
 @model SourcePanel
 @{
     ViewData["Title"] = "رقبا و منابع قیمت";
@@ -15,7 +16,7 @@
     var enabled = source.Enabled && source.Competitor.Enabled;
     <section class="pricing quote-card">
         <div class="quote-heading">
-            <h2>@source.Competitor.Name <span class="quote-tag">میلگرد آجدار</span></h2>
+            <h2>@source.Competitor.Name <span class="quote-tag">@(Ahan100Catalog.Find(source.Url)?.Title ?? source.CategorySlug)</span></h2>
             <a href="@source.Url" target="_blank" rel="noopener noreferrer" dir="ltr">@source.Url ↗</a>
         </div>
         <form class="quote-controls" asp-action="Settings" method="post">

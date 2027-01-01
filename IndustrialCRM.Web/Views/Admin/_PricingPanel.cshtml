@@ -1,0 +1,174 @@
+@using System.Globalization
+@model PricingViewModel
+@{
+    var filter = Model.Filter;
+    var trading = filter.Tab == "trading";
+    var persian = CultureInfo.GetCultureInfo("fa-IR");
+    var tehran = TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran");
+    static string Digits(string text) =>
+        string.Concat(text.Select(c => char.IsAsciiDigit(c) ? (char)('۰' + c - '0') : c));
+    string Amount(decimal price) => Digits(price.ToString("#,0.##", persian));
+    var first = (filter.Page - 1) * PricingViewModel.PageSize;
+}
+<section class="pricing" id="pricing-panel" aria-label="قیمت کالاها">
+    <input type="hidden" name="tab" value="@filter.Tab" />
+    <input type="hidden" name="page" value="@filter.Page" />
+    <div class="pricing-tabs" dir="rtl" role="group" aria-label="گروه کالا">
+        @foreach (var tab in Model.Tabs)
+        {
+            var active = tab.Value == filter.Tab;
+            <button type="button" class="@(active ? "active" : "")" data-tab="@tab.Value"
+                    aria-pressed="@(active ? "true" : "false")">
+                <partial name="_CrmIcon" model="@(tab.Value == "trading" ? "trade" : "package")" />
+                @tab.Label
+                <span>@Digits(tab.Count.ToString())</span>
+            </button>
+        }
+    </div>
+    <div class="price-filters">
+        <label>نوع محصول
+            <select name="category">
+                <option value="">همه محصولات</option>
+                @foreach (var item in Model.Categories)
+                {
+                    <option value="@item.Value" selected="@(item.Value == filter.Category)">@item.Label (@Digits(item.Count.ToString()))</option>
+                }
+            </select>
+        </label>
+        <label>@(trading ? "کارخانه" : "برند")
+            <select name="mill">
+                <option value="">@(trading ? "همه کارخانه‌ها" : "همه برندها")</option>
+                @foreach (var item in Model.Mills)
+                {
+                    <option value="@item.Value" selected="@(item.Value == filter.Mill)">@item.Label (@Digits(item.Count.ToString()))</option>
+                }
+            </select>
+        </label>
+        <label>جست‌وجو
+            <span class="pricing-search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" name="q" value="@filter.Q" maxlength="120" placeholder="نام، کد یا سایز کالا" autocomplete="off" />
+            </span>
+        </label>
+        <button class="quote-action" type="button" data-reset>پاک کردن فیلترها</button>
+    </div>
+    <div class="price-results">
+        <span role="status">
+            @if (Model.Total > 0)
+            {
+                <b>@Digits((first + 1).ToString()) تا @Digits((first + Model.Rows.Count).ToString())</b>
+                <text> از @Digits(Model.Total.ToString("N0")) کالا</text>
+            }
+            else { <text>۰ کالا</text> }
+        </span>
+        <span>قیمت‌ها به تومان</span>
+    </div>
+    @if (Model.Rows.Count == 0)
+    {
+        <p class="pricing-empty">کالایی با این مشخصات پیدا نشد.</p>
+    }
+    else
+    {
+        <div class="quote-scroll">
+        <table class="pricing-table" aria-label="قیمت کالاها">
+            <thead>
+                <tr>
+                    <th scope="col">نام و کد کالا</th>
+                    <th scope="col">نوع محصول و @(trading ? "کارخانه" : "برند")</th>
+                    <th scope="col">قیمت فعلی</th>
+                    <th scope="col">رقیب و بازار</th>
+                    <th scope="col">آخرین تغییر قیمت</th>
+                    <th scope="col">قیمت جدید</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr data-id="@row.Id" data-version="@(row.PriceUpdatedAt?.Ticks ?? 0)">
+                        <th scope="row">
+                            @row.Title
+                            <small><bdi dir="ltr">@row.Code</bdi> · @row.Unit</small>
+                        </th>
+                        <td>@row.CategoryTitle
+                            <small>@(string.IsNullOrWhiteSpace(row.Brand) ? (trading ? "بدون کارخانه" : "بدون برند") : row.Brand)</small>
+                        </td>
+                        <td>
+                            <span class="pricing-label">قیمت فعلی</span>
+                            @if (row.Price is decimal price)
+                            {
+                                <strong>@Amount(price)</strong>
+                            }
+                            else
+                            {
+                                <span class="pricing-muted">بدون قیمت</span>
+                            }
+                        </td>
+                        <td>
+                            <span class="pricing-label">رقیب و بازار</span>
+                            @if (Model.Offers.TryGetValue(row.Id, out var offers))
+                            {
+                                @foreach (var offer in offers)
+                                {
+                                    var q = offer.Quote;
+                                    <div class="quote-offer">
+                                        <a href="@offer.Url" target="_blank" rel="noopener noreferrer">@offer.Name ↗</a>
+                                        <strong>@(q.Price.HasValue ? Amount(q.Price.Value) : "تماس بگیرید")</strong>
+                                        <small>@offer.Title</small>
+                                        <small>بازار @(q.MarketPrice is decimal market ? Amount(market) : "—") · هر @q.Unit · @(q.IncludesVat ? "با مالیات" : "بدون مالیات")</small>
+                                        <small>اعلام <bdi dir="ltr">@Digits(PriceDisplay.Local(q.PublishedUtc))</bdi></small>
+                                        <small>دریافت <bdi dir="ltr">@Digits(PriceDisplay.Local(offer.CheckedUtc))</bdi></small>
+                                        @if (offer.Warning != null) { <small class="pricing-up">@offer.Warning</small> }
+                                        else if (offer.Comparable && row.Price.HasValue)
+                                        {
+                                            var delta = row.Price.Value - q.Price!.Value;
+                                            <small class="@(delta > 0 ? "pricing-up" : "pricing-down")">@(delta == 0 ? "برابر" : $"{Amount(Math.Abs(delta))} تومان {(delta > 0 ? "بالاتر" : "پایین‌تر")}")</small>
+                                        }
+                                        else if (!offer.Comparable && q.Price.HasValue) { <small>شرایط مقایسه تأیید نشده</small> }
+                                    </div>
+                                }
+                            }
+                            else { <span class="pricing-muted">—</span> }
+                        </td>
+                        <td>
+                            <span class="pricing-label">آخرین تغییر قیمت</span>
+                            @if (row.LastChangedAt is DateTime changedAt)
+                            {
+                                var utc = DateTime.SpecifyKind(changedAt, DateTimeKind.Utc);
+                                var local = TimeZoneInfo.ConvertTimeFromUtc(utc, tehran);
+                                <time dir="ltr" datetime="@utc.ToString("O")">@Digits(local.ToString("yyyy/MM/dd HH:mm", persian))</time>
+                                @if (row.PriceDifference is decimal difference && difference != 0)
+                                {
+                                    <small class="@(difference > 0 ? "pricing-up" : "pricing-down")">
+                                        @(difference > 0 ? "افزایش" : "کاهش") @Amount(Math.Abs(difference)) تومان
+                                    </small>
+                                }
+                            }
+                            else
+                            {
+                                <span class="pricing-muted">ثبت نشده</span>
+                            }
+                        </td>
+                        <td>
+                            <span class="pricing-label">قیمت جدید</span>
+                            <input class="sale-price" dir="ltr" inputmode="decimal" autocomplete="off" maxlength="24"
+                                   aria-label="قیمت جدید @row.Title" placeholder="تومان" />
+                            @if (!row.IsActive)
+                            {
+                                <label class="quote-check"><input class="publish" type="checkbox" /> فعال‌سازی با ثبت قیمت</label>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    }
+    @if (Model.PageCount > 1)
+    {
+        <nav aria-label="صفحه‌بندی قیمت‌ها" class="price-pager">
+            <button type="button" class="quote-action" data-page="@(filter.Page - 1)" disabled="@(filter.Page == 1)">قبلی</button>
+            <span>صفحه @Digits(filter.Page.ToString()) از @Digits(Model.PageCount.ToString())</span>
+            <button type="button" class="quote-action" data-page="@(filter.Page + 1)" disabled="@(filter.Page == Model.PageCount)">بعدی</button>
+        </nav>
+    }
+</section>

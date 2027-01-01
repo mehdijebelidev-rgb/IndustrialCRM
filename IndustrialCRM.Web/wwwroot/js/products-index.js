@@ -20,7 +20,8 @@
     const mills = Array.from(prices?.querySelectorAll(".mill-card") ?? [], card => ({
         card, badge: card.querySelector(".mill-count"),
         rows: Array.from(card.querySelectorAll(".mill-row"), row => ({
-            row, text: normalize(row.dataset.search), size: normalize(row.dataset.size || "")
+            row, text: normalize(row.dataset.search), size: normalize(row.dataset.size || ""),
+            numbers: normalize(row.dataset.search).replace(/٫/g, ".").match(/\d+(?:\.\d+)?/g) ?? []
         }))
     }));
 
@@ -39,7 +40,8 @@
                     || (!!mill && group.card.dataset.mill !== mill)
                     || (!!size && data.size !== size) || (!!grade && data.grade !== grade)
                     || !terms.every(term => /^\d/.test(term)
-                        ? entry.size.replace("٫", ".") === term.replace("٫", ".")
+                        ? (data.category === "rebar" ? entry.size.replace("٫", ".") === term.replace("٫", ".")
+                            : entry.numbers.includes(term.replace("٫", ".")))
                         : text.includes(term));
                 if (!row.hidden) hits++;
             }

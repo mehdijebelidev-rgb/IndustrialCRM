@@ -1,6 +1,7 @@
 using IndustrialCRM.Application.Services;
 using IndustrialCRM.ApplicationContract.Interfaces;
 using IndustrialCRM.Domain.Entities.User;
+using IndustrialCRM.Infrastructure.CompetitorScrapers;
 using IndustrialCRM.Infrastructure.Persistence;
 using IndustrialCRM.Web;
 using IndustrialCRM.Web.Localization;
@@ -9,12 +10,18 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddHttpClient<ICompetitorScraper, IndustrialCRM.Infrastructure.CompetitorScrapers.Ahan100Scraper>(client =>
+builder.Services.AddHttpClient("ahan100", client =>
 {
     client.Timeout = TimeSpan.FromSeconds(25);
     client.MaxResponseContentBufferSize = 5_000_000;
     client.DefaultRequestHeaders.UserAgent.ParseAdd("IndustrialCRM/1.0");
-}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+{
+    AllowAutoRedirect = false, AutomaticDecompression = System.Net.DecompressionMethods.All
+});
+foreach (var page in Ahan100Catalog.Pages)
+    builder.Services.AddTransient<ICompetitorScraper>(sp =>
+        new Ahan100Scraper(sp.GetRequiredService<IHttpClientFactory>().CreateClient("ahan100"), page));
 builder.Services.AddScoped<MappingService>();
 builder.Services.AddScoped<CompetitorSync>();
 builder.Services.AddScoped<PricingService>();

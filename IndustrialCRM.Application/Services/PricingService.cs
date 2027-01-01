@@ -1,5 +1,6 @@
 using System.Globalization;
 using IndustrialCRM.Application.Helpers;
+using IndustrialCRM.Infrastructure.CompetitorScrapers;
 using IndustrialCRM.Domain.Entities;
 using IndustrialCRM.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -33,14 +34,14 @@ public sealed class PricingService(CrmDbContext db)
         return products.Select(product =>
         {
             var fields = attributes[product.Id];
-            var size = fields.FirstOrDefault(a => TextHelper.Normalize(a.Name) is "سایز" or "قطر" or "size" or "ابعاد" or "ضخامت" or "thickness" or "dimensions")?.Value;
+            var size = fields.FirstOrDefault(a => TextHelper.Normalize(a.Name).Split('(')[0].Trim() is "سایز" or "قطر" or "size" or "ابعاد" or "ضخامت" or "thickness" or "dimensions")?.Value;
             var grade = fields.FirstOrDefault(a => TextHelper.Normalize(a.Name) is "آنالیز" or "گرید" or "grade")?.Value;
             var sources = offers.GetValueOrDefault(product.Id);
             var ahan = sources?.FirstOrDefault(o =>
-                o.Url.StartsWith(IndustrialCRM.Infrastructure.CompetitorScrapers.Ahan100Scraper.Address + "#", StringComparison.Ordinal) &&
+                Ahan100Catalog.Find(o.Quote.CompetitorProduct.Source.Url) != null &&
                 o.CheckedUtc >= now.AddMinutes(-2 * o.Quote.CompetitorProduct.Source.IntervalMinutes) &&
                 o.CheckedUtc == o.Quote.CompetitorProduct.Source.LastSuccessUtc &&
-                o.Quote.PublishedUtc <= now.AddMinutes(5) && RebarMatching.Kg(product.Unit) && RebarMatching.Kg(o.Quote.Unit));
+                o.Quote.PublishedUtc <= now.AddMinutes(5) && RebarMatching.SameUnit(product.Unit, o.Quote.Unit));
             var market = sources?
                 .Where(o => o.Comparable && o.Quote.MarketPrice.HasValue)
                 .OrderByDescending(o => o.Quote.PublishedUtc).FirstOrDefault()?.Quote.MarketPrice;
@@ -77,7 +78,7 @@ public sealed class PricingService(CrmDbContext db)
                 return new CompetitorOffer(source.Competitor.Name, source.Url + "#" + i.ExternalKey,
                     $"{i.Title} {i.Grade}", q, i.LastSeenUtc, warning,
                     warning == null && q.Price.HasValue && i.Map!.TermsConfirmed &&
-                    RebarMatching.Kg(i.Map.Product.Unit) && RebarMatching.Kg(q.Unit));
+                    RebarMatching.SameUnit(i.Map.Product.Unit, q.Unit));
             }).OrderByDescending(o => o.Comparable).ThenBy(o => o.Quote.Price).ToList());
     }
 

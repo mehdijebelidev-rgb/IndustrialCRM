@@ -25,8 +25,8 @@
         <nav class="goods-tabs" aria-label="بخش کالا">
             @foreach (var (key, title, icon, count) in new[]
             {
-                ("products", "محصولات تولیدی", "package", Model.ProductCount),
-                ("trading", "محصولات بازرگانی", "trade", Model.TradingCount)
+                ("trading", "محصولات بازرگانی", "trade", Model.TradingCount),
+                ("products", "محصولات تولیدی", "package", Model.ProductCount)
             })
             {
                 var isCurrent = key == Model.Tab;

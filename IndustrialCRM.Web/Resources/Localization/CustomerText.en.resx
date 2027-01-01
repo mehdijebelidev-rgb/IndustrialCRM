@@ -986,4 +986,27 @@
   <data name="NextGroup" xml:space="preserve">
     <value>Next group</value>
   </data>
+  <data name="SimpleRebar" xml:space="preserve"><value>Plain rebar</value></data>
+  <data name="AlloyRebar" xml:space="preserve"><value>Alloy steel bar</value></data>
+  <data name="LadderRebar" xml:space="preserve"><value>Bed joint reinforcement</value></data>
+  <data name="StirrupRebar" xml:space="preserve"><value>Stirrups</value></data>
+  <data name="GalvanizedSheet" xml:space="preserve"><value>Galvanized sheet</value></data>
+  <data name="ColoredSheet" xml:space="preserve"><value>Color coated sheet</value></data>
+  <data name="ColoredShutterSheet" xml:space="preserve"><value>Color coated corrugated sheet</value></data>
+  <data name="St52Sheet" xml:space="preserve"><value>ST52 sheet</value></data>
+  <data name="A283Sheet" xml:space="preserve"><value>A283 sheet</value></data>
+  <data name="WellCasingPipe" xml:space="preserve"><value>Well casing pipe</value></data>
+  <data name="SpiralPipe" xml:space="preserve"><value>Spiral pipe</value></data>
+  <data name="SeamlessPipe" xml:space="preserve"><value>Seamless pipe</value></data>
+  <data name="GasPipe" xml:space="preserve"><value>Gas pipe</value></data>
+  <data name="GalvanizedPipe" xml:space="preserve"><value>Galvanized pipe</value></data>
+  <data name="SteelProfile" xml:space="preserve"><value>Hollow sections</value></data>
+  <data name="GutterProfile" xml:space="preserve"><value>Gutter profile</value></data>
+  <data name="ColumnProfile" xml:space="preserve"><value>Column profile</value></data>
+  <data name="GalvanizedProfile" xml:space="preserve"><value>Galvanized profile</value></data>
+  <data name="FrenchProfile" xml:space="preserve"><value>French door frame</value></data>
+  <data name="WindowProfile" xml:space="preserve"><value>Window profile</value></data>
+  <data name="DoorProfile" xml:space="preserve"><value>Door profile</value></data>
+  <data name="SteelAngle" xml:space="preserve"><value>Steel angle</value></data>
+  <data name="SteelChannel" xml:space="preserve"><value>Steel channel</value></data>
 </root>

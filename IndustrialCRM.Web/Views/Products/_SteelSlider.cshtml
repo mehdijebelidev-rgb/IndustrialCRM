@@ -2,11 +2,7 @@
 @{
     var products = Model.ToLookup(product => product.Category.Slug);
     var rebarSlug = (string?)ViewData["RebarSlug"];
-    // Excluded groups must not reappear as custom cards when they have products.
-    var categories = products.Select(group => group.First().Category)
-        .Where(c => c.Slug is not ("steel-pipe" or "colored-sheet" or "gutter-profile")
-            && c.Title.Trim() is not ("لوله" or "ورق رنگی" or "پروفیل آبرو" or "پروفایل آبرو"))
-        .ToList();
+    var categories = products.Select(group => group.First().Category).ToList();
     var filters = new List<(string Slug, string Title, string Icon)>();
 
     // Keep the menu available before the catalog is populated, including any custom groups.

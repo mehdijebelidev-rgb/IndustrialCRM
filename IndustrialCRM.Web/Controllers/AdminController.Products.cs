@@ -14,7 +14,7 @@ public partial class AdminController
     public async Task<IActionResult> Products(string? tab, CancellationToken ct)
     {
         var groups = (await catalog.List(ct)).ToLookup(p => Trading(p.Category));
-        var trading = tab == "trading";
+        var trading = tab != "products";
         return View(new AdminProducts(trading ? "trading" : "products",
             groups[trading].ToList(), groups[false].Count(), groups[true].Count()));
     }

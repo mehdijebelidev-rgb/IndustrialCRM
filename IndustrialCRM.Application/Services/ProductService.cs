@@ -16,13 +16,22 @@ public sealed class ProductService(CrmDbContext db) : IProductService
         .Where(product => product.IsActive && !product.IsDeleted &&
             Categories.Any(category => category.Id == product.CategoryId));
 
-    public async Task<IReadOnlyList<ProductPricingRow>> ListPricingAsync(CancellationToken cancellationToken) =>
-        await db.Products.AsNoTracking()
+    private IOrderedQueryable<Product> Priceable => db.Products.AsNoTracking()
             .Where(product => !product.IsDeleted && !product.Category.IsDeleted &&
                 (product.Category.Parent == null || !product.Category.Parent.IsDeleted))
             .OrderBy(product => product.Category.SortOrder)
             .ThenBy(product => product.Category.Title)
-            .ThenBy(product => product.Code)
+            .ThenBy(product => product.Brand)
+            .ThenBy(product => product.Title)
+            .ThenBy(product => product.Code);
+
+    public async Task<IReadOnlyList<PricingIndexRow>> PricingIndexAsync(CancellationToken cancellationToken) =>
+        await Priceable.Select(p => new PricingIndexRow(p.Id, p.Category.Slug, p.Category.Title,
+            p.Category.Parent == null ? null : p.Category.Parent.Slug, p.Brand, p.Title, p.Code, p.Unit))
+            .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<ProductPricingRow>> ListPricingAsync(int[] ids, CancellationToken cancellationToken) =>
+        await Priceable.Where(p => ids.Contains(p.Id))
             .Select(product => new ProductPricingRow(
                 product.Id, product.IsActive, product.Code, product.Title, product.Unit, product.Category.Title, product.Category.Slug,
                 product.Category.Parent == null ? null : product.Category.Parent.Slug,
@@ -32,7 +41,7 @@ public sealed class ProductService(CrmDbContext db) : IProductService
                     .OrderByDescending(change => change.ChangedAt)
                     .ThenByDescending(change => change.Id)
                     .Select(change => new PriceChange(change.ChangedAt, change.OldPrice, change.NewPrice))
-                    .FirstOrDefault()))
+                    .FirstOrDefault(), product.Brand))
             .ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<Product>> ListAsync(

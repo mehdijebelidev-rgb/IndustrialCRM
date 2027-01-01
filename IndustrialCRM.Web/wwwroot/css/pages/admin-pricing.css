@@ -195,3 +195,44 @@
     .quote-controls { align-items: start; flex-direction: column; }
     .quote-save { position: static; }
 }
+
+#price-editor .price-filters {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) auto;
+    align-items:end;
+    gap:1rem;
+    padding:1.25rem;
+}
+.price-filters label { display:grid; gap:.5rem; min-width:0; font-size:.87rem; font-weight:600 }
+.price-filters .pricing-search,.price-filters select,.price-filters button { width:100%; min-height:44px }
+.price-filters input,.price-filters select { font-weight:400 }
+.price-filters .pricing-search { background:var(--industrial-panel); color:var(--industrial-muted) }
+#price-editor .quote-save [role=status] { margin-inline-end:auto }
+#price-editor .quote-save [hidden] { display:none }
+.price-results,.price-pager {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem;
+    flex-wrap:wrap;
+    color:var(--industrial-muted);
+    font-size:.86rem;
+    padding:0 1.25rem 1rem;
+}
+.price-results b { color:var(--industrial-accent) }
+.price-pager { padding:1rem 1.25rem; border-top:1px solid var(--industrial-border) }
+#pricing-panel { scroll-margin-top:5rem }
+#pricing-panel[aria-busy] .quote-scroll { opacity:.55 }
+#price-editor tr.has-price-edit .sale-price { border-color:var(--industrial-accent); background:var(--industrial-head) }
+#price-editor .pricing-table td:nth-child(2) { overflow-wrap:anywhere }
+@media (max-width:1150px) {
+    #price-editor .price-filters { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:600px) {
+    #price-editor .price-filters { grid-template-columns:minmax(0,1fr); padding:1rem; gap:.75rem }
+    #price-editor .pricing-tabs button { font-size:.81rem; flex-wrap:wrap }
+    #price-editor .pricing-tabs .crm-icon { display:none }
+    #price-editor .quote-save { position:sticky; bottom:0; padding:.7rem; font-size:.8rem }
+    #price-editor .quote-save button { width:100% }
+    .price-pager { padding:.8rem }
+}

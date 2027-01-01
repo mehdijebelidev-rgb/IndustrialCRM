@@ -1,3 +1,4 @@
+@using IndustrialCRM.Infrastructure.CompetitorScrapers;
 @using IndustrialCRM.Application.Services
 @model MappingPanel
 @{
@@ -19,7 +20,7 @@
             <select name="sourceId" aria-label="منبع" onchange="this.form.submit()">
                 @foreach (var s in Model.Sources)
                 {
-                    <option selected="@(s.Id == Model.SourceId)" value="@s.Id">@s.Competitor.Name · میلگرد آجدار</option>
+                    <option selected="@(s.Id == Model.SourceId)" value="@s.Id">@s.Competitor.Name · @(Ahan100Catalog.Find(s.Url)?.Title ?? s.CategorySlug)</option>
                 }
             </select>
         </form>
@@ -53,7 +54,7 @@
             var valid = RebarMatching.Valid(item);
             var absent = item.LastSeenUtc != source.LastSuccessUtc;
             var quote = item.Quotes.FirstOrDefault();
-            var suggestions = Model.Catalog.Where(p => RebarMatching.Suggested(item, p)).Take(2).ToList();
+            var suggestions = item.Map != null ? new List<IndustrialCRM.Domain.Entities.Product>() : Model.Catalog.Where(p => RebarMatching.Suggested(item, p)).Take(2).ToList();
             var pick = item.Map?.Product ?? (suggestions.Count == 1 ? suggestions[0] : null);
             var status = absent ? "غایب" : item.Ignored ? "نادیده گرفته شده" : valid ? "متصل" :
                 item.Map != null || item.NeedsReview ? "نیازمند بررسی" : pick != null ? "پیشنهادی" : "بدون اتصال";
@@ -61,7 +62,7 @@
             <tr data-status="@status" data-key="@item.Mill @item.Title @item.Grade @pick?.Code @pick?.Title">
                 <th scope="row">@item.Title <bdi>@item.Grade</bdi>
                     <small>@item.Mill</small>
-                    <small>@(quote?.Price is decimal price ? $"{price:N0} تومان / کیلوگرم" : "تماس بگیرید") · @(quote?.IncludesVat == true ? "با مالیات" : "بدون مالیات")</small>
+                    <small>@(quote?.Price is decimal price ? $"{price:N0} تومان / {quote.Unit}" : "تماس بگیرید") · @(quote?.IncludesVat == true ? "با مالیات" : "بدون مالیات")</small>
                 </th>
                 <td><span class="quote-tag @(valid && !absent ? "pricing-down" : "")">@status</span>
                     @if (valid) { <small>@(item.Map!.Automatic ? "خودکار" : "دستی")</small> }

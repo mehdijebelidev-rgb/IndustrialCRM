@@ -79,7 +79,7 @@
                 var title = item.DisplayTitle();
                 <a class="mill-row" asp-controller="Products" asp-action="Details" asp-route-code="@item.Code"
                    data-category="@item.Category.Slug" data-size="@row.SizeLabel" data-grade="@row.Grade"
-                   data-search="@name @item.Category.DisplayTitle() @title @item.Code @row.Grade">
+                   data-search="@name @item.Category.DisplayTitle() @title @item.Code @row.Grade @item.DisplayUnit() @row.SizeLabel">
                     <span class="mill-title">@title
                         @if (!perKg) { <small>@item.DisplayUnit()</small> }
                     </span>

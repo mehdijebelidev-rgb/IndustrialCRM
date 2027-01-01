@@ -18,6 +18,12 @@ public static class RebarMatching
 
     public static bool Kg(string unit) => Normal(unit) is "کیلوگرم" or "KG" or "کیلو";
 
+    public static bool SameUnit(string a, string b) =>
+        Normal(a) == Normal(b) || (Kg(a) && Kg(b));
+
+    public static Dictionary<string, string> Fields(CompetitorProduct item) =>
+        JsonSerializer.Deserialize<Dictionary<string, string>>(item.Specifications!)!;
+
     public static string Signature(Product p) => JsonSerializer.Serialize(new
     {
         p.Code, p.CategoryId, p.Title, p.Brand, p.Unit,
@@ -25,11 +31,21 @@ public static class RebarMatching
     });
 
     public static string Identity(CompetitorProduct item) =>
-        $"{item.ExternalKey}|{item.Mill}|{item.Title}|{item.Size}|{item.Grade}";
+        $"{item.ExternalKey}|{item.Mill}|{item.Title}|{item.Size}|{item.Grade}|{item.Unit}|{item.Specifications}";
 
     // Unknown specifications require human review. Never override a known conflict.
-    public static bool Compatible(CompetitorProduct item, Product p, bool exact)
+    public static bool Compatible(CompetitorProduct item, Product p, bool exact, bool includeDeleted = false)
     {
+        if (item.Specifications != null)
+        {
+            if ((!includeDeleted && p.IsDeleted) || p.Category.IsDeleted || item.Source?.CategorySlug != p.Category.Slug ||
+                !SameUnit(item.Unit, p.Unit) || Normal(item.Mill) != Normal(p.Brand) ||
+                (exact && Normal(item.Title) != Normal(p.Title))) return false;
+            var specs = Fields(item);
+            var attrs = p.Attributes.Where(a => !a.IsDeleted).ToList();
+            return (!exact || attrs.Count == specs.Count) && specs.All(field =>
+                attrs.Any(a => Normal(a.Name) == Normal(field.Key) && Normal(a.Value) == Normal(field.Value)));
+        }
         if (p.IsDeleted || p.Category.IsDeleted || (p.Category.Slug != "rebar" && p.Category.Title.Trim() != "میلگرد"))
             return false;
         if (exact && (!KnownMill(item, p.Brand) || !Kg(p.Unit))) return false;
@@ -48,7 +64,7 @@ public static class RebarMatching
     }
 
     public static bool Suggested(CompetitorProduct item, Product product) =>
-        Compatible(item, product, false) &&
+        item.Specifications != null ? Compatible(item, product, true) : Compatible(item, product, false) &&
         KnownMill(item, product.Brand) &&
         (product.Attributes.Any(a => !a.IsDeleted && Normal(a.Name) is "سایز" or "قطر" or "SIZE") ||
          Normal(product.Title).Contains(item.Size.ToString(CultureInfo.InvariantCulture)));
@@ -74,16 +90,27 @@ public static class RebarMatching
 
 public sealed class MappingService(CrmDbContext db)
 {
-    public Task<List<Product>> Catalog(CancellationToken ct) =>
+    public Task<List<Product>> Catalog(CancellationToken ct, string slug = "rebar") =>
         db.Products.Include(x => x.Category).Include(x => x.Attributes)
             .Where(x => !x.IsDeleted && !x.Category.IsDeleted &&
-                (x.Category.Slug == "rebar" || x.Category.Title == "میلگرد"))
+                (x.Category.Slug == slug || (slug == "rebar" && x.Category.Title == "میلگرد")))
             .OrderBy(x => x.Code).ToListAsync(ct);
 
-    private static string CodeFor(CompetitorProduct item) => $"RB-{item.SourceId}-{item.ExternalKey}";
+    private static string CodeFor(CompetitorProduct item) => item.Specifications == null
+        ? $"RB-{item.SourceId}-{item.ExternalKey}" : $"AH-{item.SourceId}-{item.ExternalKey.ToUpperInvariant()}";
 
-    private static Product NewRebar(CompetitorProduct item, Category category, bool active)
+    private static Product NewProduct(CompetitorProduct item, Category category, bool active)
     {
+        if (item.Specifications != null)
+            return new Product
+            {
+                Code = CodeFor(item), Title = item.Title, Brand = item.Mill, Unit = item.Unit,
+                Category = category, IsActive = active,
+                Attributes = RebarMatching.Fields(item).Select((pair, index) => new IndustrialCRM.Domain.Entities.ProductAttribute
+                {
+                    Name = pair.Key, Value = pair.Value, SortOrder = index
+                }).ToList()
+            };
         return new Product
         {
             Code = CodeFor(item), Title = $"میلگرد آجدار {item.Size} {item.Mill} {item.Grade}",
@@ -102,16 +129,30 @@ public sealed class MappingService(CrmDbContext db)
     {
         var pending = items.Where(i => !i.Ignored && !i.NeedsReview && i.Map == null).ToList();
         if (pending.Count == 0) return 0;
-        var category = await db.Categories.Include(c => c.Parent).SingleOrDefaultAsync(c => c.Slug == "rebar", ct);
+        var slug = pending[0].Source.CategorySlug;
+        var category = await db.Categories.Include(c => c.Parent).SingleOrDefaultAsync(c => c.Slug == slug, ct);
         if (category == null || category.IsDeleted || category.Parent?.IsDeleted == true) return 0;
-        var catalog = await Catalog(ct);
-        var codes = (await db.Products.IgnoreQueryFilters().Where(p => p.Code.StartsWith("RB-")).Select(p => p.Code).ToListAsync(ct))
+        var catalog = await Catalog(ct, slug);
+        var deleted = slug == "rebar" ? new List<Product>() : await db.Products.IgnoreQueryFilters()
+            .Include(p => p.Category).Include(p => p.Attributes)
+            .Where(p => p.IsDeleted && p.CategoryId == category.Id).ToListAsync(ct);
+        var codes = (await db.Products.IgnoreQueryFilters().Select(p => p.Code).ToListAsync(ct))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var added = new List<(CompetitorProduct Item, Product Product)>();
         foreach (var item in pending)
         {
-            if (codes.Contains(CodeFor(item)) || catalog.Any(p => RebarMatching.Compatible(item, p, true))) continue;
-            var product = NewRebar(item, category, true);
+            if (!codes.Add(CodeFor(item)) || catalog.Any(p => RebarMatching.Compatible(item, p, true)) ||
+                deleted.Any(p => RebarMatching.Compatible(item, p, true, includeDeleted: true)))
+            {
+                if (item.Specifications != null) item.NeedsReview = true;
+                continue;
+            }
+            if (item.Specifications != null && added.Any(pair => RebarMatching.Compatible(item, pair.Product, true)))
+            {
+                item.NeedsReview = true;
+                continue;
+            }
+            var product = NewProduct(item, category, true);
             db.Products.Add(product);
             added.Add((item, product));
         }
@@ -124,9 +165,10 @@ public sealed class MappingService(CrmDbContext db)
 
     public async Task<int> AutoMatch(List<CompetitorProduct> items, CancellationToken ct)
     {
-        var catalog = await Catalog(ct);
+        if (items.Count == 0 || items.All(i => i.Map != null || i.Ignored || i.NeedsReview)) return 0;
+        var slug = items[0].Source.CategorySlug;
+        var catalog = await Catalog(ct, slug);
         var count = 0;
-        if (items.Count == 0) return 0;
         var sourceId = items[0].SourceId;
         var linked = (await db.ProductCompetitorMaps.Where(m => m.CompetitorProduct.SourceId == sourceId)
             .Select(m => m.ProductId).ToListAsync(ct)).ToHashSet();
@@ -159,7 +201,8 @@ public sealed class MappingService(CrmDbContext db)
         {
             if (item.Ignored || item.LastSeenUtc != item.Source.LastSuccessUtc)
                 return "این ردیف در فهرست فعلی فعال نیست.";
-            var catalog = await Catalog(ct);
+            var slug = item.Source.CategorySlug;
+            var catalog = await Catalog(ct, slug);
             Product product;
             if (action == "create")
             {
@@ -168,7 +211,8 @@ public sealed class MappingService(CrmDbContext db)
                 var key = CodeFor(item);
                 if (await db.Products.AnyAsync(p => p.Code == key, ct))
                     return "کد محصول قبلاً ثبت شده است.";
-                var category = await db.Categories.FirstOrDefaultAsync(c => c.Slug == "rebar", ct);
+                var category = await db.Categories.FirstOrDefaultAsync(c => c.Slug == slug, ct);
+                if (category == null && slug != "rebar") return "گروه کالا یافت نشد.";
                 if (category == null)
                 {
                     var parent = await db.Categories.FirstOrDefaultAsync(c => c.Slug == "iron-and-steel", ct)
@@ -176,8 +220,8 @@ public sealed class MappingService(CrmDbContext db)
                     if (parent.IsDeleted) return "دسته آهن و فولاد حذف شده است.";
                     category = new Category { Title = "میلگرد", Slug = "rebar", Parent = parent };
                 }
-                if (category.IsDeleted) return "دسته میلگرد حذف شده است.";
-                product = NewRebar(item, category, false);
+                if (category.IsDeleted) return "گروه کالا حذف شده است.";
+                product = NewProduct(item, category, false);
                 db.Products.Add(product);
                 await db.SaveChangesAsync(ct);
             }
@@ -185,7 +229,7 @@ public sealed class MappingService(CrmDbContext db)
             {
                 var selected = catalog.SingleOrDefault(p => p.Code == code?.Trim());
                 if (selected == null || !RebarMatching.Compatible(item, selected, false))
-                    return "کد معتبر میلگرد را انتخاب کنید. سایز، نوع یا آنالیز نباید مغایرت داشته باشد.";
+                    return "گروه، مشخصات و واحد کالای انتخابی را بررسی کنید.";
                 if (!RebarMatching.KnownMill(item, selected.Brand))
                 {
                     var mills = await db.CompetitorProducts.AsNoTracking().Where(i => i.SourceId == item.SourceId)
@@ -199,7 +243,7 @@ public sealed class MappingService(CrmDbContext db)
                 product = selected;
             }
             else return "عملیات نامعتبر است.";
-            RebarMatching.Link(item, product, actor, terms && RebarMatching.Kg(product.Unit), false);
+            RebarMatching.Link(item, product, actor, terms && RebarMatching.SameUnit(product.Unit, item.Unit), false);
         }
         await db.SaveChangesAsync(ct);
         await tx.CommitAsync(ct);

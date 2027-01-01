@@ -8,7 +8,7 @@
     var tehran = TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran");
     var steelUrl = Url.Action("Category", "Products", new { slug = CatalogMenu.IronAndSteelSlug });
     string[] order = ["steel-beam", "black-sheet", "rebar", "z-profile", "scaffold-pipe", "steel-strip", "oiled-sheet", "corrugated-sheet", "shed-sheet"];
-    var groups = CatalogMenu.SteelGroups.OrderBy(g => Array.IndexOf(order, g.Slug) is var i && i >= 0 ? i : order.Length);
+    var groups = CatalogMenu.SteelGroups.OrderBy(g => Array.IndexOf(order, g.Slug) is var i && i >= 0 ? i : order.Length).Take(order.Length);
     var slides = new[] {
         (Photo: "home-steel.jpg", Label: L("بازرگانی سوپر اکشن", "Super Action Trading"),
          Heading: L("تأمین و بازرگانی","Iron and steel"), Accent: L("آهن‌آلات و مقاطع فولادی","trading"),
@@ -60,7 +60,7 @@
         <section id="steel-market" aria-labelledby="steel-title">
             <div class="sa-heading">
                 <h2 id="steel-title">@L("بازار آهن‌آلات","Steel market")</h2>
-                <a asp-controller="Products" asp-action="Trading" class="sa-more">@T["TradingProducts"]<svg class="sa-arrow" aria-hidden="true"><use href="#sa-arrow"/></svg></a>
+                <a asp-controller="Products" asp-action="Category" asp-route-slug="@CatalogMenu.IronAndSteelSlug" class="sa-more">@L("همه آهن‌آلات","All steel products")<svg class="sa-arrow" aria-hidden="true"><use href="#sa-arrow"/></svg></a>
             </div>
             <div class="sa-steel-list">
                 @foreach (var group in groups)
@@ -87,7 +87,7 @@
                     {
                         var row = quote.Row;
                         <a href="@Url.Action("Details","Products",new {code=row.Product.Code})">
-                            <div title="@row.Product.DisplayTitle()">@row.Product.Category.DisplayTitle() <bdi>@Local(row.SizeLabel ?? "")</bdi> <bdi>@row.Grade</bdi> · <bdi>@row.Product.Brand</bdi></div>
+                            <div title="@row.Product.DisplayTitle()">@row.Product.Category.DisplayTitle() <bdi>@Local(row.SizeLabel ?? "")</bdi> <bdi>@row.Grade</bdi> · <bdi>@row.Product.Brand</bdi> · @row.Product.DisplayUnit()</div>
                             <strong>@Local(quote.Amount!.Value.ToString("N0"))</strong>
                             @if (quote.Published is DateTime published)
                             {

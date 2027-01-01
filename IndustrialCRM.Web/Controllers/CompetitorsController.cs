@@ -52,9 +52,10 @@ public sealed class CompetitorsController(CrmDbContext db, CompetitorSync sync, 
     {
         var sources = await db.CompetitorSources.Include(s => s.Competitor).ToListAsync(ct);
         if (sources.All(s => s.Id != sourceId)) return NotFound();
-        var catalog = await matcher.Catalog(ct);
+        var catalog = await matcher.Catalog(ct, sources.Single(s => s.Id == sourceId).CategorySlug);
         var rows = await db.CompetitorProducts.Where(i => i.SourceId == sourceId)
             .Include(i => i.Map!).ThenInclude(m => m.Product).ThenInclude(p => p.Category)
+            .Include(i => i.Map!).ThenInclude(m => m.Product).ThenInclude(p => p.Attributes)
             .Include(i => i.Quotes.OrderByDescending(q => q.Id).Take(1))
             .OrderBy(i => i.Mill).ThenBy(i => i.Size).ThenBy(i => i.Grade).ToListAsync(ct);
         return View(new MappingPanel(sources, sourceId, rows, catalog));
@@ -64,7 +65,7 @@ public sealed class CompetitorsController(CrmDbContext db, CompetitorSync sync, 
     public async Task<IActionResult> Auto(int sourceId, CancellationToken ct)
     {
         await using var tx = await db.Database.BeginTransactionAsync(ct);
-        var rows = await db.CompetitorProducts.Include(i => i.Map)
+        var rows = await db.CompetitorProducts.Include(i => i.Source).Include(i => i.Map)
             .Where(i => i.SourceId == sourceId && i.LastSeenUtc == i.Source.LastSuccessUtc).ToListAsync(ct);
         var count = await matcher.AutoMatch(rows, ct);
         await db.SaveChangesAsync(ct);

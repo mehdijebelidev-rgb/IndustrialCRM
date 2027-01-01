@@ -986,4 +986,27 @@
   <data name="NextGroup" xml:space="preserve">
     <value>گروه بعدی</value>
   </data>
+  <data name="SimpleRebar" xml:space="preserve"><value>میلگرد ساده</value></data>
+  <data name="AlloyRebar" xml:space="preserve"><value>میلگرد آلیاژی</value></data>
+  <data name="LadderRebar" xml:space="preserve"><value>میلگرد بستر</value></data>
+  <data name="StirrupRebar" xml:space="preserve"><value>خاموت</value></data>
+  <data name="GalvanizedSheet" xml:space="preserve"><value>ورق گالوانیزه</value></data>
+  <data name="ColoredSheet" xml:space="preserve"><value>ورق رنگی</value></data>
+  <data name="ColoredShutterSheet" xml:space="preserve"><value>ورق کرکره رنگی</value></data>
+  <data name="St52Sheet" xml:space="preserve"><value>ورق ST52</value></data>
+  <data name="A283Sheet" xml:space="preserve"><value>ورق A283</value></data>
+  <data name="WellCasingPipe" xml:space="preserve"><value>لوله جدار چاه</value></data>
+  <data name="SpiralPipe" xml:space="preserve"><value>لوله اسپیرال</value></data>
+  <data name="SeamlessPipe" xml:space="preserve"><value>لوله مانیسمان</value></data>
+  <data name="GasPipe" xml:space="preserve"><value>لوله گاز</value></data>
+  <data name="GalvanizedPipe" xml:space="preserve"><value>لوله گالوانیزه</value></data>
+  <data name="SteelProfile" xml:space="preserve"><value>قوطی و پروفیل</value></data>
+  <data name="GutterProfile" xml:space="preserve"><value>پروفیل آبرو</value></data>
+  <data name="ColumnProfile" xml:space="preserve"><value>پروفیل ستونی</value></data>
+  <data name="GalvanizedProfile" xml:space="preserve"><value>پروفیل گالوانیزه</value></data>
+  <data name="FrenchProfile" xml:space="preserve"><value>چهارچوب فرانسوی</value></data>
+  <data name="WindowProfile" xml:space="preserve"><value>پروفیل سپری</value></data>
+  <data name="DoorProfile" xml:space="preserve"><value>پروفیل لنگه دری</value></data>
+  <data name="SteelAngle" xml:space="preserve"><value>نبشی</value></data>
+  <data name="SteelChannel" xml:space="preserve"><value>ناودانی</value></data>
 </root>

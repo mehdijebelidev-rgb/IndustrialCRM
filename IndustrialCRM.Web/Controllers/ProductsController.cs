@@ -77,7 +77,10 @@ public class ProductsController(IProductService products, IStringLocalizer<Custo
         if (string.IsNullOrWhiteSpace(code))
             return NotFound();
 
-        var product = await products.FindProductAsync(code.Trim().ToUpperInvariant(), CatalogText.Language, cancellationToken);
+        var key = code.Trim();
+        var product = await products.FindProductAsync(key, CatalogText.Language, cancellationToken);
+        if (product == null && key != key.ToUpperInvariant())
+            product = await products.FindProductAsync(key.ToUpperInvariant(), CatalogText.Language, cancellationToken);
         return product is null ? NotFound() : View(product);
     }
 

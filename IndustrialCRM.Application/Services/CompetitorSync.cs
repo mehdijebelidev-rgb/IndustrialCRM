@@ -1,3 +1,5 @@
+using System.Text.Json;
+using IndustrialCRM.Infrastructure.CompetitorScrapers;
 using IndustrialCRM.ApplicationContract.Interfaces;
 using IndustrialCRM.Domain.Entities;
 using IndustrialCRM.Infrastructure.Persistence;
@@ -25,6 +27,8 @@ public sealed class CompetitorSync(CrmDbContext db, IEnumerable<ICompetitorScrap
                 return "هنوز زمان دریافت مجدد نرسیده است.";
             var reader = readers.SingleOrDefault(r => r.Url == source.Url);
             if (reader == null) return "دریافت‌کننده برای این منبع تعریف نشده است.";
+            var page = Ahan100Catalog.Find(source.Url);
+            if (page != null && page.Slug != source.CategorySlug) return "گروه منبع با آدرس آن مطابقت ندارد.";
             IReadOnlyList<SourceQuote> rows;
             try
             {
@@ -63,6 +67,10 @@ public sealed class CompetitorSync(CrmDbContext db, IEnumerable<ICompetitorScrap
                 item.Size = row.Size;
                 item.Grade = row.Grade;
                 item.Mill = row.Mill;
+                item.Unit = row.Unit;
+                item.Specifications = row.Specifications == null ? null :
+                    JsonSerializer.Serialize(row.Specifications.OrderBy(p => p.Key, StringComparer.Ordinal)
+                        .ToDictionary(p => p.Key, p => p.Value));
                 item.LastSeenUtc = now;
                 current.Add(item);
                 var changed = item.Id != 0 && previous != RebarMatching.Identity(item);
@@ -71,17 +79,16 @@ public sealed class CompetitorSync(CrmDbContext db, IEnumerable<ICompetitorScrap
                 {
                     if (old.IncludesVat != row.IncludesVat && item.Map != null) item.Map.TermsConfirmed = false;
                     if (!changed && old.PublishedUtc == row.PublishedUtc && old.Price == row.Price &&
-                        old.MarketPrice == row.Market && old.IncludesVat == row.IncludesVat) continue;
+                        old.Unit == row.Unit && old.MarketPrice == row.Market && old.IncludesVat == row.IncludesVat) continue;
                 }
                 item.Quotes.Add(new()
                 {
-                    Price = row.Price, MarketPrice = row.Market, Unit = "کیلوگرم",
+                    Price = row.Price, MarketPrice = row.Market, Unit = row.Unit,
                     IncludesVat = row.IncludesVat, PublishedUtc = row.PublishedUtc, FetchedUtc = now
                 });
             }
             var matches = await matching.AutoMatch(current, ct);
-            if (source.Url == IndustrialCRM.Infrastructure.CompetitorScrapers.Ahan100Scraper.Address &&
-                source.CategorySlug == "rebar")
+            if (page != null)
                 matches += await matching.ImportAhan100(current, ct);
             source.LastAttemptUtc = source.LastSuccessUtc = now;
             db.PriceSyncLogs.Add(new() { SourceId = sourceId, AtUtc = now, Count = rows.Count });

@@ -26,6 +26,7 @@ internal static class DatabaseSeed
         await using var transaction = await db.Database.BeginTransactionAsync();
 
         await EnsureProductTypes(db);
+        await SteelCatalog.EnsureAsync(db);
         if (config.GetValue("Seed:ThermalOilBoiler", true) &&
             !await db.Products.IgnoreQueryFilters().AnyAsync(p => p.Code == ThermalOilBoilerCatalog.Code))
         {

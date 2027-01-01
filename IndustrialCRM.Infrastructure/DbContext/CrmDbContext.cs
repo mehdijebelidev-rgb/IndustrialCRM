@@ -29,6 +29,7 @@ public sealed class CrmDbContext(DbContextOptions<CrmDbContext> options)
         base.OnModelCreating(builder);
 
         builder.Entity<CompetitorSource>().HasIndex(x => x.Url).IsUnique();
+        builder.Entity<CompetitorProduct>().Property(x => x.Unit).HasDefaultValue("کیلوگرم");
         builder.Entity<CompetitorProduct>().HasIndex(x => new { x.SourceId, x.ExternalKey }).IsUnique();
         builder.Entity<CompetitorProduct>().HasOne(x => x.Map).WithOne(x => x.CompetitorProduct)
             .HasForeignKey<ProductCompetitorMap>(x => x.CompetitorProductId);
