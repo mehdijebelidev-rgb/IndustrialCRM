@@ -100,6 +100,15 @@ internal static class DatabaseSeed
         var english = System.Globalization.CultureInfo.GetCultureInfo(CustomerCulture.English);
         var types = await db.Categories.Include(c => c.Translations).ToDictionaryAsync(c => c.Slug);
 
+        // Retire the two former catalog groups without deleting products or their history.
+        foreach (var slug in new[] { "stone", "cement" })
+            if (types.TryGetValue(slug, out var retired) && !retired.IsDeleted)
+            {
+                retired.IsActive = false;
+                retired.IsDeleted = true;
+                retired.UpdatedAt = DateTime.UtcNow;
+            }
+
         void Ensure(CatalogMenuItem item, int order, Category? parent)
         {
             if (!types.TryGetValue(item.Slug, out var type))

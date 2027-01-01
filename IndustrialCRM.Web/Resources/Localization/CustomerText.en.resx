@@ -256,7 +256,7 @@
     <value>Send a message or request a quote</value>
   </data>
   <data name="ContactIntroduction" xml:space="preserve">
-    <value>Contact our sales team about our industrial equipment or request prices for steel, stone and cement.</value>
+    <value>Contact our sales team about our industrial equipment or request prices for steel.</value>
   </data>
   <data name="ContactMessage" xml:space="preserve">
     <value>Product specifications and quantity</value>
@@ -364,7 +364,7 @@
     <value>Super Action iron and steel supply and trading</value>
   </data>
   <data name="HeroIntroduction" xml:space="preserve">
-    <value>We manufacture boilers, tanks and water treatment equipment at Super Action. Our trading team supplies steel, stone and cement from different manufacturers.</value>
+    <value>We manufacture boilers, tanks and water treatment equipment at Super Action. Our trading team supplies steel from different manufacturers.</value>
   </data>
   <data name="HeroLabel" xml:space="preserve">
     <value>About Super Action</value>
@@ -760,7 +760,7 @@
     <value>Industrial manufacturing and materials supply</value>
   </data>
   <data name="CompanyAboutLead" xml:space="preserve">
-    <value>{0} manufactures industrial equipment and sources steel, stone and cement from multiple manufacturers.</value>
+    <value>{0} manufactures industrial equipment and sources steel from multiple manufacturers.</value>
   </data>
   <data name="CompanyIndustryImageAlt" xml:space="preserve">
     <value>An industrial workshop and production equipment</value>
@@ -772,7 +772,7 @@
     <value>Sanaye Tejarat Simin Manufacturing and Trading Company began operating under the Super Action brand in 1350 SH (1971–72). We began by manufacturing pressure vessels, heat exchangers for heating and cooling, warm water and high-temperature hot water boilers, steam boilers, thermal oil boilers and steel structures. After four decades of manufacturing, we earned several credentials, including a license to use the mandatory standard mark, certification for research and development management in manufacturing (R&amp;D) and certification in Total Quality Management (TQM). We are proud that the Institute of Standards and Industrial Research selected us for provincial recognition for our product quality control.</value>
   </data>
   <data name="CompanyMissionDescription" xml:space="preserve">
-    <value>In 1380 SH (2001–02), we began investing in the purchase of iron and steel products and metal sections. We also began importing and exporting rebar, angles, channels, billets, sheet metal, beams and other building materials, including stone blocks, slabs, tiles and cement. Together, our engineers, senior trade managers, staff and production workers have made a significant contribution to the growth of industry in Iran.</value>
+    <value>In 1380 SH (2001–02), we began investing in the purchase of iron and steel products and metal sections. We also began importing and exporting rebar, angles, channels, billets, sheet metal and beams. Together, our engineers, senior trade managers, staff and production workers have made a significant contribution to the growth of industry in Iran.</value>
   </data>
   <data name="CompanyDirectorMotto" xml:space="preserve">
     <value>With faith in God, we hope to live up to our motto, “We can.”</value>
@@ -805,7 +805,7 @@
     <value>Manufacturing and supply</value>
   </data>
   <data name="CompanyPartsDescription" xml:space="preserve">
-    <value>Industrial equipment made by Super Action, plus steel, stone and cement sourced from manufacturers.</value>
+    <value>Industrial equipment made by Super Action, plus steel sourced from manufacturers.</value>
   </data>
   <data name="CompanyAdviceTitle" xml:space="preserve">
     <value>Product selection support</value>
@@ -899,12 +899,6 @@
   </data>
   <data name="IronAndSteel" xml:space="preserve">
     <value>Iron and steel</value>
-  </data>
-  <data name="Cement" xml:space="preserve">
-    <value>Cement</value>
-  </data>
-  <data name="Stone" xml:space="preserve">
-    <value>Stone</value>
   </data>
   <data name="BlackSheet" xml:space="preserve">
     <value>Hot-rolled sheet</value>

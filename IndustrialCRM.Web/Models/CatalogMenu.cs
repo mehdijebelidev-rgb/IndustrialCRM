@@ -35,9 +35,7 @@ public static class CatalogMenu
 
     public static IReadOnlyList<CatalogMenuItem> Trading { get; } =
     [
-        new(IronAndSteelSlug, "IronAndSteel", "beam"),
-        new("cement", "Cement", "cement"),
-        new("stone", "Stone", "stone")
+        new(IronAndSteelSlug, "IronAndSteel", "beam")
     ];
 
     public static IReadOnlyList<CatalogMenuItem> SteelGroups { get; } =

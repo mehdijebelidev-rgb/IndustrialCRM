@@ -144,7 +144,7 @@
             <div class="sa-history">
                 <div class="sa-kicker">@T["CompanyAboutTitle"]</div>
                 <h2>@L("بیش از نیم قرن در صنعت ایران","Over half a century in Iranian industry")</h2>
-                <p>@L("صنیع تجارت سیمین با نام تجاری سوپر اکشن در سال ۱۳۵۰ ساخت مخازن تحت فشار، مبدل‌های حرارتی و دیگ‌های صنعتی را آغاز کرد. از سال ۱۳۸۰، بازرگانی آهن‌آلات و مصالح ساختمانی هم به فعالیت‌های شرکت اضافه شد.", "Sanaye Tejarat Simin began manufacturing pressure vessels, heat exchangers and boilers under the Super Action name in 1971. In 2001, the company expanded into steel and building materials trading.")</p>
+                <p>@L("صنیع تجارت سیمین با نام تجاری سوپر اکشن در سال ۱۳۵۰ ساخت مخازن تحت فشار، مبدل‌های حرارتی و دیگ‌های صنعتی را آغاز کرد. از سال ۱۳۸۰، بازرگانی آهن‌آلات و مقاطع فولادی هم به فعالیت‌های شرکت اضافه شد.", "Sanaye Tejarat Simin began manufacturing pressure vessels, heat exchangers and boilers under the Super Action name in 1971. In 2001, the company expanded into steel and metal sections trading.")</p>
                 <div class="sa-actions">
                     <a class="sa-more" asp-controller="Company" asp-action="About">@T["CompanyStoryTitle"]<svg class="sa-arrow" aria-hidden="true"><use href="#sa-arrow"/></svg></a>
                     <a class="sa-more" asp-controller="Company" asp-action="Certificates"><partial name="_CrmIcon" model="@("award")"/>@T["CertificatesAndAppreciations"]</a>
@@ -172,7 +172,7 @@
         </form>
     </section>
     <footer class="sa-foot"><div class="sa-wrap"><strong>@T["Brand"]</strong>
-        <a asp-controller="Products" asp-action="Trading">@T["TradingProducts"]</a>
+        <a asp-controller="Products" asp-action="Category" asp-route-slug="@CatalogMenu.IronAndSteelSlug">@T["IronAndSteel"]</a>
         <a asp-controller="Products" asp-action="Index">@T["ManufacturedProducts"]</a>
         <a asp-controller="Company" asp-action="About">@T["CompanyAboutTitle"]</a>
         <a asp-controller="Company" asp-action="Contact">@T["Contact"]</a>

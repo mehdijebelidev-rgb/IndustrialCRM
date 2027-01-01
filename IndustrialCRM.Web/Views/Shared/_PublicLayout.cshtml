@@ -42,33 +42,36 @@
                     </div>
                     <div class="offcanvas-body align-items-lg-center">
                         <ul class="navbar-nav mx-lg-auto">
-                            @foreach (var group in new[] { (Key: "Trading", Icon: "trade", Items: CatalogMenu.Trading), (Key: "Products", Icon: "package", Items: CatalogMenu.Products) })
-                            {
-                                <li class="nav-item sanayi-dropdown">
-                                    <button type="button" class="nav-link" id="@(group.Key)Dropdown"
-                                            aria-expanded="false" aria-controls="@(group.Key)Menu">
-                                        <partial name="_CrmIcon" model="group.Icon" />
-                                        @T[group.Key]
-                                    </button>
-                                    <ul class="sanayi-dropdown-menu" id="@(group.Key)Menu" aria-labelledby="@(group.Key)Dropdown">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Products" asp-action="Category" asp-route-slug="@CatalogMenu.IronAndSteelSlug">
+                                    <partial name="_CrmIcon" model="@("beam")" />
+                                    @T["IronAndSteel"]
+                                </a>
+                            </li>
+                            <li class="nav-item sanayi-dropdown">
+                                <button type="button" class="nav-link" id="ProductsDropdown"
+                                        aria-expanded="false" aria-controls="ProductsMenu">
+                                    <partial name="_CrmIcon" model="@("package")" />
+                                    @T["Products"]
+                                </button>
+                                <ul class="sanayi-dropdown-menu" id="ProductsMenu" aria-labelledby="ProductsDropdown">
+                                    <li>
+                                        <a class="sanayi-dropdown-item" asp-controller="Products" asp-action="Index">
+                                            <partial name="_CrmIcon" model="@("package")" />
+                                            <span>@T["ManufacturedProducts"]</span>
+                                        </a>
+                                    </li>
+                                    @foreach (var item in CatalogMenu.Products)
+                                    {
                                         <li>
-                                            <a class="sanayi-dropdown-item" asp-controller="Products" asp-action="@(group.Key == "Trading" ? "Trading" : "Index")">
-                                                <partial name="_CrmIcon" model="group.Icon" />
-                                                <span>@T[group.Key == "Trading" ? "TradingProducts" : "ManufacturedProducts"]</span>
+                                            <a class="sanayi-dropdown-item" asp-controller="Products" asp-action="Category" asp-route-slug="@item.Slug">
+                                                <partial name="_CrmIcon" model="item.Icon" />
+                                                <span>@T[item.TitleKey]</span>
                                             </a>
                                         </li>
-                                        @foreach (var item in group.Items.Where(i => i.Slug is not ("stone" or "cement")))
-                                        {
-                                            <li>
-                                                <a class="sanayi-dropdown-item" asp-controller="Products" asp-action="Category" asp-route-slug="@item.Slug">
-                                                    <partial name="_CrmIcon" model="item.Icon" />
-                                                    <span>@T[item.TitleKey]</span>
-                                                </a>
-                                            </li>
-                                        }
-                                    </ul>
-                                </li>
-                            }
+                                    }
+                                </ul>
+                            </li>
 
                             <li class="nav-item sanayi-dropdown">
                                 <button type="button" class="nav-link" id="companyIntroDropdown"

@@ -43,24 +43,28 @@
                         </p>
                     </div>
 
-                    <a asp-controller="Products" asp-action="@(trading ? "Index" : "Trading")" class="products-back-categories-btn">
-                        <partial name="_CrmIcon" model="@(trading ? "package" : "trade")" />
-                        <span>@T[trading ? "ManufacturedProducts" : "TradingProducts"]</span>
+                    <a asp-controller="Products" asp-action="@(trading ? "Index" : "Category")"
+                       asp-route-slug="@(trading ? null : CatalogMenu.IronAndSteelSlug)" class="products-back-categories-btn">
+                        <partial name="_CrmIcon" model="@(trading ? "package" : "beam")" />
+                        <span>@T[trading ? "ManufacturedProducts" : "IronAndSteel"]</span>
                     </a>
                 </div>
 
-                <nav class="products-filter-bar" aria-label="@T["FilterProducts"]">
-                    <a class="products-filter-btn @(slug == null ? "active" : "")" asp-controller="Products"
-                       asp-action="@(trading ? "Trading" : "Index")">@T["AllItems"]</a>
-                    @foreach (var item in trading ? CatalogMenu.Trading : CatalogMenu.Products)
-                    {
-                        <a class="products-filter-btn @(slug == item.Slug ? "active" : "")"
-                           asp-controller="Products" asp-action="Category" asp-route-slug="@item.Slug"
-                           aria-current="@(slug == item.Slug ? "page" : null)">
-                            <partial name="_CrmIcon" model="item.Icon" />@T[item.TitleKey]
-                        </a>
-                    }
-                </nav>
+                @if (!trading)
+                {
+                    <nav class="products-filter-bar" aria-label="@T["FilterProducts"]">
+                        <a class="products-filter-btn @(slug == null ? "active" : "")" asp-controller="Products"
+                           asp-action="Index">@T["AllItems"]</a>
+                        @foreach (var item in CatalogMenu.Products)
+                        {
+                            <a class="products-filter-btn @(slug == item.Slug ? "active" : "")"
+                               asp-controller="Products" asp-action="Category" asp-route-slug="@item.Slug"
+                               aria-current="@(slug == item.Slug ? "page" : null)">
+                                <partial name="_CrmIcon" model="item.Icon" />@T[item.TitleKey]
+                            </a>
+                        }
+                    </nav>
+                }
                 @if (isSteel)
                 {
                     <partial name="_SteelSlider" model="Model" />

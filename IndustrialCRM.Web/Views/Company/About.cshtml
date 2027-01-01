@@ -28,7 +28,7 @@
             <p>@T["CompanyAboutLead", T["Brand"].Value]</p>
             <div class="about-actions">
                 <a asp-controller="Products" asp-action="Index">@T["ManufacturedProducts"] <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
-                <a asp-controller="Products" asp-action="Trading">@T["TradingProducts"] <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+                <a asp-controller="Products" asp-action="Category" asp-route-slug="@CatalogMenu.IronAndSteelSlug">@T["IronAndSteel"] <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
             </div>
         </div>
         <img class="company-about-image" src="~/images/hero-banner.jpg" alt="@T["CompanyIndustryImageAlt"]" width="2172" height="724" />
@@ -60,7 +60,7 @@
                 <h2>@(fa ? "تاریخچهٔ شرکت" : "Company milestones")</h2>
                 <ol>
                     <li><bdi>@(fa ? "۱۳۵۰" : "1971–72")</bdi>@(fa ? "آغاز تولید تجهیزات صنعتی" : "Industrial manufacturing begins")</li>
-                    <li><bdi>@(fa ? "۱۳۸۰" : "2001–02")</bdi>@(fa ? "آغاز بازرگانی آهن‌آلات و مصالح ساختمانی" : "Trading in steel and building materials begins")</li>
+                    <li><bdi>@(fa ? "۱۳۸۰" : "2001–02")</bdi>@(fa ? "آغاز بازرگانی آهن‌آلات و مقاطع فولادی" : "Trading in steel and metal sections begins")</li>
                 </ol>
             </section>
             <section class="company-about-commitment">

@@ -9,21 +9,18 @@ namespace IndustrialCRM.Web.Controllers;
 public class ProductsController(IProductService products, IStringLocalizer<CustomerText> text) : Controller
 {
     [HttpGet]
-    public Task<IActionResult> Index(CancellationToken cancellationToken) =>
-        Section(false, cancellationToken);
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    {
+        ViewData["Trading"] = false;
+        ViewData["Title"] = text["ManufacturedProducts"].Value;
+        var items = await products.ListAsync(null, null, CatalogText.Language, cancellationToken);
+        return View("Index", items.Where(p =>
+            !CatalogMenu.IsTrading(p.Category.Slug, p.Category.Parent?.Slug)).ToArray());
+    }
 
     [HttpGet]
-    public Task<IActionResult> Trading(CancellationToken cancellationToken) =>
-        Section(true, cancellationToken);
-
-    private async Task<IActionResult> Section(bool trading, CancellationToken ct)
-    {
-        ViewData["Trading"] = trading;
-        ViewData["Title"] = text[trading ? "TradingProducts" : "ManufacturedProducts"].Value;
-        var items = await products.ListAsync(null, null, CatalogText.Language, ct);
-        return View("Index", items.Where(p =>
-            CatalogMenu.IsTrading(p.Category.Slug, p.Category.Parent?.Slug) == trading).ToArray());
-    }
+    public IActionResult Trading() =>
+        RedirectToAction(nameof(Category), new { slug = CatalogMenu.IronAndSteelSlug });
 
     [HttpGet]
     public Task<IActionResult> Search(string? q, CancellationToken cancellationToken) =>

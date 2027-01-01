@@ -7,7 +7,9 @@ namespace IndustrialCRM.Application.Services;
 public sealed class ProductAdminService(CrmDbContext db)
 {
     private IQueryable<Product> Catalog => db.Products.AsNoTracking()
-        .Where(p => !p.IsDeleted).Include(p => p.Category).ThenInclude(c => c.Parent);
+        .Where(p => !p.IsDeleted && !p.Category.IsDeleted &&
+            (p.Category.Parent == null || !p.Category.Parent.IsDeleted))
+        .Include(p => p.Category).ThenInclude(c => c.Parent);
 
     public Task<List<Product>> List(CancellationToken ct) =>
         Catalog.OrderByDescending(p => p.Id).ToListAsync(ct);
